@@ -6,9 +6,11 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
+
 from django.db.models import Count, F, QuerySet
 
-from apps.catalog.models import Question
+from apps.catalog.models import Question, Specialization, SpecializationTopic, Topic
 
 
 def selectable_questions(
@@ -42,3 +44,24 @@ def availability_counts(level: str) -> dict[tuple[str, str], int]:
         (str(row["specialization_id"]), str(row["topic_id"])): row["total"]
         for row in rows
     }
+
+
+def load_catalog(level: str) -> list[tuple[Specialization, list[tuple[Topic, int]]]]:
+    counts = availability_counts(level)
+    topics_by_specialization = defaultdict(list)
+    for link in SpecializationTopic.objects.select_related("topic__technology"):
+        key = (str(link.specialization_id), str(link.topic_id))
+        topics_by_specialization[link.specialization_id].append(
+            (link.topic, counts.get(key, 0))
+        )
+
+    return [
+        (
+            specialization,
+            sorted(
+                topics_by_specialization[specialization.pk],
+                key=lambda entry: (entry[0].technology.slug, entry[0].slug),
+            ),
+        )
+        for specialization in Specialization.objects.order_by("slug")
+    ]

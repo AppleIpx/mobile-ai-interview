@@ -1,27 +1,23 @@
-from django.urls import path
+from django.urls import include, path
+from rest_framework.routers import SimpleRouter
 
 from .views import (
-    ActiveInterviewView,
     AnswerDetailView,
-    FinishInterviewView,
-    InterviewDetailView,
-    InterviewListCreateView,
+    InterviewViewSet,
     ItemAnswersView,
     RetryAnswerView,
     SkipItemView,
-    StatisticsView,
     SubmitAnswerView,
 )
 
+router = SimpleRouter(trailing_slash=False, use_regex_path=False)
+router.register("interviews", InterviewViewSet, basename="interview")
+
 urlpatterns = [
-    path("interviews", InterviewListCreateView.as_view()),
-    path("interviews/active", ActiveInterviewView.as_view()),
-    path("interviews/<uuid:interview_id>", InterviewDetailView.as_view()),
-    path("interviews/<uuid:interview_id>/finish", FinishInterviewView.as_view()),
+    path("", include(router.urls)),
     path("items/<uuid:item_id>/skip", SkipItemView.as_view()),
     path("items/<uuid:item_id>/answers", ItemAnswersView.as_view()),
     path("answers/<uuid:answer_id>", AnswerDetailView.as_view()),
     path("answers/<uuid:answer_id>/submit", SubmitAnswerView.as_view()),
     path("answers/<uuid:answer_id>/retry", RetryAnswerView.as_view()),
-    path("statistics", StatisticsView.as_view()),
 ]

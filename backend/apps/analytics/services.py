@@ -87,14 +87,20 @@ def _revision_id(snapshot):
 
 
 def _load_revision_sources(rows):
-    needed = {_revision_id(row.get("item__snapshot") or {}) for row in rows
-              if not _valid_sources((row.get("item__snapshot") or {}).get("sources"))}
+    needed = {
+        _revision_id(row.get("item__snapshot") or {})
+        for row in rows
+        if not _valid_sources((row.get("item__snapshot") or {}).get("sources"))
+    }
     needed.discard(None)
     if not needed:
         return {}
-    return {pk: (question_id, version, sources) for pk, question_id, version, sources
-            in QuestionRevision.objects.filter(pk__in=needed, verified=True)
-            .values_list("pk", "question_id", "revision", "sources")}
+    return {
+        pk: (question_id, version, sources)
+        for pk, question_id, version, sources in QuestionRevision.objects.filter(
+            pk__in=needed, verified=True
+        ).values_list("pk", "question_id", "revision", "sources")
+    }
 
 
 def _row_sources(row, revision_sources):
@@ -156,9 +162,7 @@ def _recommendation_text(
         text = f"Повторите материал по критерию «{title}»."
     if sources:
         formatted = "; ".join(
-            f"{source['title']} — {source['url']}"
-            if source["title"]
-            else source["url"]
+            f"{source['title']} — {source['url']}" if source["title"] else source["url"]
             for source in sources
         )
         text = f"{text} Источники: {formatted}"
@@ -189,11 +193,7 @@ def _collect_recommendations(
             if not isinstance(criterion, dict):
                 continue
             level = criterion.get("level")
-            if (
-                isinstance(level, bool)
-                or not isinstance(level, int)
-                or level >= 2
-            ):
+            if isinstance(level, bool) or not isinstance(level, int) or level >= 2:
                 continue
             recommendation = _recommendation_text(criterion, rubric, sources)
             if recommendation in seen:
@@ -270,7 +270,9 @@ def _build_topics(
         by_topic[row["item__topic_id"]].append(row)
 
     windows = {topic_id: _latest_window(group) for topic_id, group in by_topic.items()}
-    revision_sources = _load_revision_sources([row for window in windows.values() for row in window])
+    revision_sources = _load_revision_sources(
+        [row for window in windows.values() for row in window]
+    )
     entries = []
     for topic_id, window in windows.items():
         first = window[0]

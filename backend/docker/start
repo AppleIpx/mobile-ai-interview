@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+python manage.py migrate --noinput
+python manage.py seed_catalog --if-empty
+
+exec gunicorn config.wsgi:application \
+    --bind 0.0.0.0:8000 \
+    --certfile /run/tls/server.crt \
+    --keyfile /run/tls/gunicorn.key \
+    --workers 2 \
+    --threads 2 \
+    --timeout 120 \
+    --access-logfile - \
+    --forwarded-allow-ips '' \
+    --keep-alive 0

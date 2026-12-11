@@ -32,6 +32,7 @@ def _publish(job_id, generation: int, stage: str) -> None:
         "interviews.process_job",
         args=[str(job_id), int(generation)],
         queue=queue,
+        retry=False,  # Следующую попытку планирует PostgreSQL outbox.
     )
 
 

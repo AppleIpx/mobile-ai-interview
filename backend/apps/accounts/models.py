@@ -134,7 +134,5 @@ class AccountDeletion(models.Model):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(
-                fields=["user"], name="uniq_account_deletion_user"
-            )
+            models.UniqueConstraint(fields=["user"], name="uniq_account_deletion_user")
         ]

@@ -51,8 +51,16 @@ def result_screen(app) -> ft.Control:
         )
     controls: list[ft.Control] = [
         ui.progress_header(
-            interview, app.topic_title(interview),
-            question_number=next((index for index, value in enumerate(interview.items, 1) if value.id == item.id), None),
+            interview,
+            app.topic_title(interview),
+            question_number=next(
+                (
+                    index
+                    for index, value in enumerate(interview.items, 1)
+                    if value.id == item.id
+                ),
+                None,
+            ),
         ),
         ui.evaluation_view(evaluation, show_reference=True),
         ft.Divider(),

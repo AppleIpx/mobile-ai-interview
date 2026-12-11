@@ -3,7 +3,6 @@
 
 ROOT_DIR="${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 ENV_FILE="${ENV_FILE:-$ROOT_DIR/.env}"
-COMPOSE_FILE="${COMPOSE_FILE:-$ROOT_DIR/infra/compose.yaml}"
 LOCAL_DIR="${LOCAL_DIR:-$ROOT_DIR/.local}"
 TLS_DIR="${TLS_DIR:-$LOCAL_DIR/tls}"
 RUN_DIR="${RUN_DIR:-$LOCAL_DIR/run}"
@@ -31,24 +30,6 @@ load_env() {
     . "$ENV_FILE"
     set +a
     DOCKER_CONTEXT="${AIINTERVIEW_DOCKER_CONTEXT:-orbstack}"
-}
-
-require_project_env() {
-    load_env
-    [ -n "${AIINTERVIEW_API_PORT:-}" ] || die "AIINTERVIEW_API_PORT не задан; выполните ./scripts/setup"
-    [ -n "${AIINTERVIEW_TLS_PORT:-}" ] || die "AIINTERVIEW_TLS_PORT не задан; выполните ./scripts/setup"
-    for name in DJANGO_SECRET_KEY POSTGRES_PASSWORD REDIS_PASSWORD; do
-        eval "value=\${$name:-}"
-        [ -n "$value" ] || die "$name не заполнен; выполните ./scripts/setup"
-    done
-}
-
-compose() {
-    docker --context "$DOCKER_CONTEXT" compose \
-        --env-file "$ENV_FILE" \
-        -p "$PROJECT_NAME" \
-        -f "$COMPOSE_FILE" \
-        "$@"
 }
 
 port_listener_pids() {
@@ -82,10 +63,4 @@ check_port_available() {
         pid_list="$pid_list PID=$pid($(ps -p "$pid" -o comm= 2>/dev/null || echo unknown))"
     done
     die "порт $label ($port) занят:$pid_list. Завершение чужих процессов запрещено; измените $env_name в $ENV_FILE или освободите порт самостоятельно"
-}
-
-project_volume_names() {
-    docker --context "$DOCKER_CONTEXT" volume ls \
-        --filter "label=com.docker.compose.project=$PROJECT_NAME" \
-        --format '{{.Name}}'
 }

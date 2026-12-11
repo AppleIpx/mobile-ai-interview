@@ -72,7 +72,7 @@ class LoginRateLimitTests(TestCase):
             "/api/v1/auth/login",
             {"email": email or self.email, "password": password},
             format="json",
-            HTTP_X_REAL_IP=ip,
+            REMOTE_ADDR=ip,
         )
 
     def assert_rate_limited(self, response):
@@ -103,6 +103,25 @@ class LoginRateLimitTests(TestCase):
             self.assertEqual(allowed.status_code, 200, allowed.content)
         blocked = self.login(PASSWORD)
         self.assert_rate_limited(blocked)
+
+    def test_request_limit_is_checked_before_payload_validation(self):
+        for _ in range(30):
+            self.assertEqual(self.login(PASSWORD).status_code, 200)
+        invalid = self.client.post(
+            "/api/v1/auth/login",
+            {"email": "not-an-email"},
+            format="json",
+            REMOTE_ADDR=IP_ONE,
+        )
+        self.assert_rate_limited(invalid)
+
+    def test_successful_login_refunds_failure_slot(self):
+        for _ in range(4):
+            self.assertEqual(self.login("WrongPass12345").status_code, 401)
+        self.assertEqual(self.login(PASSWORD).status_code, 200)
+        # После возврата слота пятая неудача ещё допустима, шестая — 429.
+        self.assertEqual(self.login("WrongPass12345").status_code, 401)
+        self.assert_rate_limited(self.login("WrongPass12345"))
 
     def test_failure_key_is_pair_email_and_ip(self):
         for _ in range(5):

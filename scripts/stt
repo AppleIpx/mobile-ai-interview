@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Управляет Faster Whisper на Mac. Docker для этого не нужен.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$SCRIPT_DIR/lib/common.sh"
+
+action="${1:-start}"
+case "$action" in
+    start) load_env ;;
+    stop|status) if [ -f "$ENV_FILE" ]; then load_env; fi ;;
+    *) die "Использование: ./scripts/stt [start|status|stop]" ;;
+esac
+
+export STT_PORT="${AIINTERVIEW_STT_PORT:-18767}"
+export STT_MODEL="${STT_MODEL:-medium}"
+python="$ROOT_DIR/experiments/p0/stt-venv/bin/python"
+pid_file="$RUN_DIR/stt.pid"
+log_file="$RUN_DIR/stt.log"
+pid="$(cat "$pid_file" 2>/dev/null || true)"
+
+is_running() {
+    case "$pid" in
+        ''|*[!0-9]*) return 1 ;;
+    esac
+    [ "$pid" -gt 1 ] && kill -0 "$pid" 2>/dev/null &&
+        [ "$(ps -ww -p "$pid" -o command= 2>/dev/null)" = "$python -m native_stt.server" ]
+}
+
+is_ready() {
+    lsof -nP -a -p "$pid" -iTCP:"$STT_PORT" -sTCP:LISTEN -t >/dev/null 2>&1 &&
+        curl -fsS --noproxy '*' --max-time 3 "http://127.0.0.1:$STT_PORT/health" >/dev/null 2>&1
+}
+
+case "$action" in
+    status)
+        is_running || die "Faster Whisper проекта не запущен"
+        is_ready || die "Faster Whisper работает, но модель недоступна на порту $STT_PORT"
+        log "Faster Whisper готов: PID $pid, http://127.0.0.1:$STT_PORT/health"
+        exit 0
+        ;;
+    stop)
+        if is_running; then
+            kill "$pid"
+            for attempt in 1 2 3 4 5; do
+                is_running || break
+                sleep 1
+            done
+            if is_running; then
+                die "Faster Whisper ещё завершает работу (PID $pid)"
+            fi
+        fi
+        rm -f "$pid_file"
+        log "Faster Whisper проекта остановлен"
+        exit 0
+        ;;
+esac
+
+if is_running; then
+    is_ready || die "Faster Whisper уже запущен, но модель ещё не готова. См. $log_file"
+    log "Faster Whisper уже готов: http://127.0.0.1:$STT_PORT/health"
+    exit 0
+fi
+
+for cmd in curl lsof ffmpeg ffprobe; do require_cmd "$cmd"; done
+[ -n "${STT_TOKEN:-}" ] || die "STT_TOKEN не задан в $ENV_FILE"
+[ -x "$python" ] || die "Не найдена среда Faster Whisper: $python"
+[ -z "$(port_listener_pids "$STT_PORT")" ] || die "Порт $STT_PORT уже занят"
+
+umask 077
+mkdir -p "$RUN_DIR"
+chmod 700 "$RUN_DIR"
+cd "$ROOT_DIR"
+nohup "$python" -m native_stt.server </dev/null >>"$log_file" 2>&1 &
+pid=$!
+printf '%s\n' "$pid" >"$pid_file"
+
+log "Faster Whisper загружает модель $STT_MODEL"
+for ((attempt = 0; attempt < 300; attempt++)); do
+    if ! kill -0 "$pid" 2>/dev/null; then
+        rm -f "$pid_file"
+        die "Faster Whisper завершился при запуске. См. $log_file"
+    fi
+    if is_running && is_ready; then
+        log "Faster Whisper готов: http://127.0.0.1:$STT_PORT/health"
+        exit 0
+    fi
+    sleep 1
+done
+
+die "Модель не готова за 300 секунд. См. $log_file или выполните ./scripts/stt stop"

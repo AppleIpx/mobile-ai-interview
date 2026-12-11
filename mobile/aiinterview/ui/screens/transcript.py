@@ -19,7 +19,9 @@ def transcript_screen(app) -> ft.Control:
             "Транскрипт недоступен",
             "Вернитесь к активной сессии.",
             action=ui.primary_button(
-                "На главную", lambda _e: app.replace_route("home"), key="transcript_home"
+                "На главную",
+                lambda _e: app.replace_route("home"),
+                key="transcript_home",
             ),
         )
     answer = item.answer_for(kind)
@@ -32,11 +34,7 @@ def transcript_screen(app) -> ft.Control:
 
     draft = app.draft(item.id, kind)
     value = draft.text or answer.transcript or ""
-    label = (
-        "Текст ответа"
-        if kind == "main"
-        else "Текст уточняющего ответа"
-    )
+    label = "Текст ответа" if kind == "main" else "Текст уточняющего ответа"
     field = ui.form_field(
         label,
         key="transcript_text",
@@ -67,7 +65,12 @@ def transcript_screen(app) -> ft.Control:
             ft.Column(
                 [
                     ui.muted("Вопрос", size=12),
-                    ft.Text(item.question, size=16, weight=ft.FontWeight.W_600, selectable=True),
+                    ft.Text(
+                        item.question,
+                        size=16,
+                        weight=ft.FontWeight.W_600,
+                        selectable=True,
+                    ),
                 ],
                 spacing=6,
             )
@@ -77,7 +80,9 @@ def transcript_screen(app) -> ft.Control:
                 [
                     ft.Row(
                         [
-                            ft.Icon(ft.Icons.RECORD_VOICE_OVER, color=ft.Colors.PRIMARY),
+                            ft.Icon(
+                                ft.Icons.RECORD_VOICE_OVER, color=ft.Colors.PRIMARY
+                            ),
                             ft.Text(
                                 "Речь распознана",
                                 size=15,
@@ -116,7 +121,10 @@ def transcript_screen(app) -> ft.Control:
     if app.busy:
         controls.append(
             ft.Row(
-                [ft.ProgressRing(width=20, height=20), ui.muted("Отправляем…", size=12)],
+                [
+                    ft.ProgressRing(width=20, height=20),
+                    ui.muted("Отправляем…", size=12),
+                ],
                 spacing=8,
             )
         )

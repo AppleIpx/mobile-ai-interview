@@ -116,9 +116,7 @@ def _lock_request_principal(request):
 
     user = User.objects.select_for_update().filter(pk=request.user.pk).first()
     if user is None or not user.is_active:
-        raise APIError(
-            401, UNAUTHENTICATED, "Нет или истёк токен"
-        )
+        raise APIError(401, UNAUTHENTICATED, "Нет или истёк токен")
     session_id = getattr(request.auth, "pk", None)
     if session_id is None:
         raise APIError(401, UNAUTHENTICATED, "Нет или истёк токен")
@@ -162,9 +160,7 @@ def run_idempotent(request, action):
             "key": key,
         }
 
-        record = (
-            IdempotencyRecord.objects.select_for_update().filter(**lookup).first()
-        )
+        record = IdempotencyRecord.objects.select_for_update().filter(**lookup).first()
         if record is not None and record.is_expired(now):
             record.delete()
             record = None
@@ -226,8 +222,6 @@ def idempotent(method):
 
     @wraps(method)
     def wrapper(self, request, *args, **kwargs):
-        return run_idempotent(
-            request, lambda: method(self, request, *args, **kwargs)
-        )
+        return run_idempotent(request, lambda: method(self, request, *args, **kwargs))
 
     return wrapper

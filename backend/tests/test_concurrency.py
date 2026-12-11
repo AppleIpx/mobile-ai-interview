@@ -90,6 +90,19 @@ def refresh_as(raw_refresh):
         connections.close_all()
 
 
+def logout_as(access, raw_refresh):
+    client = APIClient()
+    client.credentials(HTTP_AUTHORIZATION=f"Bearer {access}")
+    try:
+        return client.post(
+            "/api/v1/auth/logout",
+            {"refresh": raw_refresh},
+            format="json",
+        ).status_code
+    finally:
+        connections.close_all()
+
+
 class ConcurrencyTests(TransactionTestCase):
     reset_sequences = True
 
@@ -98,6 +111,8 @@ class ConcurrencyTests(TransactionTestCase):
         client = APIClient()
         email, _ = register_user(client)
         tokens = login_user(client, email)
+        self.email = email
+        self.refresh = tokens["refresh"]
         self.token = tokens["access"]
         client.credentials(HTTP_AUTHORIZATION=f"Bearer {self.token}")
         accept_consent(client)
@@ -383,6 +398,27 @@ class ConcurrencyTests(TransactionTestCase):
                 Answer.objects.get(pk=clarification["id"]).state, "cancelled"
             )
 
+    def test_concurrent_refresh_of_same_token_rotates_once(self):
+        results = self._run_pair(
+            [
+                (refresh_as, self.refresh),
+                (refresh_as, self.refresh),
+            ]
+        )
+        self.assertEqual(sorted(results), [200, 401])
+        # Старый refresh больше не действует после единственной ротации.
+        self.assertEqual(refresh_as(self.refresh), 401)
+
+    def test_concurrent_refresh_and_logout_have_one_winner(self):
+        results = self._run_pair(
+            [
+                (refresh_as, self.refresh),
+                (logout_as, self.token, self.refresh),
+            ]
+        )
+        self.assertEqual(sum(code in (200, 204) for code in results), 1)
+        self.assertIn(401, results)
+
     def test_refresh_expiry_during_lock_wait_is_401(self):
         client = APIClient()
         email = "refresh-lock@example.com"
@@ -392,9 +428,9 @@ class ConcurrencyTests(TransactionTestCase):
         session = DeviceSession.objects.get(user=user)
         started = threading.Event()
 
-        import apps.accounts.views as account_views
+        import apps.accounts.services as account_services
 
-        original = account_views._lock_active_user
+        original = account_services.lock_user
 
         def mark_started(user_id):
             started.set()
@@ -403,7 +439,7 @@ class ConcurrencyTests(TransactionTestCase):
         pool = ThreadPoolExecutor(max_workers=1)
         try:
             with patch(
-                "apps.accounts.views._lock_active_user", side_effect=mark_started
+                "apps.accounts.services.lock_user", side_effect=mark_started
             ):
                 with transaction.atomic():
                     User.objects.select_for_update().get(pk=user.pk)

@@ -26,7 +26,11 @@ async def test_offline_retry_schedules_coroutine_and_recovers(tmp_path):
     app._build_nav = lambda: None
     app.refresh()
     banner = app.page.controls[0].content.controls[0]
+    assert banner.key == "offline_banner"
+    assert "Нет соединения" in banner.content.controls[1].value
     retry = banner.content.controls[2]
+    retry.on_click(None)
+    # Повторное нажатие не создаёт второй фоновой задачи.
     retry.on_click(None)
     assert len(scheduled) == 1
     await scheduled[0]

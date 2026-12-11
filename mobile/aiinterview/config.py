@@ -81,7 +81,9 @@ def health_url(origin: str) -> str:
     return f"{normalize_base_url(origin)}{HEALTH_PATH}"
 
 
-def ca_candidates(*, env: dict[str, str] | None = None, cwd: Path | None = None) -> list[Path]:
+def ca_candidates(
+    *, env: dict[str, str] | None = None, cwd: Path | None = None
+) -> list[Path]:
     """Кандидаты на локальный CA в порядке приоритета."""
 
     environ = env if env is not None else os.environ

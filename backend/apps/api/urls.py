@@ -8,4 +8,5 @@ urlpatterns = [
     path("", include("apps.accounts.urls")),
     path("catalog", CatalogView.as_view()),
     path("", include("apps.interviews.urls")),
+    path("", include("apps.analytics.urls")),
 ]

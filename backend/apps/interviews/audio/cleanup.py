@@ -50,9 +50,7 @@ def process_audio_cleanups(*, now=None, limit: int = 200) -> dict[str, int]:
     for marker_id in pending:
         with transaction.atomic():
             marker = (
-                AudioCleanup.objects.select_for_update()
-                .filter(pk=marker_id)
-                .first()
+                AudioCleanup.objects.select_for_update().filter(pk=marker_id).first()
             )
             if marker is None or marker.completed_at is not None:
                 continue

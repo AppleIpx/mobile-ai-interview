@@ -55,9 +55,7 @@ class RefreshSerializer(StrictSerializer):
 
 class ProfileUpdateSerializer(StrictSerializer):
     name = serializers.CharField(min_length=1, max_length=100, required=False)
-    theme = serializers.ChoiceField(
-        choices=["light", "dark", "system"], required=False
-    )
+    theme = serializers.ChoiceField(choices=["light", "dark", "system"], required=False)
 
     def validate(self, attrs):
         if not attrs:

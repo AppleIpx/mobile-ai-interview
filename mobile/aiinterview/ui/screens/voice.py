@@ -22,7 +22,9 @@ def voice_controls(app, item, kind: str, prefix: str) -> list[ft.Control]:
                 ft.Container(
                     content=ft.Column(
                         [
-                            ft.Icon(ft.Icons.GRAPHIC_EQ, size=40, color=ft.Colors.PRIMARY),
+                            ft.Icon(
+                                ft.Icons.GRAPHIC_EQ, size=40, color=ft.Colors.PRIMARY
+                            ),
                             ft.Text(
                                 f"{app.recording_seconds // 60:02d}:{app.recording_seconds % 60:02d}",
                                 key=f"{prefix}_timer",
@@ -68,7 +70,9 @@ def voice_controls(app, item, kind: str, prefix: str) -> list[ft.Control]:
                         [
                             ft.Row(
                                 [
-                                    ft.Icon(ft.Icons.AUDIO_FILE, color=ft.Colors.PRIMARY),
+                                    ft.Icon(
+                                        ft.Icons.AUDIO_FILE, color=ft.Colors.PRIMARY
+                                    ),
                                     ft.Text(
                                         "Запись готова к отправке",
                                         size=15,
@@ -159,7 +163,9 @@ def voice_controls(app, item, kind: str, prefix: str) -> list[ft.Control]:
                             [
                                 ui.secondary_button(
                                     "Повторить разрешение",
-                                    lambda _e: app.page.run_task(app.request_permission),
+                                    lambda _e: app.page.run_task(
+                                        app.request_permission
+                                    ),
                                     key=f"{prefix}_permission_retry",
                                 ),
                                 ui.text_button(

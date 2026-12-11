@@ -132,7 +132,10 @@ def build_evaluation_messages(
         "recommendations не более 10 элементов по 500 символов.\n\n"
         f"{_trusted_context(snapshot)}"
     )
-    parts = ["Ответ кандидата на основной вопрос:", _untrusted("MAIN_ANSWER", main_answer, marker)]
+    parts = [
+        "Ответ кандидата на основной вопрос:",
+        _untrusted("MAIN_ANSWER", main_answer, marker),
+    ]
     if clarification_answer is not None:
         parts.extend(
             [
@@ -179,15 +182,18 @@ def build_decision_messages(
         "principles, terminology), uncertainty (что именно неясно, до 500 символов) "
         "и question (ровно одно предложение-вопрос, заканчивается на ?, ровно один "
         "?, без переводов строк, до 300 символов).\n"
-        "Если уточнение не нужно, верни need_clarification=false, criterion_id=\"\" "
-        "и question=\"\". Если можешь уверенно оценить ответ сразу, добавь поле "
+        'Если уточнение не нужно, верни need_clarification=false, criterion_id="" '
+        'и question="". Если можешь уверенно оценить ответ сразу, добавь поле '
         "evaluation с полной оценкой по рубрике; иначе evaluation=null.\n"
         "Верни только JSON без markdown. Поля: need_clarification (boolean), "
         "criterion_id (строка; пустая при false), uncertainty (строка), question "
         "(строка; пустая при false), evaluation (объект или null).\n\n"
         f"{_trusted_context(snapshot)}"
     )
-    parts = ["Ответ кандидата на основной вопрос:", _untrusted("MAIN_ANSWER", main_answer, marker)]
+    parts = [
+        "Ответ кандидата на основной вопрос:",
+        _untrusted("MAIN_ANSWER", main_answer, marker),
+    ]
     if clarification_answer is not None:
         parts.extend(
             [

@@ -108,7 +108,10 @@ class GigaChatProvider:
             chat = Chat(
                 model=self._config.model,
                 messages=[
-                    Messages(role=_ROLE_MAP.get(message.role, MessagesRole.USER), content=message.content)
+                    Messages(
+                        role=_ROLE_MAP.get(message.role, MessagesRole.USER),
+                        content=message.content,
+                    )
                     for message in messages
                 ],
                 temperature=temperature,
@@ -146,9 +149,7 @@ class GigaChatProvider:
             raise LLMTransientError("GigaChat: сеть недоступна") from exc
         except sdk.ResponseError as exc:
             if exc.status_code in (400, 404, 422):
-                raise LLMInvalidRequestError(
-                    "GigaChat отверг запрос"
-                ) from exc
+                raise LLMInvalidRequestError("GigaChat отверг запрос") from exc
             raise LLMError("GigaChat вернул ошибку") from exc
         except pydantic.ValidationError as exc:
             raise LLMSchemaError("GigaChat вернул невалидную структуру") from exc

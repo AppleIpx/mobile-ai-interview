@@ -42,9 +42,7 @@ def _record_failure(deletion_id, attempt_at, error: Exception) -> None:
     """
     with transaction.atomic():
         deletion = (
-            AccountDeletion.objects.select_for_update()
-            .filter(pk=deletion_id)
-            .first()
+            AccountDeletion.objects.select_for_update().filter(pk=deletion_id).first()
         )
         if deletion is None or deletion.state == "completed":
             return
@@ -54,10 +52,7 @@ def _record_failure(deletion_id, attempt_at, error: Exception) -> None:
             and deletion.last_attempt_at > attempt_at
         ):
             return
-        if (
-            deletion.state == "processing"
-            and deletion.last_attempt_at != attempt_at
-        ):
+        if deletion.state == "processing" and deletion.last_attempt_at != attempt_at:
             return
         deletion.state = "pending"
         deletion.last_attempt_at = timezone.now()
@@ -87,9 +82,7 @@ def _process_one(deletion_id) -> bool:
             user = None
             if initial_user_id is not None:
                 user = (
-                    User.objects.select_for_update()
-                    .filter(pk=initial_user_id)
-                    .first()
+                    User.objects.select_for_update().filter(pk=initial_user_id).first()
                 )
             deletion = (
                 AccountDeletion.objects.select_for_update()
@@ -105,9 +98,7 @@ def _process_one(deletion_id) -> bool:
             deletion.state = "processing"
             deletion.last_attempt_at = attempt_at
             deletion.last_error = ""
-            deletion.save(
-                update_fields=["state", "last_attempt_at", "last_error"]
-            )
+            deletion.save(update_fields=["state", "last_attempt_at", "last_error"])
             if user is not None:
                 _cancel_pending_work(user, timezone.now())
                 # P4: durable markers survive the user cascade; the sweeper

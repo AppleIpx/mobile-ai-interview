@@ -111,7 +111,9 @@ def decide_item_flow(interview: Interview, item: Item) -> Flow:
             message="Обработка не удалась. Проверьте соединение и повторите.",
         )
     if state == "main_processing":
-        return Flow("processing", expect="transcript", message=processing_message(state))
+        return Flow(
+            "processing", expect="transcript", message=processing_message(state)
+        )
     if state == "clarification_processing":
         return Flow(
             "processing",
@@ -130,9 +132,7 @@ def decide_item_flow(interview: Interview, item: Item) -> Flow:
                 return Flow(
                     "processing",
                     kind="clarification",
-                    expect="transcript"
-                    if answer.state == "transcribing"
-                    else "result",
+                    expect="transcript" if answer.state == "transcribing" else "result",
                     message=processing_message(state),
                 )
             if answer.state == "failed":
@@ -151,7 +151,9 @@ def decide_item_flow(interview: Interview, item: Item) -> Flow:
             if answer.state == "transcript_ready" and answer.input_type == "text":
                 return Flow("question", kind="main")
             if answer.state == "transcribing":
-                return Flow("processing", expect="transcript", message="Распознаём аудио…")
+                return Flow(
+                    "processing", expect="transcript", message="Распознаём аудио…"
+                )
             if answer.state == "failed":
                 return Flow(
                     "processing",
@@ -188,9 +190,7 @@ def setup_available_count(
         return 0
     by_id = {topic.id: topic for topic in specialization.topics}
     return sum(
-        by_id[topic_id].available_count
-        for topic_id in topic_ids
-        if topic_id in by_id
+        by_id[topic_id].available_count for topic_id in topic_ids if topic_id in by_id
     )
 
 
@@ -236,9 +236,7 @@ def counts_text(summary: Summary) -> str:
 
 def progress_counts(interview: Interview) -> tuple[int, int]:
     total = interview.question_count or len(interview.items)
-    done = sum(
-        1 for item in interview.items if item.state in TERMINAL_ITEM_STATES
-    )
+    done = sum(1 for item in interview.items if item.state in TERMINAL_ITEM_STATES)
     return done, total
 
 

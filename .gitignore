@@ -20,13 +20,11 @@ __pycache__/
 # --- Локальные стенды, SDK, модели и материалы QA ---
 /experiments/
 /backend/private-media/
-/backend/MVP_FULL_QA_EVIDENCE/
-/backend/MVP*.md
-/backend/GIT_COMMIT*.md
-/backend/P9*.md
-/backend/p8_planning/
+# Локальные материалы разработки
+/development/
 /docs/plans/
-/RELAIX_WORK_CONTEXT.md
+/docs/TEST_STRATEGY.md
+/CODE_CLEANUP_VALIDATION_REPORT.md
 /native_stt/.stt.lock
 /native_stt/.tmp/
 *.apk.idsig

@@ -29,7 +29,9 @@ def _quick_link(icon, title: str, subtitle: str, on_click, *, key: str) -> ft.Co
                     spacing=1,
                     expand=True,
                 ),
-                ft.Icon(ft.Icons.CHEVRON_RIGHT, size=18, color=ft.Colors.ON_SURFACE_VARIANT),
+                ft.Icon(
+                    ft.Icons.CHEVRON_RIGHT, size=18, color=ft.Colors.ON_SURFACE_VARIANT
+                ),
             ],
             spacing=10,
             vertical_alignment=ft.CrossAxisAlignment.CENTER,
@@ -142,13 +144,17 @@ def home_screen(app) -> ft.Control:
                             [
                                 ui.primary_button(
                                     "Тренировка",
-                                    lambda _e: app.page.run_task(app.open_setup, "training"),
+                                    lambda _e: app.page.run_task(
+                                        app.open_setup, "training"
+                                    ),
                                     key="home_start_training",
                                     icon=ft.Icons.SCHOOL,
                                 ),
                                 ui.secondary_button(
                                     "Собеседование",
-                                    lambda _e: app.page.run_task(app.open_setup, "interview"),
+                                    lambda _e: app.page.run_task(
+                                        app.open_setup, "interview"
+                                    ),
                                     key="home_start_interview",
                                     icon=ft.Icons.WORK,
                                 ),

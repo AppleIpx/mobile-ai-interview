@@ -151,13 +151,17 @@ class GigaChatTokenManager:
                 CACHE.set(self._key, token)
                 return token
             raise LLMTransientError(
-                "OAuth GigaChat недоступен", retry_after=getattr(last_error, "retry_after", None)
+                "OAuth GigaChat недоступен",
+                retry_after=getattr(last_error, "retry_after", None),
             )
 
     def _retry_delay(self, attempts: int, retry_after: float | None) -> float:
         base = float(2 ** (attempts - 1))
         delay = max(base + random.random() * 0.5, retry_after or 0.0)
-        if retry_after is not None and retry_after > self._config.max_retry_after_seconds:
+        if (
+            retry_after is not None
+            and retry_after > self._config.max_retry_after_seconds
+        ):
             raise LLMRetryAfterTooLong(
                 "OAuth GigaChat просит слишком долгую паузу", retry_after=retry_after
             )
@@ -216,4 +220,3 @@ class GigaChatTokenManager:
         if isinstance(expires_at, bool) or not isinstance(expires_at, int):
             raise LLMConfigError("OAuth GigaChat не вернул expires_at")
         return AccessToken(access_token=access_token, expires_at_ms=expires_at)
-

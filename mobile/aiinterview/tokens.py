@@ -58,6 +58,7 @@ class SecureTokenStore:
 
     def set_origin(self, origin: str) -> None:
         from .config import normalize_base_url
+
         self._origin = normalize_base_url(origin)
 
     async def is_refresh_pending(self) -> bool:

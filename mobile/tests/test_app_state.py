@@ -528,14 +528,15 @@ async def test_backend_check_keeps_unsaved_address_until_save(tmp_path, monkeypa
     field.value = requested + "/"
     field.on_change(SimpleNamespace(control=field))
 
-    assert await screen.controls[2].controls[0].on_click(None)
+    await screen.controls[2].controls[0].on_click(None)
+    assert checked == [requested]
     refreshed = backend_settings(app)
     assert refreshed.controls[1].value == requested + "/"
     assert refreshed.controls[3].content.value == "Соединение установлено."
     assert app.backend_url == original
     assert local.settings.backend_url != requested
 
-    assert await refreshed.controls[2].controls[1].on_click(None)
+    await refreshed.controls[2].controls[1].on_click(None)
     assert checked == [requested, requested]
     assert app.current_route.name == "login"
     assert app.user is None
@@ -1307,3 +1308,36 @@ async def test_submitted_answer_stays_closed_after_stale_interview(tmp_path: Pat
     assert app.actions.peek('patch:a-1') is None
     assert app.current_interview.item(item.id).main_answer.state == 'submitted'
     assert not any(c[0] in ('patch_answer', 'submit_answer') for c in api.calls)
+
+
+@pytest.mark.asyncio
+async def test_summary_history_reloads_history_from_appbar_and_button(
+    tmp_path: Path,
+) -> None:
+    from aiinterview.ui.screens.summary import summary_screen
+
+    app, api, *_ = make_app(tmp_path)
+    app.current_interview = interview(state="completed", evaluation=True)
+    app.route_stack = [
+        Route("summary", {"interview_id": app.current_interview.id})
+    ]
+
+    calls: list[str] = []
+    app.switch_tab = lambda name: calls.append(name)  # type: ignore[assignment]
+
+    appbar = app._build_appbar()
+    assert appbar is not None
+    appbar_history = next(
+        action for action in appbar.actions if action.key == "summary_history_top"
+    )
+    appbar_history.on_click(None)
+
+    controls = summary_screen(app)
+    button = next(
+        control
+        for control in controls.controls
+        if getattr(control, "key", None) == "summary_to_history"
+    )
+    button.on_click(None)
+
+    assert calls == ["history", "history"]

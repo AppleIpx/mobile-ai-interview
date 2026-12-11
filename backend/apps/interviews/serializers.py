@@ -5,10 +5,12 @@ from __future__ import annotations
 from rest_framework import serializers
 
 from apps.catalog.models import Level
+from apps.common.errors import invalid
 from apps.common.serializers import StrictSerializer
 from apps.evaluation.models import Evaluation
 from apps.interviews.models import (
     Answer,
+    AnswerKind,
     Interview,
     InterviewItem,
     InterviewState,
@@ -35,6 +37,17 @@ class InterviewCreateSerializer(StrictSerializer):
 class AnswerTextInputSerializer(StrictSerializer):
     kind = serializers.ChoiceField(choices=["main", "clarification"])
     text = serializers.CharField(min_length=1, max_length=8000)
+
+
+class AnswerAudioInputSerializer(serializers.Serializer):
+    kind = serializers.ChoiceField(choices=AnswerKind.choices)
+    file = serializers.FileField(allow_empty_file=True)
+
+    def to_internal_value(self, data):
+        try:
+            return super().to_internal_value(data)
+        except serializers.ValidationError:
+            raise invalid("Multipart требует kind (main|clarification) и файл file")
 
 
 class AnswerPatchSerializer(StrictSerializer):
@@ -88,9 +101,7 @@ def item_payload(item: InterviewItem, interview: Interview) -> dict:
         "question": item.snapshot.get("text", ""),
         "state": item.state,
         "clarification": item.clarification,
-        "main_answer": (
-            answer_payload(answers["main"]) if "main" in answers else None
-        ),
+        "main_answer": (answer_payload(answers["main"]) if "main" in answers else None),
         "clarification_answer": (
             answer_payload(answers["clarification"])
             if "clarification" in answers

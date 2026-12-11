@@ -43,7 +43,9 @@ def _text_controls(app, item) -> list[ft.Control]:
         min_lines=5,
         max_lines=12,
         max_length=8000,
-        on_change=lambda e: app.save_text_draft(item.id, "clarification", e.control.value),
+        on_change=lambda e: app.save_text_draft(
+            item.id, "clarification", e.control.value
+        ),
         hint="Ответьте на заданный уточняющий вопрос по существу.",
     )
 
@@ -70,7 +72,10 @@ def _text_controls(app, item) -> list[ft.Control]:
     if app.busy:
         controls.append(
             ft.Row(
-                [ft.ProgressRing(width=20, height=20), ui.muted("Отправляем…", size=12)],
+                [
+                    ft.ProgressRing(width=20, height=20),
+                    ui.muted("Отправляем…", size=12),
+                ],
                 spacing=8,
             )
         )
@@ -114,7 +119,9 @@ def clarification_screen(app) -> ft.Control:
     if main_answer is not None and main_answer.transcript:
         controls.append(
             ft.ExpansionTile(
-                title=ft.Text("Ваш основной ответ", size=14, weight=ft.FontWeight.W_600),
+                title=ft.Text(
+                    "Ваш основной ответ", size=14, weight=ft.FontWeight.W_600
+                ),
                 controls=[
                     ft.Container(
                         content=ft.Text(

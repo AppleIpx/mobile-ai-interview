@@ -1,10 +1,14 @@
 # Native STT
 
-From the repository root, set `STT_TOKEN` to the secret internal bearer token and run:
+Run from the repository root:
 
 ```sh
-experiments/p0/stt-venv/bin/python -m native_stt.server
+./scripts/stt start
+./scripts/stt status
+./scripts/stt stop
 ```
+
+The launcher reads the internal bearer token from the local `.env` and passes it through the process environment. Its log is in `.local/run/stt.log`.
 
 The service binds to `127.0.0.1:${STT_PORT:-18767}`. `STT_MODEL=small` selects the P0 small model; medium is the default. Models are loaded from P0's extracted `experiments/p0/models/faster-whisper-<model>` directory (falling back to an HF cache snapshot) without downloading. FFmpeg and ffprobe must be on PATH. The POST body is multipart with `job_id` (canonical UUID) and `file`; GET /health reports whether the inference process is running. Startup waits for the model to load. After an inference timeout or crash, health reports unavailable until another transcription request starts the worker again.
 

@@ -4,7 +4,7 @@ import logging
 import time
 
 from django.conf import settings
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from django.db import close_old_connections
 
 from apps.common.cleanup import clean_up
@@ -17,16 +17,21 @@ logger = logging.getLogger(__name__)
 class Command(BaseCommand):
     help = "Публикует задачи, восстанавливает просроченные задания и очищает данные"
 
+    def add_arguments(self, parser):
+        parser.add_argument("--once", action="store_true", help="Выполнить один проход")
+
     def handle(self, *args, **options):
         operations = (
             (dispatch_once, settings.OUTBOX_DISPATCH_INTERVAL_SECONDS),
             (recover_expired_jobs, settings.JOB_RECOVERY_INTERVAL_SECONDS),
             (clean_up, 60),
         )
-        next_run = [0.0] * len(operations)
+        if any(interval <= 0 for _, interval in operations):
+            raise CommandError("Интервалы обслуживания должны быть положительными")
+        due_at = {}
         while True:
-            for index, (operation, interval) in enumerate(operations):
-                if time.monotonic() < next_run[index]:
+            for operation, interval in operations:
+                if time.monotonic() < due_at.get(operation, 0):
                     continue
                 close_old_connections()
                 try:
@@ -34,6 +39,10 @@ class Command(BaseCommand):
                     if result and any(result.values()):
                         logger.info("%s: %s", operation.__name__, result)
                 except Exception:
+                    if options["once"]:
+                        raise
                     logger.exception("Ошибка обслуживания: %s", operation.__name__)
-                next_run[index] = time.monotonic() + interval
-            time.sleep(max(0, min(next_run) - time.monotonic()))
+                due_at[operation] = time.monotonic() + interval
+            if options["once"]:
+                return
+            time.sleep(max(0, min(due_at.values()) - time.monotonic()))

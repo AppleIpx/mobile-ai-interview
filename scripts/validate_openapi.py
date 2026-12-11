@@ -135,9 +135,7 @@ def make_registry(spec: dict[str, Any]) -> Registry:
     return Registry().with_resource(ROOT_URI, resource)
 
 
-def check_schemas(
-    spec: dict[str, Any], registry: Registry
-) -> tuple[int, list[str]]:
+def check_schemas(spec: dict[str, Any], registry: Registry) -> tuple[int, list[str]]:
     schemas = spec.get("components", {}).get("schemas", {})
     if not isinstance(schemas, dict):
         raise ValidationFailure("components.schemas должен быть объектом")
@@ -233,9 +231,7 @@ def check_media_examples(
             if method not in OPERATION_METHODS or not isinstance(operation, dict):
                 continue
             operation_location = f"paths.{path}.{method}"
-            parameters = list(shared_parameters) + list(
-                operation.get("parameters", [])
-            )
+            parameters = list(shared_parameters) + list(operation.get("parameters", []))
             for index, parameter in enumerate(parameters):
                 if not isinstance(parameter, dict):
                     continue
@@ -327,7 +323,9 @@ def main() -> int:
 
     example_count, example_errors = check_media_examples(spec, registry)
     if example_errors:
-        fail(f"примеры: {len(example_errors)} ошибок из {example_count}", example_errors)
+        fail(
+            f"примеры: {len(example_errors)} ошибок из {example_count}", example_errors
+        )
         return 1
     print(f"PASS: примеры соответствуют схемам ({example_count})")
 

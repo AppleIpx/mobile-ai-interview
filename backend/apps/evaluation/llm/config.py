@@ -76,13 +76,10 @@ class GigaChatConfig:
             try:
                 return int(raw) if raw not in (None, "") else default
             except (TypeError, ValueError) as exc:
-                raise LLMConfigError(
-                    f"Некорректное числовое значение {name}"
-                ) from exc
+                raise LLMConfigError(f"Некорректное числовое значение {name}") from exc
 
         base_dir = Path(
-            env.get("DJANGO_BASE_DIR")
-            or Path(__file__).resolve().parents[3]
+            env.get("DJANGO_BASE_DIR") or Path(__file__).resolve().parents[3]
         )
         default_ca = str(base_dir / DEFAULT_CA_RELATIVE)
         return cls(

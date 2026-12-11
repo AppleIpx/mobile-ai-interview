@@ -14,7 +14,9 @@ def _logo() -> ft.Control:
     return ft.Column(
         [
             ft.Container(
-                content=ft.Icon(ft.Icons.RECORD_VOICE_OVER, size=30, color=ft.Colors.ON_PRIMARY),
+                content=ft.Icon(
+                    ft.Icons.RECORD_VOICE_OVER, size=30, color=ft.Colors.ON_PRIMARY
+                ),
                 width=60,
                 height=60,
                 border_radius=20,
@@ -109,7 +111,13 @@ def login_screen(app) -> ft.Control:
     ]
     controls.append(backend_settings(app))
     if app.busy:
-        controls.insert(5, ft.Row([ft.ProgressRing(width=20, height=20)], alignment=ft.MainAxisAlignment.CENTER))
+        controls.insert(
+            5,
+            ft.Row(
+                [ft.ProgressRing(width=20, height=20)],
+                alignment=ft.MainAxisAlignment.CENTER,
+            ),
+        )
     return ft.Column(
         controls,
         spacing=14,
@@ -207,7 +215,13 @@ def register_screen(app) -> ft.Control:
     ]
     controls.append(backend_settings(app))
     if app.busy:
-        controls.insert(6, ft.Row([ft.ProgressRing(width=20, height=20)], alignment=ft.MainAxisAlignment.CENTER))
+        controls.insert(
+            6,
+            ft.Row(
+                [ft.ProgressRing(width=20, height=20)],
+                alignment=ft.MainAxisAlignment.CENTER,
+            ),
+        )
     return ft.Column(
         controls,
         spacing=14,

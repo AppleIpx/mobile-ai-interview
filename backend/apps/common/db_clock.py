@@ -1,4 +1,5 @@
 """PostgreSQL wall clock for distributed job deadlines and leases."""
+
 from django.db import connection
 
 

@@ -456,6 +456,11 @@ class InterviewFlowTests(TestCase):
         self.assertEqual(
             invalid.json()["error"]["code"], "INVALID_INPUT"
         )
+        bad_cursor = self.client.get("/api/v1/interviews?cursor=not-base64")
+        self.assertEqual(bad_cursor.status_code, 400)
+        self.assertEqual(
+            bad_cursor.json()["error"]["code"], "INVALID_INPUT"
+        )
 
     def test_finish_cancels_drafts_and_closes(self):
         interview = self.make(count=2)

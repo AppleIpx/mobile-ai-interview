@@ -60,15 +60,19 @@ ensure_test_tls() {
     chmod 700 "$TEST_TLS_DIR"
     if [ ! -s "$TEST_TLS_DIR/server.key" ] ||
        ! openssl x509 -in "$TEST_TLS_DIR/server.crt" -noout -checkend 3600 >/dev/null 2>&1 ||
-       ! openssl verify -CAfile "$TEST_TLS_DIR/server.crt" -verify_hostname proxy "$TEST_TLS_DIR/server.crt" >/dev/null 2>&1; then
+       ! openssl verify -CAfile "$TEST_TLS_DIR/server.crt" -verify_hostname backend "$TEST_TLS_DIR/server.crt" >/dev/null 2>&1; then
         openssl req -x509 -newkey rsa:2048 -nodes -days 2 \
-            -subj "/CN=proxy" \
-            -addext "subjectAltName=DNS:proxy,DNS:localhost,IP:127.0.0.1" \
+            -subj "/CN=backend" \
+            -addext "subjectAltName=DNS:backend,DNS:localhost,IP:127.0.0.1" \
             -keyout "$TEST_TLS_DIR/server.key" \
             -out "$TEST_TLS_DIR/server.crt" >/dev/null 2>&1
         chmod 600 "$TEST_TLS_DIR/server.key"
         chmod 644 "$TEST_TLS_DIR/server.crt"
     fi
+    if ! cmp -s "$TEST_TLS_DIR/server.key" "$TEST_TLS_DIR/gunicorn.key"; then
+        cat "$TEST_TLS_DIR/server.key" >"$TEST_TLS_DIR/gunicorn.key"
+    fi
+    chmod 644 "$TEST_TLS_DIR/gunicorn.key"
 }
 
 cleanup() {
@@ -82,17 +86,14 @@ ensure_test_tls
 log "изолированный Compose project $TEST_PROJECT: проверка config"
 compose_test config --quiet
 
-log "запуск test postgres/redis/backend/proxy"
-compose_test up -d --build postgres redis backend proxy
+log "запуск test postgres/redis/backend"
+compose_test up -d --build --wait --wait-timeout 180 postgres redis backend
 log "Django system checks"
 compose_test run --rm backend python manage.py check </dev/null
 
 log "проверка отсутствия несозданных миграций"
 compose_test run --rm backend \
     python manage.py makemigrations --check --dry-run </dev/null
-
-log "миграции тестовой БД для gunicorn-сервиса за proxy"
-compose_test run --rm backend python manage.py migrate --noinput </dev/null
 
 log "Django test runner (separate database and Redis)"
 compose_test run --rm \

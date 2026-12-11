@@ -96,7 +96,11 @@ def validate_snapshot_rubric(rubric: Any) -> None:
             schema_errors=["rubric.criteria.weight"],
         )
     max_score = rubric.get("max_score", 100)
-    if isinstance(max_score, bool) or not isinstance(max_score, int) or max_score != 100:
+    if (
+        isinstance(max_score, bool)
+        or not isinstance(max_score, int)
+        or max_score != 100
+    ):
         raise LLMSchemaError(
             "max_score snapshot-рубрики должен быть 100",
             schema_errors=["rubric.max_score"],
@@ -137,7 +141,8 @@ def _validate_question(value: Any) -> str:
         )
     if question.count("?") != 1:
         raise LLMSchemaError(
-            "question должен содержать ровно один ?", schema_errors=["question.sentence"]
+            "question должен содержать ровно один ?",
+            schema_errors=["question.sentence"],
         )
     if _SENTENCE_BOUNDARY.search(question[:-1]):
         raise LLMSchemaError(
@@ -150,7 +155,9 @@ def _validate_question(value: Any) -> str:
 def validate_decision_payload(payload: Any) -> dict[str, Any]:
     """Валидировать decision; вернуть нормализованный вид без лишних полей."""
     if not isinstance(payload, dict):
-        raise LLMSchemaError("Decision должен быть объектом", schema_errors=["decision"])
+        raise LLMSchemaError(
+            "Decision должен быть объектом", schema_errors=["decision"]
+        )
     extra = set(payload) - DECISION_FIELDS
     if extra:
         raise LLMSchemaError(
@@ -177,9 +184,7 @@ def validate_decision_payload(payload: Any) -> dict[str, Any]:
             )
         uncertainty = payload.get("uncertainty")
         if not isinstance(uncertainty, str) or not uncertainty.strip():
-            raise LLMSchemaError(
-                "uncertainty пуст", schema_errors=["uncertainty"]
-            )
+            raise LLMSchemaError("uncertainty пуст", schema_errors=["uncertainty"])
         if len(uncertainty.strip()) > MAX_UNCERTAINTY_LENGTH:
             raise LLMSchemaError(
                 "uncertainty длиннее лимита", schema_errors=["uncertainty.length"]
@@ -208,7 +213,9 @@ def validate_decision_payload(payload: Any) -> dict[str, Any]:
         )
     if uncertainty is not None:
         if not isinstance(uncertainty, str):
-            raise LLMSchemaError("uncertainty должен быть строкой", schema_errors=["uncertainty"])
+            raise LLMSchemaError(
+                "uncertainty должен быть строкой", schema_errors=["uncertainty"]
+            )
         if len(uncertainty.strip()) > MAX_UNCERTAINTY_LENGTH:
             raise LLMSchemaError(
                 "uncertainty длиннее лимита", schema_errors=["uncertainty.length"]

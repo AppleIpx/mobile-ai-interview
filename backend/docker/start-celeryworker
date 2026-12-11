@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+
+exec celery -A config worker -Q transcription,default --loglevel=INFO --concurrency=1

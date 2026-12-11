@@ -23,14 +23,16 @@ class RequestIDMiddleware:
         return response
 
 
-def _error_payload(request, code: str, message: str) -> dict:
-    return {
-        "error": {
-            "code": code,
-            "message": message,
-            "request_id": getattr(request, "request_id", str(uuid.uuid4())),
-        }
-    }
+def _error_payload(request_id: str, code: str, message: str) -> dict:
+    return {"error": {"code": code, "message": message, "request_id": request_id}}
+
+
+def request_too_large(request_id: str) -> JsonResponse:
+    return JsonResponse(
+        _error_payload(request_id, FILE_TOO_LARGE, "Превышен размер запроса"),
+        status=413,
+        headers={"X-Request-ID": request_id},
+    )
 
 
 class RequestSizeErrorMiddleware:
@@ -44,18 +46,14 @@ class RequestSizeErrorMiddleware:
             length = int(request.META.get("CONTENT_LENGTH") or 0)
         except (TypeError, ValueError):
             length = 0
-        if length > settings.DATA_UPLOAD_MAX_MEMORY_SIZE:
-            return JsonResponse(
-                _error_payload(request, FILE_TOO_LARGE, "Превышен размер запроса"),
-                status=413,
-            )
-        try:
-            return self.get_response(request)
-        except RequestDataTooBig:
-            return JsonResponse(
-                _error_payload(request, FILE_TOO_LARGE, "Превышен размер запроса"),
-                status=413,
-            )
+        if length > settings.MAX_REQUEST_BODY_BYTES:
+            return request_too_large(request.request_id)
+        return self.get_response(request)
+
+    def process_exception(self, request, exception):
+        if isinstance(exception, RequestDataTooBig):
+            return request_too_large(request.request_id)
+        return None
 
 
 class SchemaGateMiddleware:
@@ -74,7 +72,7 @@ class SchemaGateMiddleware:
             if not status.current:
                 return JsonResponse(
                     _error_payload(
-                        request,
+                        request.request_id,
                         SERVICE_UNAVAILABLE,
                         "База данных ещё не готова: примените миграции",
                     ),

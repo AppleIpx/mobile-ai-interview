@@ -2,23 +2,24 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import ssl
 import urllib.error
 import urllib.request
 import uuid
-
-from django.conf import settings
-from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase
-from django.utils import timezone
-from redis import Redis
-from rest_framework.test import APIClient
+from urllib.parse import urlsplit
 
 from apps.evaluation.models import Evaluation
 from apps.evaluation.scoring import validate_payload
 from apps.interviews.models import Answer, InterviewItem, ItemState, Job
+from django.conf import settings
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase
+from redis import Redis
+from rest_framework.test import APIClient
+
 from tests.openapi_support import OpenAPIValidator
 from tests.support import (
     CONSENT_VERSION,
@@ -393,8 +394,8 @@ class OperationContractTests(TestCase):
         InterviewItem.objects.filter(pk=item_id).update(state=ItemState.EVALUATED)
 
 
-class ProxySurfaceTests(TestCase):
-    """HTTP-порт публикует только health; nginx отдаёт JSON 413; HTTPS 429."""
+class HttpsSurfaceTests(TestCase):
+    """Прямые HTTPS-ответы Gunicorn и Django."""
 
     @classmethod
     def setUpClass(cls):
@@ -402,34 +403,31 @@ class ProxySurfaceTests(TestCase):
         cls.validator = OpenAPIValidator()
 
     def setUp(self):
-        self.base = os.environ.get("TEST_PROXY_URL")
-        self.tls_base = os.environ.get("TEST_PROXY_TLS_URL")
-        self.tls_ca = os.environ.get("TEST_TLS_CA")
-        if not self.base:
-            self.skipTest("TEST_PROXY_URL не задан (тест вне test Compose)")
+        self.base = os.environ.get("TEST_HTTPS_URL")
+        tls_ca = os.environ.get("TEST_TLS_CA")
+        if not self.base or not tls_ca:
+            self.skipTest("TEST_HTTPS_URL/TEST_TLS_CA не заданы")
+        self.context = ssl.create_default_context(cafile=tls_ca)
         self.opener = urllib.request.build_opener(
-            urllib.request.ProxyHandler({})
+            urllib.request.ProxyHandler({}),
+            urllib.request.HTTPSHandler(context=self.context),
         )
-        if self.tls_base and self.tls_ca:
-            context = ssl.create_default_context(cafile=self.tls_ca)
-            self.tls_opener = urllib.request.build_opener(
-                urllib.request.ProxyHandler({}),
-                urllib.request.HTTPSHandler(context=context),
-            )
-        else:
-            self.tls_opener = None
 
     def _get(self, path):
         return self.opener.open(self.base + path, timeout=10)
 
-    def _post_tls_login(self, email, password):
+    def _post_tls_login(self, email, password, claimed_ip):
         request = urllib.request.Request(
-            self.tls_base + "/api/v1/auth/login",
+            self.base + "/api/v1/auth/login",
             data=json.dumps({"email": email, "password": password}).encode(),
             method="POST",
-            headers={"Content-Type": "application/json"},
+            headers={
+                "Content-Type": "application/json",
+                "X-Real-IP": claimed_ip,
+                "X-Forwarded-For": claimed_ip,
+            },
         )
-        return self.tls_opener.open(request, timeout=10)
+        return self.opener.open(request, timeout=10)
 
     def _clear_rate_limit_keys(self):
         client = Redis(
@@ -447,42 +445,46 @@ class ProxySurfaceTests(TestCase):
         finally:
             client.close()
 
-    def test_http_exposes_only_health(self):
-        health = self._get("/health/live")
-        self.assertEqual(health.status, 200)
+    def test_https_health_and_authenticated_api(self):
+        with self._get("/health/ready") as health:
+            self.assertEqual(health.status, 200)
         with self.assertRaises(urllib.error.HTTPError) as blocked:
             self._get("/api/v1/me")
-        self.assertEqual(blocked.exception.code, 404)
+        self.assertEqual(blocked.exception.code, 401)
 
-    def test_nginx_413_is_contract_json(self):
-        body = b"x" * (22 * 1024 * 1024)
-        request = urllib.request.Request(
-            self.base + "/api/v1/auth/login",
-            data=body,
-            method="POST",
-            headers={"Content-Type": "application/json"},
+    def test_oversized_request_is_contract_json(self):
+        endpoint = urlsplit(self.base)
+        connection = http.client.HTTPSConnection(
+            endpoint.hostname, endpoint.port, context=self.context, timeout=30
         )
-        with self.assertRaises(urllib.error.HTTPError) as caught:
-            self.opener.open(request, timeout=30)
-        self.assertEqual(caught.exception.code, 413)
-        payload = json.loads(caught.exception.read())
-        self.assertEqual(payload["error"]["code"], "FILE_TOO_LARGE")
-        uuid.UUID(payload["error"]["request_id"])
-        self.assertEqual(
-            caught.exception.headers.get_content_type(), "application/json"
-        )
+        try:
+            # Отправляем только заголовки: сервер должен отказать до чтения тела.
+            connection.request(
+                "POST",
+                "/api/v1/auth/login",
+                headers={
+                    "Content-Length": str(22 * 1024 * 1024),
+                    "Content-Type": "application/json",
+                },
+            )
+            with connection.getresponse() as response:
+                self.assertEqual(response.status, 413)
+                self.assertEqual(response.headers.get_content_type(), "application/json")
+                payload = json.loads(response.read())
+                self.assertEqual(payload["error"]["code"], "FILE_TOO_LARGE")
+                uuid.UUID(payload["error"]["request_id"])
+        finally:
+            connection.close()
 
-    def test_https_proxy_returns_contract_429_with_retry_after(self):
-        if self.tls_opener is None:
-            self.skipTest("TEST_PROXY_TLS_URL/TEST_TLS_CA не заданы")
+    def test_https_returns_contract_429_with_retry_after(self):
         self._clear_rate_limit_keys()
-        email = "proxy-rate-limit@example.com"
-        for _ in range(5):
+        email = "https-rate-limit@example.com"
+        for index in range(1, 6):
             with self.assertRaises(urllib.error.HTTPError) as failed:
-                self._post_tls_login(email, "WrongPass12345")
+                self._post_tls_login(email, "WrongPass12345", f"192.0.2.{index}")
             self.assertEqual(failed.exception.code, 401)
         with self.assertRaises(urllib.error.HTTPError) as caught:
-            self._post_tls_login(email, "WrongPass12345")
+            self._post_tls_login(email, "WrongPass12345", "192.0.2.6")
         self.assertEqual(caught.exception.code, 429)
         retry_after = caught.exception.headers.get("Retry-After")
         self.assertIsNotNone(retry_after)

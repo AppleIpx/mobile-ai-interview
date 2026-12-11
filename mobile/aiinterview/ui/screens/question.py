@@ -78,7 +78,10 @@ def _text_controls(app, item) -> list[ft.Control]:
     if app.busy:
         controls.append(
             ft.Row(
-                [ft.ProgressRing(width=20, height=20), ui.muted("Отправляем…", size=12)],
+                [
+                    ft.ProgressRing(width=20, height=20),
+                    ui.muted("Отправляем…", size=12),
+                ],
                 spacing=8,
             )
         )
@@ -114,7 +117,9 @@ def question_screen(app) -> ft.Control:
                 [
                     ft.Row(
                         [
-                            ui.chip(mode_label(interview.mode), color=ft.Colors.PRIMARY),
+                            ui.chip(
+                                mode_label(interview.mode), color=ft.Colors.PRIMARY
+                            ),
                             ui.chip(
                                 f"Уточнений: {interview.clarifications_used}/3",
                                 color=ft.Colors.ON_SURFACE_VARIANT,

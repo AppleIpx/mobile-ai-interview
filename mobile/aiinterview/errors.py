@@ -80,7 +80,9 @@ class NetworkError(AppError):
 class ConsentRequired(ApiError):
     code = "CONSENT_REQUIRED"
 
-    def __init__(self, message: str, *, version: str | None = None, **kwargs: Any) -> None:
+    def __init__(
+        self, message: str, *, version: str | None = None, **kwargs: Any
+    ) -> None:
         super().__init__(message, **kwargs)
         self.version = version
 

@@ -22,10 +22,13 @@ class ReadinessTests(TestCase):
         self.assertEqual(body["status"], "ok")
         self.assertEqual(body["checks"]["migrations"], "ok")
         self.assertEqual(body["checks"]["database"], "ok")
+        cache_control = response.headers["Cache-Control"]
+        self.assertIn("no-cache", cache_control)
+        self.assertIn("no-store", cache_control)
 
     def test_ready_stays_diagnostic_when_migrations_pending(self):
         with patch(
-            "apps.health.views.schema_status",
+            "apps.health.services.schema_status",
             return_value=SimpleNamespace(current=False, pending=["x"]),
         ):
             response = self.client.get("/health/ready")
@@ -37,8 +40,8 @@ class ReadinessTests(TestCase):
         self.assertEqual(self.client.get("/health/live").status_code, 200)
 
     def test_ready_reports_unavailable_dependencies_without_crash(self):
-        with patch("apps.health.views._database_status", return_value="unavailable"), patch(
-            "apps.health.views._redis_status", return_value="unavailable"
+        with patch("apps.health.services._database_status", return_value="unavailable"), patch(
+            "apps.health.services._redis_status", return_value="unavailable"
         ):
             response = self.client.get("/health/ready")
         self.assertEqual(response.status_code, 503)
@@ -46,6 +49,10 @@ class ReadinessTests(TestCase):
         self.assertEqual(body["checks"]["database"], "unavailable")
         self.assertEqual(body["checks"]["redis"], "unavailable")
         self.assertEqual(self.client.get("/health/live").status_code, 200)
+        # После снятия подмены readiness восстанавливается без кеша.
+        recovered = self.client.get("/health/ready")
+        self.assertEqual(recovered.status_code, 200)
+        self.assertEqual(recovered.json()["status"], "ok")
 
     def test_business_api_closed_before_migrations_but_health_open(self):
         with patch(
@@ -59,7 +66,7 @@ class ReadinessTests(TestCase):
         self.assertEqual(health.status_code, 200)
 
 
-@override_settings(DATA_UPLOAD_MAX_MEMORY_SIZE=16)
+@override_settings(DATA_UPLOAD_MAX_MEMORY_SIZE=16, MAX_REQUEST_BODY_BYTES=16)
 class RequestTooLargeTests(TestCase):
     def test_oversized_body_returns_contract_json_413(self):
         response = APIClient().post(

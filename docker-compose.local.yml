@@ -1,0 +1,113 @@
+name: aiinterview
+
+x-django: &django
+  image: ${AIINTERVIEW_BACKEND_IMAGE:-aiinterview-backend}
+  pull_policy: never
+  env_file: .env
+  environment:
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    REDIS_HOST: redis
+    REDIS_PORT: "6379"
+    PRIVATE_MEDIA_ROOT: /app/private-media
+    CATALOG_CONTENT_ROOT: /content
+  volumes:
+    - media_data:/app/private-media
+    - ./content:/content:ro
+    - ./backend/apps:/app/apps:ro
+    - ./backend/config:/app/config:ro
+  networks: [internal]
+
+services:
+  postgres:
+    image: postgres:18.6-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:8.10.3
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+      - {type: bind, source: ./.local/redis/redis.conf, target: /usr/local/etc/redis/redis.conf, read_only: true, bind: {create_host_path: false}}
+    networks: [internal]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    <<: *django
+    build: ./backend
+    restart: unless-stopped
+    command: /start
+    ports:
+      - "127.0.0.1:${AIINTERVIEW_TLS_PORT:-18766}:8000"
+      - "${AIINTERVIEW_TLS_BIND:-127.0.0.1}:${AIINTERVIEW_TLS_PORT:-18766}:8000"
+    volumes:
+      - media_data:/app/private-media
+      - ./content:/content:ro
+      - ./backend/apps:/app/apps:ro
+      - ./backend/config:/app/config:ro
+      - {type: bind, source: ./.local/tls/ca.crt, target: /run/tls/ca.crt, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: ./.local/tls/server.crt, target: /run/tls/server.crt, read_only: true, bind: {create_host_path: false}}
+      - {type: bind, source: ./.local/tls/gunicorn.key, target: /run/tls/gunicorn.key, read_only: true, bind: {create_host_path: false}}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  celery:
+    <<: *django
+    container_name: aiinterview-celery_local
+    restart: unless-stopped
+    ports: []
+    command: /start-celeryworker
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, /healthcheck, worker]
+      interval: 15s
+      timeout: 8s
+      retries: 6
+
+  maintenance:
+    <<: *django
+    restart: unless-stopped
+    command: python manage.py maintain_interviews
+    healthcheck:
+      disable: true
+    depends_on:
+      celery:
+        condition: service_healthy
+
+networks:
+  internal:
+    name: aiinterview_internal
+
+volumes:
+  postgres_data:
+    name: aiinterview_postgres_data
+  redis_data:
+    name: aiinterview_redis_data
+  media_data:
+    name: aiinterview_media_data

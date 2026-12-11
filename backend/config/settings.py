@@ -102,14 +102,11 @@ LOGIN_REQUEST_LIMIT = int(env("LOGIN_REQUEST_LIMIT", "30"))
 LOGIN_RATE_WINDOW_SECONDS = int(env("LOGIN_RATE_WINDOW_SECONDS", "900"))
 RATE_LIMIT_KEY_PREFIX = env("RATE_LIMIT_KEY_PREFIX", "aiinterview:ratelimit")
 
-# Клиентский IP доверяется только из заголовка, который перезаписывает наш
-# reverse proxy. X-Forwarded-For приложением не читается.
-TRUST_REAL_IP_HEADER = env("TRUST_REAL_IP_HEADER", "1") == "1"
-
 # Документированные лимиты: 20 MiB файл плюс запас на multipart-обвязку.
 DATA_UPLOAD_MAX_MEMORY_SIZE = int(
     env("DATA_UPLOAD_MAX_MEMORY_SIZE", str(21 * 1024 * 1024))
 )
+MAX_REQUEST_BODY_BYTES = min(DATA_UPLOAD_MAX_MEMORY_SIZE, 21 * 1024 * 1024)
 FILE_UPLOAD_MAX_MEMORY_SIZE = int(
     env("FILE_UPLOAD_MAX_MEMORY_SIZE", str(21 * 1024 * 1024))
 )
@@ -228,10 +225,6 @@ USE_I18N = True
 USE_TZ = True
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-USE_X_FORWARDED_HOST = True
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
-CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 
 LOGGING = {
     "version": 1,

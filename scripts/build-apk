@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Сборка debug APK мобильного клиента P6 (Flet 1.1.4, arm64-v8a).
-# Release-подпись не выполняется. Тяжёлая операция: preflight --heavy.
+# Сборка Android APK существующим ключом приложения.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -19,27 +18,21 @@ PYTHON_VERSION="${AIINTERVIEW_BUILD_PYTHON_VERSION:-3.12}"
 ARCH="${AIINTERVIEW_BUILD_ARCH:-arm64-v8a}"
 
 mkdir -p "$ARTIFACT_DIR" "$LOG_DIR"
+ARTIFACT_DIR="$(cd "$ARTIFACT_DIR" && pwd)"
 exec > >(tee -a "$LOG_FILE") 2>&1
 
 log "build-apk: старт $STAMP"
-"$SCRIPT_DIR/preflight" --heavy
 
 unset VIRTUAL_ENV
 require_cmd uv
 require_cmd openssl
 require_cmd unzip
+require_cmd rsync
 [ -d "$MOBILE_DIR" ] || die "нет каталога $MOBILE_DIR"
 [ -f "$TLS_DIR/ca.crt" ] || die "нет $TLS_DIR/ca.crt; выполните ./scripts/setup"
 if grep -q "PRIVATE KEY" "$TLS_DIR/ca.crt"; then
     die "в $TLS_DIR/ca.crt обнаружен приватный ключ; сборка остановлена"
 fi
-
-# Актуальный публичный CA попадает в Python-пакет (app.zip) и assets.
-mkdir -p "$MOBILE_DIR/assets"
-cp "$TLS_DIR/ca.crt" "$MOBILE_DIR/aiinterview/ca.crt"
-cp "$TLS_DIR/ca.crt" "$MOBILE_DIR/assets/ca.crt"
-chmod 644 "$MOBILE_DIR/aiinterview/ca.crt" "$MOBILE_DIR/assets/ca.crt"
-log "CA скопирован в mobile/aiinterview/ca.crt и mobile/assets/ca.crt"
 
 export HOME="${P0_HOME:-$P0_DIR/home}"
 export ANDROID_HOME="${ANDROID_HOME:-$P0_DIR/android-sdk}"
@@ -57,14 +50,6 @@ if [ -n "$DART_BRIDGE_CACHE" ]; then
 fi
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$HOME/flutter/3.47.9/bin:$PATH"
 
-log "HOME=$HOME"
-log "ANDROID_HOME=$ANDROID_HOME"
-log "JAVA_HOME=$JAVA_HOME"
-log "GRADLE_USER_HOME=$GRADLE_USER_HOME"
-log "FLET_CACHE_DIR=$FLET_CACHE_DIR"
-log "PUB_CACHE=$PUB_CACHE"
-log "UV_CACHE_DIR=$UV_CACHE_DIR"
-
 uv lock --project "$MOBILE_DIR" --check >/dev/null
 uv sync --project "$MOBILE_DIR" --frozen >/dev/null
 [ -x "$MOBILE_DIR/.venv/bin/flet" ] || die "flet CLI не установлен в mobile/.venv"
@@ -72,7 +57,14 @@ uv sync --project "$MOBILE_DIR" --frozen >/dev/null
 BUILD_DIR="$(mktemp -d "$ARTIFACT_DIR/source.XXXXXX")"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 cp "$MOBILE_DIR/main.py" "$MOBILE_DIR/pyproject.toml" "$BUILD_DIR/"
-cp -R "$MOBILE_DIR/aiinterview" "$MOBILE_DIR/assets" "$BUILD_DIR/"
+rsync -a --exclude='__pycache__/' --exclude='*.pyc' --exclude='ca.crt' \
+    "$MOBILE_DIR/aiinterview" "$BUILD_DIR/"
+mkdir -p "$BUILD_DIR/assets"
+if [ -d "$MOBILE_DIR/assets" ]; then
+    rsync -a --exclude='ca.crt' "$MOBILE_DIR/assets/" "$BUILD_DIR/assets/"
+fi
+cp "$TLS_DIR/ca.crt" "$BUILD_DIR/aiinterview/ca.crt"
+cp "$TLS_DIR/ca.crt" "$BUILD_DIR/assets/ca.crt"
 
 BUILD_STARTED="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 BUILD_OUTPUT="$(mktemp -d "$ARTIFACT_DIR/current-build.XXXXXX")"
@@ -114,8 +106,8 @@ AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt 2>/dev/null | sort -
 BADGING_FILE="$ARTIFACT_DIR/apk-badging.txt"
 MANIFEST_FILE="$ARTIFACT_DIR/apk-manifest.txt"
 if [ -n "$AAPT" ] && [ -x "$AAPT" ]; then
-    "$AAPT" dump badging "$APK" >"$BADGING_FILE" 2>&1 || true
-    "$AAPT" dump xmltree "$APK" AndroidManifest.xml >"$MANIFEST_FILE" 2>&1 || true
+    "$AAPT" dump badging "$APK" >"$BADGING_FILE"
+    "$AAPT" dump xmltree "$APK" AndroidManifest.xml >"$MANIFEST_FILE"
 else
     die "aapt не найден; проверка manifest невозможна"
 fi
@@ -128,25 +120,9 @@ grep -Fq 'certificate SHA-256 digest: 64e8280790e82ddfc8e02cba2276fb005bb2c145e8
     "$ARTIFACT_DIR/apk-signature.txt" || die "APK подписан другим ключом"
 python3 "$SCRIPT_DIR/verify-apk.py" "$APK" "$MANIFEST_FILE" "$TLS_DIR/ca.crt" || die "проверка APK не пройдена"
 
-ALLOW_BACKUP="$(grep -o 'allowBackup.*' "$MANIFEST_FILE" 2>/dev/null | head -1 || true)"
-if [ -f "$MANIFEST_FILE" ] && ! grep -q "allowBackup" "$MANIFEST_FILE"; then
-    warn "в manifest не найден allowBackup; проверьте вручную"
-fi
-
-# Приватный ключ CA не должен попасть в APK; публичный CA должен быть в app.zip.
-TMP_APP_ZIP="$(mktemp "$ARTIFACT_DIR/appzip.XXXXXX")"
-unzip -p "$APK" assets/app.zip >"$TMP_APP_ZIP" 2>/dev/null || true
-CA_IN_APP="no"
-if [ -s "$TMP_APP_ZIP" ] && unzip -Z1 "$TMP_APP_ZIP" 2>/dev/null | grep -qx "aiinterview/ca.crt"; then
-    CA_IN_APP="yes"
-fi
-PRIVATE_KEY_FOUND="no"
-if unzip -p "$APK" 'assets/*' 2>/dev/null | grep -aq "PRIVATE KEY"; then
-    PRIVATE_KEY_FOUND="yes"
-fi
-rm -f "$TMP_APP_ZIP"
-
-if [ "$PRIVATE_KEY_FOUND" = "yes" ]; then
+# Python-валидатор проверяет manifest, CA и содержимое app.zip.
+# Этот проход дополнительно проверяет ресурсы внешнего архива.
+if unzip -p "$APK" 'assets/*' 2>/dev/null | grep -a 'PRIVATE KEY' >/dev/null; then
     die "в APK найден приватный ключ"
 fi
 mv "$APK" "$RESULT_APK"
@@ -156,31 +132,16 @@ cat >"$ARTIFACT_DIR/apk-meta.json" <<EOF
 {
   "built_at_utc": "$BUILD_FINISHED",
   "started_at_utc": "$BUILD_STARTED",
-  "exit_code": $BUILD_EXIT,
   "apk": "$(basename "$APK")",
   "sha256": "$SHA256",
   "size_bytes": $SIZE_BYTES,
   "bundle_id": "$BUNDLE_ID",
   "python_version": "$PYTHON_VERSION",
-  "arch": "$ARCH",
-  "ca_in_app_zip": "$CA_IN_APP",
-  "private_key_found": "$PRIVATE_KEY_FOUND",
-  "allow_backup_manifest_line": $(printf '%s' "$ALLOW_BACKUP" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))')
+  "arch": "$ARCH"
 }
 EOF
 
 printf '%s  %s\n' "$SHA256" "$APK" >"$ARTIFACT_DIR/apk-sha256.txt"
-
-if [ "$PRIVATE_KEY_FOUND" = "yes" ]; then
-    log "RESULT: FAIL (в APK найден приватный ключ)"
-    exit 1
-fi
-if [ "$CA_IN_APP" != "yes" ]; then
-    warn "ca.crt не найден внутри assets/app.zip; приложение может не найти CA"
-fi
-if [ -n "$ALLOW_BACKUP" ] && ! printf '%s' "$ALLOW_BACKUP" | grep -q "0x0"; then
-    warn "allowBackup не равен false: $ALLOW_BACKUP"
-fi
 
 log "APK: $APK"
 log "SHA-256: $SHA256"

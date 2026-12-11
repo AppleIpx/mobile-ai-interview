@@ -141,7 +141,9 @@ def statistics_screen(app) -> ft.Control:
             recs = [
                 ft.Row(
                     [
-                        ft.Icon(ft.Icons.LIGHTBULB_OUTLINE, size=15, color=ft.Colors.ORANGE),
+                        ft.Icon(
+                            ft.Icons.LIGHTBULB_OUTLINE, size=15, color=ft.Colors.ORANGE
+                        ),
                         ft.Text(rec, size=12, expand=True),
                     ],
                     spacing=6,

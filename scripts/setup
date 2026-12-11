@@ -27,14 +27,34 @@ set_env() {
     mv "$tmp" "$ENV_FILE"
 }
 
-iface="$(route -n get default 2>/dev/null | awk '/interface:/ {print $2}')"
-LAN_IP="$(ipconfig getifaddr "${iface:-en0}" 2>/dev/null || ipconfig getifaddr en0 2>/dev/null || true)"
+find_lan_ip() {
+    local default_interface interface address
+    default_interface="$(route -n get default 2>/dev/null | awk '/interface:/ {print $2}')"
+    for interface in $default_interface $(ifconfig -l); do
+        # Маршрут по умолчанию может проходить через VPN.
+        case "$interface" in
+            en[0-9]*) ;;
+            *) continue ;;
+        esac
+        address="$(ipconfig getifaddr "$interface" 2>/dev/null || true)"
+        case "$address" in
+            ""|169.254.*) continue ;;
+        esac
+        printf '%s\n' "$address"
+        return
+    done
+    return 1
+}
+
+LAN_IP="$(find_lan_ip || true)"
 [ -n "$LAN_IP" ] || die "Mac не получил LAN IPv4. Подключите его к сети телефона."
 
+set_env AIINTERVIEW_TLS_PORT "${AIINTERVIEW_TLS_PORT:-18766}"
+set_env POSTGRES_DB "${POSTGRES_DB:-aiinterview}"
+set_env POSTGRES_USER "${POSTGRES_USER:-aiinterview}"
 set_env AIINTERVIEW_LAN_IP "$LAN_IP"
 set_env AIINTERVIEW_TLS_BIND "$LAN_IP"
 set_env DJANGO_ALLOWED_HOSTS "localhost,127.0.0.1,backend,host.docker.internal,10.0.2.2,$LAN_IP"
-set_env DJANGO_CSRF_TRUSTED_ORIGINS "https://localhost:$AIINTERVIEW_TLS_PORT,https://127.0.0.1:$AIINTERVIEW_TLS_PORT,https://$LAN_IP:$AIINTERVIEW_TLS_PORT"
 
 for key in DJANGO_SECRET_KEY POSTGRES_PASSWORD REDIS_PASSWORD STT_TOKEN; do
     if [ -z "${!key:-}" ]; then
@@ -87,9 +107,17 @@ EXTENSIONS
         -set_serial "0x$(openssl rand -hex 16)" -days 365 -sha256 -extfile "$tmp/extensions" \
         -out "$tmp/server.crt" 2>/dev/null
     openssl verify -CAfile "$TLS_DIR/ca.crt" -verify_ip "$LAN_IP" "$tmp/server.crt"
-    # nginx видит текущие файлы через отдельные bind mounts.
     cat "$tmp/server.key" >"$TLS_DIR/server.key"
     cat "$tmp/server.crt" >"$TLS_DIR/server.crt"
 fi
 
-log "Конфигурация готова, TLS проверен для $LAN_IP"
+# Каталог TLS закрыт на хосте. Gunicorn получает только эту копию ключа
+# через read-only mount и может прочитать её без привилегий root.
+gunicorn_key="$TLS_DIR/gunicorn.key"
+if ! cmp -s "$TLS_DIR/server.key" "$gunicorn_key"; then
+    cat "$TLS_DIR/server.key" >"$gunicorn_key"
+fi
+chmod 644 "$TLS_DIR/ca.crt" "$TLS_DIR/server.crt" "$gunicorn_key"
+
+log "Конфигурация готова"
+log "Адрес для телефона: https://$LAN_IP:$AIINTERVIEW_TLS_PORT"

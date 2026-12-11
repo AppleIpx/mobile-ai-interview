@@ -275,7 +275,7 @@ class OutboxQueueTests(WorkerFixture):
             def __init__(self):
                 self.calls = []
 
-            def send_task(self, name, args, queue):
+            def send_task(self, name, args, queue, **kwargs):
                 self.calls.append((name, args, queue))
 
         fake = FakeApp()

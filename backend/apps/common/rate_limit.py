@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import ipaddress
 from functools import lru_cache
 
 from django.conf import settings
@@ -62,19 +61,8 @@ def _client() -> Redis:
 
 
 def client_ip(request) -> str:
-    """Возвращает IP, доверяя только X-Real-IP от нашего reverse proxy.
-
-    X-Forwarded-For не читается: nginx перезаписывает его, но приложение всё
-    равно не должно зависеть от произвольной клиентской цепочки.
-    """
-    if settings.TRUST_REAL_IP_HEADER:
-        raw = request.headers.get("X-Real-IP", "").strip()
-        if raw:
-            try:
-                return str(ipaddress.ip_address(raw))
-            except ValueError:
-                pass
-    return request.META.get("REMOTE_ADDR", "unknown")
+    """Адрес TCP-клиента, переданный Gunicorn в WSGI."""
+    return request.META.get("REMOTE_ADDR") or "unknown"
 
 
 def _digest(value: str) -> str:
@@ -100,12 +88,7 @@ def _consume(key: str) -> tuple[int, int]:
     return int(result[0]), max(1, int(result[1]))
 
 
-def enforce_login_request_limit(request) -> None:
-    """Лимит на количество запросов login с одного IP."""
-    if not settings.RATE_LIMIT_ENABLED:
-        return
-    ip = client_ip(request)
-    key = _key("login-request", ip)
+def _enforce_limit(key: str, limit: int) -> None:
     try:
         count, ttl = _consume(key)
     except RateLimitUnavailable as exc:
@@ -114,36 +97,25 @@ def enforce_login_request_limit(request) -> None:
             SERVICE_UNAVAILABLE,
             "Сервис ограничения попыток временно недоступен",
         ) from exc
-    if count > settings.LOGIN_REQUEST_LIMIT:
+    if count > limit:
         raise Throttled(wait=ttl)
 
 
-def reserve_login_failure_slot(email: str, request) -> None:
-    """Резервирует попытку до проверки пароля.
+def enforce_login_request_limit(ip: str) -> None:
+    if settings.RATE_LIMIT_ENABLED:
+        _enforce_limit(_key("login-request", ip), settings.LOGIN_REQUEST_LIMIT)
 
-    Слот возвращается при успешном входе. Так конкурентные неверные пароли не
-    могут обойти лимит в пять попыток.
-    """
+
+def reserve_login_failure_slot(email: str, ip: str) -> None:
+    """Резервирует попытку до проверки пароля, включая конкурентные запросы."""
+    if settings.RATE_LIMIT_ENABLED:
+        key = _key("login-failure", f"{normalize_email(email)}|{ip}")
+        _enforce_limit(key, settings.LOGIN_FAILURE_LIMIT)
+
+
+def refund_login_failure_slot(email: str, ip: str) -> None:
     if not settings.RATE_LIMIT_ENABLED:
         return
-    ip = client_ip(request)
-    key = _key("login-failure", f"{normalize_email(email)}|{ip}")
-    try:
-        count, ttl = _consume(key)
-    except RateLimitUnavailable as exc:
-        raise APIError(
-            503,
-            SERVICE_UNAVAILABLE,
-            "Сервис ограничения попыток временно недоступен",
-        ) from exc
-    if count > settings.LOGIN_FAILURE_LIMIT:
-        raise Throttled(wait=ttl)
-
-
-def refund_login_failure_slot(email: str, request) -> None:
-    if not settings.RATE_LIMIT_ENABLED:
-        return
-    ip = client_ip(request)
     key = _key("login-failure", f"{normalize_email(email)}|{ip}")
     try:
         _client().eval(_REFUND_SCRIPT, 1, key)

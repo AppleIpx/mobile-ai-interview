@@ -67,7 +67,10 @@ def _source_payload(data: QuestionData) -> list[dict[str, str]]:
 
 
 def _source_set(payload):
-    return {(source.get("title"), source.get("url"), source.get("accessed")) for source in payload}
+    return {
+        (source.get("title"), source.get("url"), source.get("accessed"))
+        for source in payload
+    }
 
 
 def _sources_match(revision: QuestionRevision, question: QuestionData) -> bool:
@@ -82,9 +85,7 @@ def _sources_match(revision: QuestionRevision, question: QuestionData) -> bool:
     return _source_set(stored) == _source_set(_source_payload(question))
 
 
-def _immutable_fields_match(
-    revision: QuestionRevision, question: QuestionData
-) -> bool:
+def _immutable_fields_match(revision: QuestionRevision, question: QuestionData) -> bool:
     """Exact match of every versioned field except ``sources``.
 
     Used both by idempotent re-import and by historical source backfill: a
@@ -106,24 +107,34 @@ def _source_candidates(contents):
     candidates = {}
     for content in contents:
         for data in content.questions:
-            candidates.setdefault((question_uuid(data.question_id), data.version), []).append(data)
+            candidates.setdefault(
+                (question_uuid(data.question_id), data.version), []
+            ).append(data)
     return candidates
 
 
 def _same_question_identity(question, data):
-    return (question.specialization.slug == data.specialization_slug
-            and question.topic.technology.slug == data.technology_slug
-            and question.topic.slug == data.topic_slug and question.level == data.level)
+    return (
+        question.specialization.slug == data.specialization_slug
+        and question.topic.technology.slug == data.technology_slug
+        and question.topic.slug == data.topic_slug
+        and question.level == data.level
+    )
 
 
 def _agreed_sources(question, revision, candidates):
     if not revision.verified or revision.sources:
         return None
-    if any(not _same_question_identity(question, data) or
-           not _immutable_fields_match(revision, data) for data in candidates):
+    if any(
+        not _same_question_identity(question, data)
+        or not _immutable_fields_match(revision, data)
+        for data in candidates
+    ):
         return None
     payloads = [_source_payload(data) for data in candidates if data.sources]
-    if not payloads or any(_source_set(value) != _source_set(payloads[0]) for value in payloads[1:]):
+    if not payloads or any(
+        _source_set(value) != _source_set(payloads[0]) for value in payloads[1:]
+    ):
         return None
     return payloads[0]
 
@@ -142,73 +153,132 @@ def _revision_matches(revision, data):
 
 
 def _create_revision(question, data, candidates):
-    revision = QuestionRevision(question=question, revision=data.version, text=data.statement,
-        reference_answer=data.reference_answer, accepted_alternatives=list(data.accepted_alternatives),
-        rubric=data.rubric, sources=[], max_score=data.rubric.get("max_score", 100), verified=data.verified)
-    revision.sources = (_agreed_sources(question, revision, candidates) or []) if data.verified else _source_payload(data)
+    revision = QuestionRevision(
+        question=question,
+        revision=data.version,
+        text=data.statement,
+        reference_answer=data.reference_answer,
+        accepted_alternatives=list(data.accepted_alternatives),
+        rubric=data.rubric,
+        sources=[],
+        max_score=data.rubric.get("max_score", 100),
+        verified=data.verified,
+    )
+    revision.sources = (
+        (_agreed_sources(question, revision, candidates) or [])
+        if data.verified
+        else _source_payload(data)
+    )
     revision.save(force_insert=True)
     return revision
 
 
-def import_catalog(content: CatalogContent, *history_contents: CatalogContent) -> ImportStats:
+def import_catalog(
+    content: CatalogContent, *history_contents: CatalogContent
+) -> ImportStats:
     stats = ImportStats()
     errors = []
     candidates = _source_candidates((content, *history_contents))
-    current_questions = {question_uuid(data.question_id): data for data in content.questions}
+    current_questions = {
+        question_uuid(data.question_id): data for data in content.questions
+    }
     with transaction.atomic():
         spec_by_slug = {}
         for data in sorted(content.specializations, key=lambda x: x.slug):
-            spec_by_slug[data.slug], _ = Specialization.objects.update_or_create(slug=data.slug, defaults={"name": data.name})
+            spec_by_slug[data.slug], _ = Specialization.objects.update_or_create(
+                slug=data.slug, defaults={"name": data.name}
+            )
         stats.specializations = len(spec_by_slug)
         tech_by_slug, topic_by_key = {}, {}
         for tech in sorted(content.technologies, key=lambda x: x.slug):
-            technology, _ = Technology.objects.update_or_create(slug=tech.slug, defaults={"name": tech.name})
+            technology, _ = Technology.objects.update_or_create(
+                slug=tech.slug, defaults={"name": tech.name}
+            )
             tech_by_slug[tech.slug] = technology
             for data in sorted(tech.topics, key=lambda x: x.slug):
-                topic_by_key[(tech.slug, data.slug)], _ = Topic.objects.update_or_create(
-                    technology=technology, slug=data.slug, defaults={"name": data.name})
+                topic_by_key[(tech.slug, data.slug)], _ = (
+                    Topic.objects.update_or_create(
+                        technology=technology,
+                        slug=data.slug,
+                        defaults={"name": data.name},
+                    )
+                )
         stats.technologies, stats.topics = len(tech_by_slug), len(topic_by_key)
         for data in sorted(content.specializations, key=lambda x: x.slug):
-            for ref in sorted(data.topics, key=lambda x: (x.technology_slug, x.topic_slug)):
+            for ref in sorted(
+                data.topics, key=lambda x: (x.technology_slug, x.topic_slug)
+            ):
                 topic = topic_by_key.get((ref.technology_slug, ref.topic_slug))
                 if topic is None:
-                    errors.append(f"{data.slug}: тема {ref.technology_slug}/{ref.topic_slug} отсутствует в technologies")
+                    errors.append(
+                        f"{data.slug}: тема {ref.technology_slug}/{ref.topic_slug} отсутствует в technologies"
+                    )
                     continue
-                SpecializationTopic.objects.get_or_create(specialization=spec_by_slug[data.slug], topic=topic)
+                SpecializationTopic.objects.get_or_create(
+                    specialization=spec_by_slug[data.slug], topic=topic
+                )
                 stats.links += 1
         for identifier in sorted({key[0] for key in candidates}):
             data = current_questions.get(identifier)
-            question = (Question.objects.select_related("specialization", "topic__technology")
-                        .select_for_update(of=("self",), no_key=True).filter(pk=identifier).first())
+            question = (
+                Question.objects.select_related("specialization", "topic__technology")
+                .select_for_update(of=("self",), no_key=True)
+                .filter(pk=identifier)
+                .first()
+            )
             if data is not None:
                 specialization = spec_by_slug.get(data.specialization_slug)
                 topic = topic_by_key.get((data.technology_slug, data.topic_slug))
                 if specialization is None or topic is None:
-                    errors.append(f"{data.question_id}: неизвестная специализация или тема")
+                    errors.append(
+                        f"{data.question_id}: неизвестная специализация или тема"
+                    )
                     continue
                 if question is None:
-                    question, created = Question.objects.select_for_update(of=("self",), no_key=True).get_or_create(
-                        pk=identifier, defaults={"specialization": specialization, "topic": topic, "level": data.level})
+                    question, created = Question.objects.select_for_update(
+                        of=("self",), no_key=True
+                    ).get_or_create(
+                        pk=identifier,
+                        defaults={
+                            "specialization": specialization,
+                            "topic": topic,
+                            "level": data.level,
+                        },
+                    )
                     if created:
                         stats.questions_created += 1
                 if not _same_question_identity(question, data):
-                    errors.append(f"{data.question_id}: PK уже принадлежит другому вопросу")
+                    errors.append(
+                        f"{data.question_id}: PK уже принадлежит другому вопросу"
+                    )
                     continue
             if question is None:
                 continue
-            revisions = {rev.revision: rev for rev in QuestionRevision.objects.select_for_update()
-                         .filter(question=question).order_by("revision", "pk")}
+            revisions = {
+                rev.revision: rev
+                for rev in QuestionRevision.objects.select_for_update()
+                .filter(question=question)
+                .order_by("revision", "pk")
+            }
             if data is not None:
                 max_revision = max(revisions, default=0)
                 existing = revisions.get(data.version)
-                if data.version < max_revision or (existing is None and data.version <= max_revision):
-                    errors.append(f"{data.question_id}: понижение version {data.version} < {max_revision}")
+                if data.version < max_revision or (
+                    existing is None and data.version <= max_revision
+                ):
+                    errors.append(
+                        f"{data.question_id}: понижение version {data.version} < {max_revision}"
+                    )
                     continue
                 if existing is not None and not _revision_matches(existing, data):
-                    errors.append(f"{data.question_id}: содержание версии {data.version} изменено без повышения version")
+                    errors.append(
+                        f"{data.question_id}: содержание версии {data.version} изменено без повышения version"
+                    )
                     continue
                 if existing is None:
-                    existing = _create_revision(question, data, candidates[(identifier, data.version)])
+                    existing = _create_revision(
+                        question, data, candidates[(identifier, data.version)]
+                    )
                     stats.revisions_created += 1
                 else:
                     stats.questions_unchanged += 1
@@ -226,16 +296,26 @@ def import_catalog(content: CatalogContent, *history_contents: CatalogContent) -
     return stats
 
 
-def backfill_revision_sources(content: CatalogContent, *other_contents: CatalogContent) -> int:
+def backfill_revision_sources(
+    content: CatalogContent, *other_contents: CatalogContent
+) -> int:
     candidates = _source_candidates((content, *other_contents))
     filled = 0
     with transaction.atomic():
         for identifier in sorted({key[0] for key in candidates}):
-            question = (Question.objects.select_related("specialization", "topic__technology")
-                        .select_for_update(of=("self",), no_key=True).filter(pk=identifier).first())
+            question = (
+                Question.objects.select_related("specialization", "topic__technology")
+                .select_for_update(of=("self",), no_key=True)
+                .filter(pk=identifier)
+                .first()
+            )
             if question is None:
                 continue
-            for revision in QuestionRevision.objects.select_for_update().filter(question=question).order_by("revision", "pk"):
+            for revision in (
+                QuestionRevision.objects.select_for_update()
+                .filter(question=question)
+                .order_by("revision", "pk")
+            ):
                 versions = candidates.get((identifier, revision.revision))
                 if versions and _fill_sources_locked(question, revision, versions):
                     filled += 1

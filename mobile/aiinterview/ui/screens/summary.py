@@ -80,8 +80,7 @@ def summary_screen(app) -> ft.Control:
     controls: list[ft.Control] = [
         _header(interview),
         ui.summary_view(
-            interview.summary
-            or _empty_summary(),
+            interview.summary or _empty_summary(),
             interview.state,
         ),
     ]
@@ -106,7 +105,7 @@ def summary_screen(app) -> ft.Control:
             ft.Divider(),
             ui.primary_button(
                 "В историю",
-                lambda _e: app.replace_route("history"),
+                lambda _e: app.switch_tab("history"),
                 key="summary_to_history",
                 icon=ft.Icons.HISTORY,
             ),

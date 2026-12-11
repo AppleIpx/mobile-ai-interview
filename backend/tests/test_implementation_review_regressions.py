@@ -10,6 +10,7 @@ from django.utils import timezone
 from apps.common.db_clock import database_now
 from apps.interviews import outbox, worker
 from apps.interviews.models import Job, JobOutbox, JobState
+from apps.interviews.worker import claims
 from tests.test_p4_p5_fix import FixFixture, GRACE_SECONDS
 
 
@@ -125,7 +126,7 @@ class ReviewConcurrencyTests(FixFixture, TransactionTestCase):
         self.assertEqual(job.state, JobState.FAILED)
 
     def test_llm_commit_expired_deadline_and_lease_fails_only_owned_claim(self):
-        from apps.evaluation.llm import pipeline
+        from apps.evaluation.llm.pipeline import outcomes as pipeline
         from apps.interviews.models import JobStage
         _interview, _item, _answer, job = self.make_llm_job(JobStage.DECISION)
         claim = worker.claim_job(job.pk, job.generation)
@@ -178,16 +179,16 @@ class ReviewConcurrencyTests(FixFixture, TransactionTestCase):
                 Interview.objects.filter(pk=interview.pk).update(state=InterviewState.COMPLETED)
 
     def test_all_llm_terminal_paths_enforce_simultaneous_deadline(self):
-        from apps.evaluation.llm import pipeline
+        from apps.evaluation.llm.pipeline import generation, outcomes
         from apps.evaluation.llm.errors import LLMTransientError
         from apps.evaluation.models import Evaluation
         from apps.interviews.models import Answer, Interview, InterviewItem, InterviewState, ItemState, JobStage
         paths = (
-            (JobStage.DECISION, lambda claim: pipeline._commit_decision(claim, {}, model='test', prompt_version='test')),
-            (JobStage.DECISION, lambda claim: pipeline._commit_decision_fallback(claim, model='test', prompt_version='test', schema_errors=[])),
-            (JobStage.EVALUATION, lambda claim: pipeline._commit_evaluation(claim, {}, model='test', prompt_version='test')),
-            (JobStage.EVALUATION, lambda claim: pipeline._fail(claim, 'x', 'x', 'x')),
-            (JobStage.EVALUATION, lambda claim: pipeline._schedule_retry(claim, 1, LLMTransientError())),
+            (JobStage.DECISION, lambda claim: outcomes._commit_decision(claim, {}, model='test', prompt_version='test')),
+            (JobStage.DECISION, lambda claim: outcomes._commit_decision_fallback(claim, model='test', prompt_version='test', schema_errors=[])),
+            (JobStage.EVALUATION, lambda claim: outcomes._commit_evaluation(claim, {}, model='test', prompt_version='test')),
+            (JobStage.EVALUATION, lambda claim: outcomes._fail(claim, 'x', 'x', 'x')),
+            (JobStage.EVALUATION, lambda claim: generation._schedule_retry(claim, 1, LLMTransientError())),
         )
         for stage, execute in paths:
             interview, item, answer, job = self.make_llm_job(stage)
@@ -264,7 +265,7 @@ class ReviewConcurrencyTests(FixFixture, TransactionTestCase):
         self.age(job, now=database_now())
         selected, release = threading.Event(), threading.Event()
         role = threading.local()
-        original = worker._lock_chain
+        original = claims._lock_chain
         def lock_chain(job_id):
             if job_id == job.pk and getattr(role, 'first', False):
                 selected.set()
@@ -277,7 +278,7 @@ class ReviewConcurrencyTests(FixFixture, TransactionTestCase):
                 return worker._recover_stuck_pending(None, 100)
             finally:
                 connections.close_all()
-        with ThreadPoolExecutor(max_workers=1) as pool, patch.object(worker, '_lock_chain', side_effect=lock_chain):
+        with ThreadPoolExecutor(max_workers=1) as pool, patch.object(claims, '_lock_chain', side_effect=lock_chain):
             future = pool.submit(first)
             try:
                 self.assertTrue(selected.wait(10))
@@ -336,12 +337,12 @@ class ReviewConcurrencyTests(FixFixture, TransactionTestCase):
         worker.claim_job(job.pk, job.generation)
         selection = database_now()
         Job.objects.filter(pk=job.pk).update(claim_expires_at=selection - timedelta(seconds=1), deadline=selection + timedelta(minutes=1))
-        original = worker._lock_chain
+        original = claims._lock_chain
         def lock_chain(job_id):
             if job_id == job.pk:
                 Job.objects.filter(pk=job_id).update(claim_expires_at=selection + timedelta(minutes=1), deadline=selection)
             return original(job_id)
-        with patch.object(worker, '_lock_chain', side_effect=lock_chain):
+        with patch.object(claims, '_lock_chain', side_effect=lock_chain):
             result = worker._recover_expired_leases(selection, 100)
         job.refresh_from_db(); answer.refresh_from_db()
         self.assertEqual(result['failed'], 1)
@@ -368,7 +369,7 @@ class ReviewConcurrencyTests(FixFixture, TransactionTestCase):
         Job.objects.filter(pk=job.pk).update(queue_deadline=deadline, updated_at=selection - timedelta(seconds=GRACE_SECONDS + 10))
         selected, release = threading.Event(), threading.Event()
         role = threading.local()
-        original_lock, original_clock = worker._lock_chain, worker._recovery_clock
+        original_lock, original_clock = claims._lock_chain, claims._recovery_clock
         def lock_chain(job_id):
             if job_id == job.pk and getattr(role, 'first', False):
                 selected.set()
@@ -383,7 +384,7 @@ class ReviewConcurrencyTests(FixFixture, TransactionTestCase):
                 return worker._recover_stuck_pending(None, 100)
             finally:
                 connections.close_all()
-        with ThreadPoolExecutor(max_workers=1) as pool, patch.object(worker, '_lock_chain', side_effect=lock_chain), patch.object(worker, '_recovery_clock', side_effect=clock):
+        with ThreadPoolExecutor(max_workers=1) as pool, patch.object(claims, '_lock_chain', side_effect=lock_chain), patch.object(claims, '_recovery_clock', side_effect=clock):
             future = pool.submit(first)
             try:
                 self.assertTrue(selected.wait(10))
@@ -420,7 +421,7 @@ class ReviewConcurrencyTests(FixFixture, TransactionTestCase):
         before_answer = (answer.state, answer.error, answer.error_job_id)
         before_item = (item.state, item.decision)
         second = deadline if terminal else deadline - timedelta(seconds=1)
-        with patch.object(worker, 'database_now', side_effect=[deadline + timedelta(seconds=1), second]) as clock:
+        with patch.object(claims, 'database_now', side_effect=[deadline + timedelta(seconds=1), second]) as clock:
             if heartbeat:
                 self.assertFalse(worker.heartbeat(job.pk, claim.token, claim.generation, now=None))
             else:

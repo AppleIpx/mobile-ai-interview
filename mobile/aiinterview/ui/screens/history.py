@@ -21,11 +21,7 @@ FILTER_OPTIONS = [
 
 
 def _card(app, interview) -> ft.Container:
-    percentage = (
-        interview.summary.percentage
-        if interview.summary is not None
-        else None
-    )
+    percentage = interview.summary.percentage if interview.summary is not None else None
     subtitle = (
         f"{mode_label(interview.mode)} · {interview.question_count} вопросов · "
         f"{format_datetime(interview.completed_at or interview.created_at)}"

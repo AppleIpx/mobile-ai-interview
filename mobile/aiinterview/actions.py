@@ -7,9 +7,9 @@
 
 from __future__ import annotations
 
-import uuid
 import base64
 import hashlib
+import uuid
 from pathlib import Path
 
 from .local_store import LocalStore
@@ -20,19 +20,34 @@ class ActionKeys:
         self._store = store
         self._path: Path | None = store.root / "pending-actions.json" if store else None
         data = store._read_json(self._path) if store and self._path else None
-        self._keys: dict[str, str] = dict(data.get("keys", {})) if isinstance(data, dict) else {}
-        self._bodies: dict[str, str] = dict(data.get("bodies", {})) if isinstance(data, dict) else {}
-        self._payloads: dict[str, str] = dict(data.get("payloads", {})) if isinstance(data, dict) else {}
+        self._keys: dict[str, str] = (
+            dict(data.get("keys", {})) if isinstance(data, dict) else {}
+        )
+        self._bodies: dict[str, str] = (
+            dict(data.get("bodies", {})) if isinstance(data, dict) else {}
+        )
+        self._payloads: dict[str, str] = (
+            dict(data.get("payloads", {})) if isinstance(data, dict) else {}
+        )
 
     def _save(self) -> None:
         if self._store and self._path:
-            self._store._atomic_write(self._path, {"keys": self._keys, "bodies": self._bodies, "payloads": self._payloads})
+            self._store._atomic_write(
+                self._path,
+                {
+                    "keys": self._keys,
+                    "bodies": self._bodies,
+                    "payloads": self._payloads,
+                },
+            )
 
     def bind(self, action: str, body: bytes) -> str:
         fingerprint = hashlib.sha256(body).hexdigest()
         previous = self._bodies.get(action)
         if previous is not None and previous != fingerprint:
-            raise ValueError("Предыдущий ответ ещё не подтверждён сервером. Повторите его отправку.")
+            raise ValueError(
+                "Предыдущий ответ ещё не подтверждён сервером. Повторите его отправку."
+            )
         self._bodies[action] = fingerprint
         if action.startswith(("text:", "patch:", "submit:")):
             self._payloads[action] = base64.b64encode(body).decode("ascii")

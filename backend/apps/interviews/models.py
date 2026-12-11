@@ -161,7 +161,9 @@ class InterviewItem(models.Model):
             )
         ]
         indexes = [
-            models.Index(fields=["interview", "state"], name="idx_item_interview_state"),
+            models.Index(
+                fields=["interview", "state"], name="idx_item_interview_state"
+            ),
         ]
         ordering = ["interview_id", "ordinal"]
 
@@ -258,7 +260,9 @@ class Job(models.Model):
         needs_clock = self._state.adding or fields is None or "updated_at" in fields
         current = (clock_at or database_now()) if needs_clock else None
         if self._state.adding and self.queue_deadline is None:
-            self.queue_deadline = current + timedelta(seconds=settings.JOB_QUEUE_DEADLINE_SECONDS)
+            self.queue_deadline = current + timedelta(
+                seconds=settings.JOB_QUEUE_DEADLINE_SECONDS
+            )
         if needs_clock:
             self.updated_at = current
         super().save(*args, **kwargs)
@@ -280,14 +284,20 @@ class JobOutbox(models.Model):
     """Durable publication record for one generation of a background job."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    job = models.ForeignKey(Job, on_delete=models.CASCADE, related_name='outbox_entries')
+    job = models.ForeignKey(
+        Job, on_delete=models.CASCADE, related_name="outbox_entries"
+    )
     generation = models.PositiveIntegerField()
     available_at = models.DateTimeField(default=timezone.now)
     published_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:
-        indexes = [models.Index(fields=['published_at', 'available_at'], name='idx_outbox_dispatch')]
+        indexes = [
+            models.Index(
+                fields=["published_at", "available_at"], name="idx_outbox_dispatch"
+            )
+        ]
 
 
 class AudioCleanup(models.Model):

@@ -41,9 +41,7 @@ def _require_string(value: Any, field: str, max_length: int | None = None) -> st
     if not isinstance(value, str):
         raise EvaluationValidationError(f"{field} должен быть строкой")
     if max_length is not None and len(value) > max_length:
-        raise EvaluationValidationError(
-            f"{field} длиннее {max_length} символов"
-        )
+        raise EvaluationValidationError(f"{field} длиннее {max_length} символов")
     return value
 
 
@@ -68,9 +66,7 @@ def validate_criteria(criteria: Any) -> list[dict[str, Any]]:
             raise EvaluationValidationError("Критерий должен быть объектом")
         extra = set(raw) - ALLOWED_CRITERION_FIELDS
         if extra:
-            raise EvaluationValidationError(
-                f"Лишние поля критерия: {sorted(extra)}"
-            )
+            raise EvaluationValidationError(f"Лишние поля критерия: {sorted(extra)}")
         if "id" not in raw or "level" not in raw:
             raise EvaluationValidationError("У критерия нет id или level")
         criterion_id = raw.get("id")
@@ -88,9 +84,7 @@ def validate_criteria(criteria: Any) -> list[dict[str, Any]]:
             raise EvaluationValidationError(
                 f"У критерия {criterion_id} отсутствует evidence"
             )
-        evidence = _require_string(
-            raw.get("evidence"), "evidence", EVIDENCE_MAX_LENGTH
-        )
+        evidence = _require_string(raw.get("evidence"), "evidence", EVIDENCE_MAX_LENGTH)
         normalized.append(
             {
                 "id": criterion_id,
@@ -120,13 +114,9 @@ def validate_mistakes(errors: Any) -> list[dict[str, str]]:
             raise EvaluationValidationError("Элемент errors должен быть объектом")
         extra = set(item) - ALLOWED_MISTAKE_FIELDS
         if extra:
-            raise EvaluationValidationError(
-                f"Лишние поля ошибки: {sorted(extra)}"
-            )
+            raise EvaluationValidationError(f"Лишние поля ошибки: {sorted(extra)}")
         if "issue" not in item or "explanation" not in item:
-            raise EvaluationValidationError(
-                "У ошибки должны быть issue и explanation"
-            )
+            raise EvaluationValidationError("У ошибки должны быть issue и explanation")
         normalized.append(
             {
                 "issue": _require_string(
@@ -144,9 +134,7 @@ def validate_mistakes(errors: Any) -> list[dict[str, str]]:
 
 def validate_string_list(value: Any, field: str, max_length: int) -> list[str]:
     items = _require_list(value, field, MAX_FEEDBACK_ITEMS)
-    return [
-        _require_string(item, f"{field}[]", max_length) for item in items
-    ]
+    return [_require_string(item, f"{field}[]", max_length) for item in items]
 
 
 def validate_payload(payload: Any) -> dict[str, Any]:

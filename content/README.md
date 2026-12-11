@@ -10,7 +10,7 @@ content/
   questions/<specialization>/<topic>.yaml
 ```
 
-Источник — подготовленный и проверенный набор `experiments/p3-content/`.
+Источник — подготовленный и проверенный набор `development/experiments/p3-content/`.
 Содержательные поля, источники, `verification` и `reviewer_evidence`
 перенесены без изменения текстов. Все 396 вопросов имеют
 `verification.status: verified`; `unverified` не активируются импортом.
@@ -18,8 +18,8 @@ content/
 Импорт и проверка:
 
 ```bash
-./scripts/seed              # идемпотентный импорт в PostgreSQL
-./scripts/seed --check      # только проверка, без записи
+docker compose -f docker-compose.local.yml exec backend python manage.py seed_catalog              # идемпотентный импорт в PostgreSQL
+docker compose -f docker-compose.local.yml exec backend python manage.py seed_catalog --check      # только проверка, без записи
 docker compose run --rm backend python manage.py validate_catalog
 ```
 

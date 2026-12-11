@@ -78,7 +78,9 @@ def _topics_control(app) -> list[ft.Control]:
         return [ui.muted("Сначала выберите специальность.", size=13)]
     specialization = catalog.specialization(app.setup.specialization_id)
     if specialization is None or not specialization.topics:
-        return [ui.empty_state(ft.Icons.INBOX, "Нет тем", "Для этого уровня пока нет тем.")]
+        return [
+            ui.empty_state(ft.Icons.INBOX, "Нет тем", "Для этого уровня пока нет тем.")
+        ]
 
     if app.setup.mode == "training":
         radios = [
@@ -92,15 +94,11 @@ def _topics_control(app) -> list[ft.Control]:
         return [
             ft.RadioGroup(
                 key="setup_topic_radio",
-                value=(
-                    app.setup.topic_ids[0]
-                    if app.setup.topic_ids
-                    else None
-                ),
+                value=(app.setup.topic_ids[0] if app.setup.topic_ids else None),
                 content=ft.Column(radios, spacing=4),
-                on_change=lambda e: app.toggle_setup_topic(e.control.value)
-                if e.control.value
-                else None,
+                on_change=lambda e: (
+                    app.toggle_setup_topic(e.control.value) if e.control.value else None
+                ),
             )
         ]
 
@@ -271,8 +269,10 @@ def setup_screen(app) -> ft.Control:
                                 ),
                                 ui.text_button(
                                     "Закрыть",
-                                    lambda _e: setattr(state, "conflict", False)
-                                    or app.refresh(),
+                                    lambda _e: (
+                                        setattr(state, "conflict", False)
+                                        or app.refresh()
+                                    ),
                                     key="setup_conflict_close",
                                 ),
                             ],

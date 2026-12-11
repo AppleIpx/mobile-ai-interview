@@ -63,9 +63,7 @@ def validate_password(value: str, *, registration: bool) -> str:
 def validate_text(value: str) -> str:
     text = value if value is not None else ""
     if len(text) < MIN_TEXT_LENGTH:
-        raise ValidationError(
-            "Введите ответ", field_errors={"text": "Введите ответ"}
-        )
+        raise ValidationError("Введите ответ", field_errors={"text": "Введите ответ"})
     if len(text) > MAX_TEXT_LENGTH:
         raise ValidationError(
             f"Ответ не должен быть длиннее {MAX_TEXT_LENGTH} символов",

@@ -26,6 +26,7 @@ from django.utils import timezone
 
 from apps.accounts.services import deactivate_account
 from apps.interviews import outbox, worker
+from apps.interviews.worker import claims
 from apps.interviews.models import (
     Answer,
     AnswerKind,
@@ -438,7 +439,7 @@ class ConcurrentRecoveryTests(FixFixture, TransactionTestCase):
         self.age(job, now=now)
 
         barrier = threading.Barrier(2, timeout=15)
-        original_lock = worker._lock_chain
+        original_lock = claims._lock_chain
 
         def wrapped_lock(job_id):
             # Both recoveries must finish candidate selection and reach the
@@ -455,7 +456,7 @@ class ConcurrentRecoveryTests(FixFixture, TransactionTestCase):
 
         pool = ThreadPoolExecutor(max_workers=2)
         try:
-            with patch.object(worker, "_lock_chain", side_effect=wrapped_lock):
+            with patch.object(claims, "_lock_chain", side_effect=wrapped_lock):
                 futures = [pool.submit(run_recovery) for _ in range(2)]
                 results = [future.result(timeout=30) for future in futures]
         finally:
@@ -490,7 +491,7 @@ class ConcurrentRecoveryTests(FixFixture, TransactionTestCase):
         calls = []
         calls_lock = threading.Lock()
         role = threading.local()
-        original_lock = worker._lock_chain
+        original_lock = claims._lock_chain
 
         def lock_chain(job_id):
             if job_id == job.pk and getattr(role, "recovery_a", False):
@@ -531,7 +532,7 @@ class ConcurrentRecoveryTests(FixFixture, TransactionTestCase):
                 connections.close_all()
 
         with ThreadPoolExecutor(max_workers=4) as pool:
-            with patch.object(worker, "_lock_chain", side_effect=lock_chain), patch.object(worker.stt_client, "transcribe", side_effect=transcribe):
+            with patch.object(claims, "_lock_chain", side_effect=lock_chain), patch.object(worker.stt_client, "transcribe", side_effect=transcribe):
                 recovery = pool.submit(recover_a)
                 try:
                     self.assertTrue(selected.wait(10))

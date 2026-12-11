@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import flet as ft
-
 from aiinterview.app import InterviewApp
 from aiinterview.config import ConfigError
 from aiinterview.runtime import build_runtime

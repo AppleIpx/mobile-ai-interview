@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+import os
+import ssl
+import sys
+from urllib.request import HTTPSHandler, ProxyHandler, build_opener
+
+
+def main():
+    if sys.argv[1:] == ["worker"]:
+        os.execvp(
+            "celery",
+            [
+                "celery", "-A", "config", "inspect", "ping",
+                "-d", f"celery@{os.environ['HOSTNAME']}", "--timeout", "3",
+            ],
+        )
+
+
+    context = ssl.create_default_context(cafile="/run/tls/ca.crt")
+    opener = build_opener(ProxyHandler({}), HTTPSHandler(context=context))
+    with opener.open("https://127.0.0.1:8000/health/ready", timeout=3):
+        pass
+
+if __name__ == "__main__":
+    main()
