@@ -1,0 +1,692 @@
+specialization_slug: frontend
+technology_slug: browser
+topic_slug: rendering
+topic_name: 'Браузер: рендеринг'
+questions:
+- question_id: q-frontend-browser-rendering-junior-01
+  specialization_slug: frontend
+  technology_slug: browser
+  topic_slug: rendering
+  level: junior
+  version: 1
+  statement: Что такое DOM, CSSOM и render tree и как они связаны при отрисовке страницы?
+  reference_answer: DOM — объектная модель HTML-документа, CSSOM — представление стилей. Браузер объединяет их в render tree, включая только элементы, которые должны отображаться, с вычисленными стилями. Затем выполняются layout и paint, после чего результат выводится на экран.
+  accepted_alternatives:
+  - DOM описывает структуру, CSSOM — стили; вместе они дают render tree, по которому считается геометрия и рисуются пиксели.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: DOM описывает структуру, CSSOM — стили; вместе они дают render tree, по которому считается геометрия и рисуются пиксели.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про DOM, но не про CSSOM и объединение. Не хватает: DOM описывает структуру, CSSOM — стили; вместе они дают render tree, по которому считается геометрия и рисуются пиксели.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: DOM описывает структуру, CSSOM — стили; вместе они дают render tree, по которому считается геометрия и рисуются пиксели.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: DOM описывает структуру, CSSOM — стили; вместе они дают render tree, по которому считается геометрия и рисуются пиксели.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про DOM, но не про CSSOM и объединение. Отсутствуют: DOM описывает структуру, CSSOM — стили; вместе они дают render tree, по которому считается геометрия и рисуются пиксели.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: DOM описывает структуру, CSSOM — стили; вместе они дают render tree, по которому считается геометрия и рисуются пиксели.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: браузер строит промежуточные модели, чтобы отделить структуру и стили от финальной геометрии.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про DOM, но не про CSSOM и объединение. Не показано: браузер строит промежуточные модели, чтобы отделить структуру и стили от финальной геометрии.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: браузер строит промежуточные модели, чтобы отделить структуру и стили от финальной геометрии.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины DOM и render tree отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (DOM и render tree) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины DOM и render tree.
+  sources:
+  - title: 'web.dev: Critical rendering path'
+    url: https://web.dev/articles/critical-rendering-path
+    accessed: '2026-12-05'
+  - title: 'MDN: Critical rendering path'
+    url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: web.dev: Critical rendering path — Critical rendering path — DOM, CSSOM, layout, paint; MDN: Critical rendering path — Critical rendering path. Подтверждено: DOM описывает структуру, CSSOM — стили; вместе они дают render tree, по которому считается геометрия и рисуются пиксели.'
+    note: ''
+  reviewer_evidence: 'web.dev и MDN описывают DOM, CSSOM, render tree, critical rendering path, reflow/repaint и метрики Web Vitals. Проверенные разделы: web.dev: Critical rendering path — Critical rendering path — DOM, CSSOM, layout, paint; MDN: Critical rendering path — Critical rendering path. Подтверждаемый тезис: DOM описывает структуру, CSSOM — стили; вместе они дают render tree, по которому считается геометрия и рисуются пиксели.'
+- question_id: q-frontend-browser-rendering-junior-02
+  specialization_slug: frontend
+  technology_slug: browser
+  topic_slug: rendering
+  level: junior
+  version: 1
+  statement: Чем reflow (layout) отличается от repaint и что вызывает каждое?
+  reference_answer: Reflow пересчитывает геометрию и положение элементов, например при изменении размеров, шрифта или добавлении элемента. Repaint перерисовывает пиксели без изменения layout, например при смене цвета. Reflow дороже, а изменение геометрии может вызвать цепочку пересчётов у потомков и соседей.
+  accepted_alternatives:
+  - Reflow меняет расположение и размеры, repaint — только внешний вид; геометрия дороже, чем перекраска.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Reflow меняет расположение и размеры, repaint — только внешний вид; геометрия дороже, чем перекраска.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: различает понятия, но не приводит причины. Не хватает: Reflow меняет расположение и размеры, repaint — только внешний вид; геометрия дороже, чем перекраска.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Reflow меняет расположение и размеры, repaint — только внешний вид; геометрия дороже, чем перекраска.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Reflow меняет расположение и размеры, repaint — только внешний вид; геометрия дороже, чем перекраска.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: различает понятия, но не приводит причины. Отсутствуют: Reflow меняет расположение и размеры, repaint — только внешний вид; геометрия дороже, чем перекраска.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Reflow меняет расположение и размеры, repaint — только внешний вид; геометрия дороже, чем перекраска.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: layout вычисляет геометрию, а paint использует её для заполнения пикселей, поэтому изменение геометрии требует обеих стадий.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: различает понятия, но не приводит причины. Не показано: layout вычисляет геометрию, а paint использует её для заполнения пикселей, поэтому изменение геометрии требует обеих стадий.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: layout вычисляет геометрию, а paint использует её для заполнения пикселей, поэтому изменение геометрии требует обеих стадий.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины reflow и repaint отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (reflow и repaint) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины reflow и repaint.
+  sources:
+  - title: 'web.dev: Critical rendering path'
+    url: https://web.dev/articles/critical-rendering-path
+    accessed: '2026-12-05'
+  - title: 'MDN: Critical rendering path'
+    url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: web.dev: Critical rendering path — Critical rendering path — DOM, CSSOM, layout, paint; MDN: Critical rendering path — Critical rendering path. Подтверждено: Reflow меняет расположение и размеры, repaint — только внешний вид; геометрия дороже, чем перекраска.'
+    note: ''
+  reviewer_evidence: 'web.dev и MDN описывают DOM, CSSOM, render tree, critical rendering path, reflow/repaint и метрики Web Vitals. Проверенные разделы: web.dev: Critical rendering path — Critical rendering path — DOM, CSSOM, layout, paint; MDN: Critical rendering path — Critical rendering path. Подтверждаемый тезис: Reflow меняет расположение и размеры, repaint — только внешний вид; геометрия дороже, чем перекраска.'
+- question_id: q-frontend-browser-rendering-junior-03
+  specialization_slug: frontend
+  technology_slug: browser
+  topic_slug: rendering
+  level: junior
+  version: 1
+  statement: Что такое critical rendering path и почему первый рендер зависит от HTML и CSS?
+  reference_answer: Critical rendering path — последовательность шагов от получения HTML до первого отрисованного пикселя. Браузер разбирает HTML, строит DOM, загружает CSS и строит CSSOM; render-blocking CSS задерживает первый рендер. Поэтому критический CSS стараются доставлять быстро и не блокировать его лишними ресурсами.
+  accepted_alternatives:
+  - 'Это путь до первого рендера: HTML и CSS должны быть разобраны, иначе браузер не построит render tree; блокирующий CSS задерживает показ.'
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Это путь до первого рендера: HTML и CSS должны быть разобраны, иначе браузер не построит render tree; блокирующий CSS задерживает показ.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про первый рендер, но не про блокирующий CSS. Не хватает: Это путь до первого рендера: HTML и CSS должны быть разобраны, иначе браузер не построит render tree; блокирующий CSS задерживает показ.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Это путь до первого рендера: HTML и CSS должны быть разобраны, иначе браузер не построит render tree; блокирующий CSS задерживает показ.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Это путь до первого рендера: HTML и CSS должны быть разобраны, иначе браузер не построит render tree; блокирующий CSS задерживает показ.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про первый рендер, но не про блокирующий CSS. Отсутствуют: Это путь до первого рендера: HTML и CSS должны быть разобраны, иначе браузер не построит render tree; блокирующий CSS задерживает показ.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Это путь до первого рендера: HTML и CSS должны быть разобраны, иначе браузер не построит render tree; блокирующий CSS задерживает показ.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: без CSSOM нельзя вычислить стили, поэтому первый рендер ждёт критически необходимые стили.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про первый рендер, но не про блокирующий CSS. Не показано: без CSSOM нельзя вычислить стили, поэтому первый рендер ждёт критически необходимые стили.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: без CSSOM нельзя вычислить стили, поэтому первый рендер ждёт критически необходимые стили.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины critical rendering path и render-blocking отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (critical rendering path и render-blocking) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины critical rendering path и render-blocking.
+  sources:
+  - title: 'web.dev: Critical rendering path'
+    url: https://web.dev/articles/critical-rendering-path
+    accessed: '2026-12-05'
+  - title: 'MDN: Critical rendering path'
+    url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: web.dev: Critical rendering path — Critical rendering path — DOM, CSSOM, layout, paint; MDN: Critical rendering path — Critical rendering path. Подтверждено: Это путь до первого рендера: HTML и CSS должны быть разобраны, иначе браузер не построит render tree; блокирующий CSS задерживает показ.'
+    note: ''
+  reviewer_evidence: 'web.dev и MDN описывают DOM, CSSOM, render tree, critical rendering path, reflow/repaint и метрики Web Vitals. Проверенные разделы: web.dev: Critical rendering path — Critical rendering path — DOM, CSSOM, layout, paint; MDN: Critical rendering path — Critical rendering path. Подтверждаемый тезис: Это путь до первого рендера: HTML и CSS должны быть разобраны, иначе браузер не построит render tree; блокирующий CSS задерживает показ.'
+- question_id: q-frontend-browser-rendering-middle-01
+  specialization_slug: frontend
+  technology_slug: browser
+  topic_slug: rendering
+  level: middle
+  version: 1
+  statement: Как `defer` и `async` меняют загрузку и выполнение скриптов и когда какой атрибут уместен?
+  reference_answer: Обычный script блокирует разбор HTML до загрузки и выполнения. `defer` загружает скрипт параллельно и выполняет после разбора документа в порядке объявления. `async` выполняет сразу после загрузки, порядок не гарантирован; он подходит для независимых скриптов, например аналитики.
+  accepted_alternatives:
+  - defer сохраняет порядок и ждёт DOM, async выполняет по готовности без порядка; для зависимого кода нужен defer или module.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: defer сохраняет порядок и ждёт DOM, async выполняет по готовности без порядка; для зависимого кода нужен defer или module.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про неблокирующую загрузку, но путает порядок. Не хватает: defer сохраняет порядок и ждёт DOM, async выполняет по готовности без порядка; для зависимого кода нужен defer или module.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: defer сохраняет порядок и ждёт DOM, async выполняет по готовности без порядка; для зависимого кода нужен defer или module.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: defer сохраняет порядок и ждёт DOM, async выполняет по готовности без порядка; для зависимого кода нужен defer или module.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про неблокирующую загрузку, но путает порядок. Отсутствуют: defer сохраняет порядок и ждёт DOM, async выполняет по готовности без порядка; для зависимого кода нужен defer или module.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: defer сохраняет порядок и ждёт DOM, async выполняет по готовности без порядка; для зависимого кода нужен defer или module.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: атрибут меняет момент выполнения относительно разбора документа и порядок между скриптами.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про неблокирующую загрузку, но путает порядок. Не показано: атрибут меняет момент выполнения относительно разбора документа и порядок между скриптами.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: атрибут меняет момент выполнения относительно разбора документа и порядок между скриптами.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины defer и async отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (defer и async) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины defer и async.
+  sources:
+  - title: 'MDN: script element'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script
+    accessed: '2026-12-05'
+  - title: 'MDN: Critical rendering path'
+    url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: script element — script — defer, async and execution order; MDN: Critical rendering path — Critical rendering path. Подтверждено: defer сохраняет порядок и ждёт DOM, async выполняет по готовности без порядка; для зависимого кода нужен defer или module.'
+    note: ''
+  reviewer_evidence: 'web.dev и MDN описывают DOM, CSSOM, render tree, critical rendering path, reflow/repaint и метрики Web Vitals. Проверенные разделы: MDN: script element — script — defer, async and execution order; MDN: Critical rendering path — Critical rendering path. Подтверждаемый тезис: defer сохраняет порядок и ждёт DOM, async выполняет по готовности без порядка; для зависимого кода нужен defer или module.'
+- question_id: q-frontend-browser-rendering-middle-02
+  specialization_slug: frontend
+  technology_slug: browser
+  topic_slug: rendering
+  level: middle
+  version: 1
+  statement: Что такое layout thrashing в JavaScript и как его избежать при чтении и записи стилей?
+  reference_answer: Layout thrashing возникает, когда код в цикле чередует изменение стилей и чтение геометрии, вынуждая браузер синхронно пересчитывать layout. Браузер обычно откладывает пересчёт, но чтение `offsetWidth` или `getBoundingClientRect` требует актуальных значений. Помогает сначала прочитать все размеры, затем выполнить записи, а анимации перевести на transform и opacity.
+  accepted_alternatives:
+  - Чередование записи и чтения заставляет браузер считать layout на каждом шаге; нужно разделить чтение и запись или использовать requestAnimationFrame.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Чередование записи и чтения заставляет браузер считать layout на каждом шаге; нужно разделить чтение и запись или использовать requestAnimationFrame.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про пересчёт, но не про синхронное чтение. Не хватает: Чередование записи и чтения заставляет браузер считать layout на каждом шаге; нужно разделить чтение и запись или использовать requestAnimationFrame.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Чередование записи и чтения заставляет браузер считать layout на каждом шаге; нужно разделить чтение и запись или использовать requestAnimationFrame.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Чередование записи и чтения заставляет браузер считать layout на каждом шаге; нужно разделить чтение и запись или использовать requestAnimationFrame.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про пересчёт, но не про синхронное чтение. Отсутствуют: Чередование записи и чтения заставляет браузер считать layout на каждом шаге; нужно разделить чтение и запись или использовать requestAnimationFrame.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Чередование записи и чтения заставляет браузер считать layout на каждом шаге; нужно разделить чтение и запись или использовать requestAnimationFrame.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: чтение геометрии требует применённых стилей, поэтому браузер не может отложить layout.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про пересчёт, но не про синхронное чтение. Не показано: чтение геометрии требует применённых стилей, поэтому браузер не может отложить layout.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: чтение геометрии требует применённых стилей, поэтому браузер не может отложить layout.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины layout thrashing и getBoundingClientRect отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (layout thrashing и getBoundingClientRect) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины layout thrashing и getBoundingClientRect.
+  sources:
+  - title: 'web.dev: Critical rendering path'
+    url: https://web.dev/articles/critical-rendering-path
+    accessed: '2026-12-05'
+  - title: 'web.dev: High-performance CSS animations'
+    url: https://web.dev/articles/animations-guide
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: web.dev: Critical rendering path — Critical rendering path — DOM, CSSOM, layout, paint; web.dev: High-performance CSS animations — Move/resize/opacity animations, avoid layout or paint, layer creation. Подтверждено: Чередование записи и чтения заставляет браузер считать layout на каждом шаге; нужно разделить чтение и запись или использовать requestAnimationFrame.'
+    note: ''
+  reviewer_evidence: 'web.dev и MDN описывают DOM, CSSOM, render tree, critical rendering path, reflow/repaint и метрики Web Vitals. Проверенные разделы: web.dev: Critical rendering path — Critical rendering path — DOM, CSSOM, layout, paint; web.dev: High-performance CSS animations — Move/resize/opacity animations, avoid layout or paint, layer creation. Подтверждаемый тезис: Чередование записи и чтения заставляет браузер считать layout на каждом шаге; нужно разделить чтение и запись или использовать requestAnimationFrame.'
+- question_id: q-frontend-browser-rendering-middle-03
+  specialization_slug: frontend
+  technology_slug: browser
+  topic_slug: rendering
+  level: middle
+  version: 1
+  statement: Как изображения влияют на Cumulative Layout Shift и какие практики уменьшают сдвиги?
+  reference_answer: Если у изображения нет заранее заданных размеров, браузер не знает, сколько места зарезервировать, и контент сдвигается после загрузки. Указывают `width` и `height` или соотношение сторон через CSS, чтобы место было зарезервировано. Ленивую загрузку применяют к изображениям вне первого экрана, а для LCP-изображения её обычно избегают.
+  accepted_alternatives:
+  - Без размеров картинка сдвигает контент после загрузки; width/height или aspect-ratio резервируют место, а lazy loading не ставят на LCP-элемент.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Без размеров картинка сдвигает контент после загрузки; width/height или aspect-ratio резервируют место, а lazy loading не ставят на LCP-элемент.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про lazy loading, но не про резервирование места. Не хватает: Без размеров картинка сдвигает контент после загрузки; width/height или aspect-ratio резервируют место, а lazy loading не ставят на LCP-элемент.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Без размеров картинка сдвигает контент после загрузки; width/height или aspect-ratio резервируют место, а lazy loading не ставят на LCP-элемент.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Без размеров картинка сдвигает контент после загрузки; width/height или aspect-ratio резервируют место, а lazy loading не ставят на LCP-элемент.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про lazy loading, но не про резервирование места. Отсутствуют: Без размеров картинка сдвигает контент после загрузки; width/height или aspect-ratio резервируют место, а lazy loading не ставят на LCP-элемент.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Без размеров картинка сдвигает контент после загрузки; width/height или aspect-ratio резервируют место, а lazy loading не ставят на LCP-элемент.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: сдвиг происходит, когда фактический размер отличается от зарезервированного, поэтому место нужно сообщить до загрузки.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про lazy loading, но не про резервирование места. Не показано: сдвиг происходит, когда фактический размер отличается от зарезервированного, поэтому место нужно сообщить до загрузки.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: сдвиг происходит, когда фактический размер отличается от зарезервированного, поэтому место нужно сообщить до загрузки.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины CLS и aspect-ratio отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (CLS и aspect-ratio) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины CLS и aspect-ratio.
+  sources:
+  - title: 'web.dev: Cumulative Layout Shift'
+    url: https://web.dev/articles/cls
+    accessed: '2026-12-05'
+  - title: 'web.dev: Web Vitals'
+    url: https://web.dev/articles/vitals
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: web.dev: Cumulative Layout Shift — Cumulative Layout Shift — unexpected layout shifts; web.dev: Web Vitals — Web Vitals — LCP, INP, CLS. Подтверждено: Без размеров картинка сдвигает контент после загрузки; width/height или aspect-ratio резервируют место, а lazy loading не ставят на LCP-элемент.'
+    note: ''
+  reviewer_evidence: 'web.dev и MDN описывают DOM, CSSOM, render tree, critical rendering path, reflow/repaint и метрики Web Vitals. Проверенные разделы: web.dev: Cumulative Layout Shift — Cumulative Layout Shift — unexpected layout shifts; web.dev: Web Vitals — Web Vitals — LCP, INP, CLS. Подтверждаемый тезис: Без размеров картинка сдвигает контент после загрузки; width/height или aspect-ratio резервируют место, а lazy loading не ставят на LCP-элемент.'
+- question_id: q-frontend-browser-rendering-senior-01
+  specialization_slug: frontend
+  technology_slug: browser
+  topic_slug: rendering
+  level: senior
+  version: 1
+  statement: Почему анимации `transform` и `opacity` обычно дешевле анимаций `width` или `top`?
+  reference_answer: '`transform` и `opacity` могут обрабатываться на этапе compositing без пересчёта layout и paint для каждого кадра. Изменение `width`, `top` или `left` меняет геометрию и запускает layout, что дороже. Поэтому визуальные анимации предпочитают переводить на transform, а слой продвигают осознанно, чтобы не тратить память.'
+  accepted_alternatives:
+  - transform/opacity анимируются композитором, а width/top требуют layout и paint; поэтому первые плавнее.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: считает, что transform/opacity всё равно вызывают layout и paint на каждом кадре. Полный ответ должен содержать: transform/opacity анимируются композитором, а width/top требуют layout и paint; поэтому первые плавнее.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про производительность, но не называет этапы. Не хватает: transform/opacity анимируются композитором, а width/top требуют layout и paint; поэтому первые плавнее.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: transform/opacity анимируются композитором, а width/top требуют layout и paint; поэтому первые плавнее.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: transform/opacity анимируются композитором, а width/top требуют layout и paint; поэтому первые плавнее.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про производительность, но не называет этапы. Отсутствуют: transform/opacity анимируются композитором, а width/top требуют layout и paint; поэтому первые плавнее.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: transform/opacity анимируются композитором, а width/top требуют layout и paint; поэтому первые плавнее.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: чем позже этап конвейера затрагивает изменение, тем меньше работы на кадр; причина в том, что Поэтому визуальные анимации предпочитают переводить на transform, а слой продвигают осознанно, чтобы не тратить память.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про производительность, но не называет этапы. Не показано: чем позже этап конвейера затрагивает изменение, тем меньше работы на кадр; причина в том, что Поэтому визуальные анимации предпочитают переводить на transform, а слой продвигают осознанно, чтобы не тратить память.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: чем позже этап конвейера затрагивает изменение, тем меньше работы на кадр; причина в том, что Поэтому визуальные анимации предпочитают переводить на transform, а слой продвигают осознанно, чтобы не тратить память.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины compositing и transform отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (compositing и transform) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины compositing и transform.
+  sources:
+  - title: 'web.dev: High-performance CSS animations'
+    url: https://web.dev/articles/animations-guide
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: web.dev: High-performance CSS animations — Move/resize/opacity animations, avoid layout or paint, layer creation. Подтверждено: transform/opacity анимируются композитором, а width/top требуют layout и paint; поэтому первые плавнее.'
+    note: ''
+  reviewer_evidence: 'web.dev и MDN описывают DOM, CSSOM, render tree, critical rendering path, reflow/repaint и метрики Web Vitals. Проверенные разделы: web.dev: High-performance CSS animations — Move/resize/opacity animations, avoid layout or paint, layer creation. Подтверждаемый тезис: transform/opacity анимируются композитором, а width/top требуют layout и paint; поэтому первые плавнее.'
+- question_id: q-frontend-browser-rendering-senior-02
+  specialization_slug: frontend
+  technology_slug: browser
+  topic_slug: rendering
+  level: senior
+  version: 1
+  statement: Чем FOUT и FOIT различаются при загрузке шрифтов и как `font-display` управляет этим поведением?
+  reference_answer: 'FOUT показывает текст резервным шрифтом, а затем заменяет его загруженным; FOIT скрывает текст до загрузки. `font-display: swap` выбирает FOUT и улучшает читаемость, `block` ненадолго скрывает текст, `optional` может вообще не применить шрифт при медленной загрузке. Выбор влияет на восприятие и на метрики, связанные с текстом.'
+  accepted_alternatives:
+  - FOUT сразу показывает fallback и потом меняет шрифт, FOIT ждёт; font-display swap/block/optional задаёт допустимое поведение.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: FOUT сразу показывает fallback и потом меняет шрифт, FOIT ждёт; font-display swap/block/optional задаёт допустимое поведение.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про swap, но не про FOIT и optional. Не хватает: FOUT сразу показывает fallback и потом меняет шрифт, FOIT ждёт; font-display swap/block/optional задаёт допустимое поведение.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: FOUT сразу показывает fallback и потом меняет шрифт, FOIT ждёт; font-display swap/block/optional задаёт допустимое поведение.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: FOUT сразу показывает fallback и потом меняет шрифт, FOIT ждёт; font-display swap/block/optional задаёт допустимое поведение.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про swap, но не про FOIT и optional. Отсутствуют: FOUT сразу показывает fallback и потом меняет шрифт, FOIT ждёт; font-display swap/block/optional задаёт допустимое поведение.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: FOUT сразу показывает fallback и потом меняет шрифт, FOIT ждёт; font-display swap/block/optional задаёт допустимое поведение.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: шрифт — отдельный ресурс, поэтому браузер должен выбрать между немедленной читаемостью и ожиданием нужного начертания.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про swap, но не про FOIT и optional. Не показано: шрифт — отдельный ресурс, поэтому браузер должен выбрать между немедленной читаемостью и ожиданием нужного начертания.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: шрифт — отдельный ресурс, поэтому браузер должен выбрать между немедленной читаемостью и ожиданием нужного начертания.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины FOUT и FOIT отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (FOUT и FOIT) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины FOUT и FOIT.
+  sources:
+  - title: 'MDN: font-display'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display
+    accessed: '2026-12-05'
+  - title: 'MDN: Critical rendering path'
+    url: https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: font-display — font-display — swap, block, fallback, optional; MDN: Critical rendering path — Critical rendering path. Подтверждено: FOUT сразу показывает fallback и потом меняет шрифт, FOIT ждёт; font-display swap/block/optional задаёт допустимое поведение.'
+    note: ''
+  reviewer_evidence: 'web.dev и MDN описывают DOM, CSSOM, render tree, critical rendering path, reflow/repaint и метрики Web Vitals. Проверенные разделы: MDN: font-display — font-display — swap, block, fallback, optional; MDN: Critical rendering path — Critical rendering path. Подтверждаемый тезис: FOUT сразу показывает fallback и потом меняет шрифт, FOIT ждёт; font-display swap/block/optional задаёт допустимое поведение.'
+- question_id: q-frontend-browser-rendering-senior-03
+  specialization_slug: frontend
+  technology_slug: browser
+  topic_slug: rendering
+  level: senior
+  version: 1
+  statement: Как связаны метрики LCP, INP и CLS и почему нельзя оптимизировать только одну из них?
+  reference_answer: 'LCP измеряет время появления крупного элемента, INP — отзывчивость на взаимодействие, CLS — визуальную стабильность. Быстрый LCP не гарантирует отзывчивость, а красивая анимация может ухудшить CLS. Оптимизация должна учитывать сценарий пользователя: загрузку, взаимодействие и стабильность, иначе улучшение одной метрики скрывает проблему другой.'
+  accepted_alternatives:
+  - LCP — загрузка, INP — отклик, CLS — сдвиги; улучшение одной не отменяет проблем с остальными, поэтому смотрят все три.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: LCP — загрузка, INP — отклик, CLS — сдвиги; улучшение одной не отменяет проблем с остальными, поэтому смотрят все три.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает метрики по отдельности, но не связывает их. Не хватает: LCP — загрузка, INP — отклик, CLS — сдвиги; улучшение одной не отменяет проблем с остальными, поэтому смотрят все три.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: LCP — загрузка, INP — отклик, CLS — сдвиги; улучшение одной не отменяет проблем с остальными, поэтому смотрят все три.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: LCP — загрузка, INP — отклик, CLS — сдвиги; улучшение одной не отменяет проблем с остальными, поэтому смотрят все три.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает метрики по отдельности, но не связывает их. Отсутствуют: LCP — загрузка, INP — отклик, CLS — сдвиги; улучшение одной не отменяет проблем с остальными, поэтому смотрят все три.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: LCP — загрузка, INP — отклик, CLS — сдвиги; улучшение одной не отменяет проблем с остальными, поэтому смотрят все три.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: качество опыта складывается из разных фаз, поэтому метрики измеряют разные ограничения одной системы.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает метрики по отдельности, но не связывает их. Не показано: качество опыта складывается из разных фаз, поэтому метрики измеряют разные ограничения одной системы.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: качество опыта складывается из разных фаз, поэтому метрики измеряют разные ограничения одной системы.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины LCP и INP отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (LCP и INP) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины LCP и INP.
+  sources:
+  - title: 'web.dev: Web Vitals'
+    url: https://web.dev/articles/vitals
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: web.dev: Web Vitals — Web Vitals — LCP, INP, CLS. Подтверждено: LCP — загрузка, INP — отклик, CLS — сдвиги; улучшение одной не отменяет проблем с остальными, поэтому смотрят все три.'
+    note: ''
+  reviewer_evidence: 'web.dev и MDN описывают DOM, CSSOM, render tree, critical rendering path, reflow/repaint и метрики Web Vitals. Проверенные разделы: web.dev: Web Vitals — Web Vitals — LCP, INP, CLS. Подтверждаемый тезис: LCP — загрузка, INP — отклик, CLS — сдвиги; улучшение одной не отменяет проблем с остальными, поэтому смотрят все три.'

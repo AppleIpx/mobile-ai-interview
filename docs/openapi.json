@@ -1,0 +1,5158 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Interview API",
+    "version": "1.0.0",
+    "description": "Проектный контракт; обработка уточнения и технические инварианты определены в ARCHITECTURE.md и API_CONTRACT.md."
+  },
+  "servers": [
+    {
+      "url": "https://10.0.2.2:18766/api/v1",
+      "description": "Эмулятор, локальный CA обязателен"
+    },
+    {
+      "url": "https://{host}:{port}/api/v1",
+      "description": "LAN, адрес Mac из настроек, локальный CA обязателен",
+      "variables": {
+        "host": {
+          "default": "192.168.1.10"
+        },
+        "port": {
+          "default": "18766"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "operationId": "register",
+        "description": "Создать локальный аккаунт.",
+        "security": [],
+        "responses": {
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "operationId": "login",
+        "description": "Вход. Не более 5 неуспешных попыток за 15 минут на нормализованный email+IP и не более 30 запросов login за 15 минут на IP; лимиты атомарно считаются в Redis, ключи не содержат email. Единственный источник rate limiting — приложение; nginx отдельный лимитер не выполняет. При превышении — 429 RATE_LIMITED с Retry-After.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPair"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "refresh",
+        "description": "Атомарная ротация refresh; повтор ранее использованного токена — 401. Срок действия — скользящие 7 дней от последней успешной ротации; текущее время проверяется после блокировки User и DeviceSession.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPair"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Refresh"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "description": "logout",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Успешно"
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Refresh"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getMe",
+        "description": "getMe",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateMe",
+        "description": "updateMe",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileUpdate"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteMe",
+        "description": "Немедленно деактивирует пользователя, отзывает сессии, увеличивает generation и отменяет незавершённые jobs. Физическая очистка данных P2 выполняется sweeper'ом не позднее 24 часов, с повтором после сбоя; до фактической очистки удаление не считается завершённым.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deletion"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ]
+      }
+    },
+    "/me/audio": {
+      "delete": {
+        "operationId": "deleteAudio",
+        "description": "Запрос очистки только собственных аудио. Физическое удаление выполняет sweeper по durable-маркерам; незавершённые транскрипции получают AUDIO_UNAVAILABLE, а STT-задачи отзываются fencing по generation. Сохранённый текст и оценки аудиоудаление не затрагивает.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pending"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ]
+      }
+    },
+    "/consents": {
+      "post": {
+        "operationId": "consent",
+        "description": "consent",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Consent"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog": {
+      "get": {
+        "operationId": "catalog",
+        "description": "catalog",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "level",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "junior",
+                "middle",
+                "senior"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/interviews": {
+      "post": {
+        "operationId": "createInterview",
+        "description": "Одна активная сессия; 1–20 уникальных вопросов, количество не превышает доступный каталог.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Interview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewCreate"
+              },
+              "example": {
+                "mode": "interview",
+                "specialization_id": "123e4567-e89b-12d3-a456-426614174000",
+                "level": "junior",
+                "topic_ids": [
+                  "123e4567-e89b-12d3-a456-426614174001"
+                ],
+                "question_count": 3
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listInterviews",
+        "description": "listInterviews",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          }
+        ]
+      }
+    },
+    "/interviews/active": {
+      "get": {
+        "operationId": "activeInterview",
+        "description": "Восстановление активной сессии со всеми состояниями; нет активной — 404.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Interview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interviews/{id}": {
+      "get": {
+        "operationId": "getInterview",
+        "description": "getInterview",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Interview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/interviews/{id}/finish": {
+      "post": {
+        "operationId": "finishInterview",
+        "description": "При обработке 409. При failed разрешено отменить работу с generation fencing и закрыть сессию: partial при наличии оценки, иначе cancelled. Повтор закрытого интервью возвращает снимок.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Interview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/{id}/skip": {
+      "post": {
+        "operationId": "skipItem",
+        "description": "В awaiting_main пропускает основной вопрос и отменяет его черновик. В awaiting_clarification явно сохраняет отказ, отменяет существующий черновик уточнения (или работает без него) и при актуальном согласии ставит основной ответ на оценку. Лимит уточнений не возвращается. При обработке возвращает 409.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Interview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/items/{id}/answers": {
+      "post": {
+        "operationId": "createAnswer",
+        "description": "JSON текст или multipart audio. Для аудио успешный статус 202. Только текущий item, один ответ каждого kind.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Аудио принято на транскрибацию",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerText"
+              },
+              "example": {
+                "kind": "main",
+                "text": "Индекс ускоряет поиск, но требует дополнительного места."
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerAudio"
+              },
+              "encoding": {
+                "file": {
+                  "contentType": "audio/wav, audio/mp4, audio/aac, application/octet-stream"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/answers/{id}": {
+      "get": {
+        "operationId": "getAnswer",
+        "description": "getAnswer",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "editTranscript",
+        "description": "Редактирование готовой транскрипции текстового или аудиоответа. Разрешено только для transcript_ready текущего item активного интервью; после submit или для завершённого item — 409.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerPatch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/answers/{id}/submit": {
+      "post": {
+        "operationId": "submitAnswer",
+        "description": "Запуск оценки либо принятия решения об уточнении, требуется согласие.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/answers/{id}/retry": {
+      "post": {
+        "operationId": "retryAnswer",
+        "description": "Только failed: item и answer должны быть в failed, а Answer.error_job должен однозначно указывать текущую неудачную стадию. Retry восстанавливает именно её, а не максимальный attempt. Согласие требуется только для LLM decision/evaluation; локальная STT-транскрипция не требует согласия. При неоднозначной ошибке — 409; интервью можно корректно завершить.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Ключ на пользователя, метод и путь; хранится 24 ч; повтор с иным содержимым — 409."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Empty"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/statistics": {
+      "get": {
+        "operationId": "statistics",
+        "description": "statistics",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Statistics"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "INVALID_INPUT",
+                    "message": "Неверный запрос",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Нет или истёк токен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "UNAUTHENTICATED",
+                    "message": "Нет или истёк токен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Требуется согласие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "CONSENT_REQUIRED",
+                    "message": "Требуется согласие",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "NOT_FOUND",
+                    "message": "Ресурс не найден",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт состояния или идемпотентности",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "STATE_CONFLICT",
+                    "message": "Конфликт состояния или идемпотентности",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Превышен размер файла",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "FILE_TOO_LARGE",
+                    "message": "Превышен размер файла",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            },
+            "description": "Превышен лимит",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMITED",
+                    "message": "Превышен лимит",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Сервис недоступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": {
+                    "code": "SERVICE_UNAVAILABLE",
+                    "message": "Сервис недоступен",
+                    "request_id": "123e4567-e89b-12d3-a456-426614174002"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "headers": {
+      "RetryAfter": {
+        "description": "Минимальная задержка перед повтором в целых секундах (HTTP Retry-After).",
+        "required": true,
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "INVALID_INPUT",
+                  "UNAUTHENTICATED",
+                  "CONSENT_REQUIRED",
+                  "NOT_FOUND",
+                  "STATE_CONFLICT",
+                  "IDEMPOTENCY_CONFLICT",
+                  "ACTIVE_INTERVIEW",
+                  "FILE_TOO_LARGE",
+                  "RATE_LIMITED",
+                  "SERVICE_UNAVAILABLE",
+                  "AUDIO_UNAVAILABLE"
+                ],
+                "description": "Документированный код ошибки. 400 INVALID_INPUT, 401 UNAUTHENTICATED, 403 CONSENT_REQUIRED, 404 NOT_FOUND, 409 STATE_CONFLICT/IDEMPOTENCY_CONFLICT/ACTIVE_INTERVIEW, 413 FILE_TOO_LARGE, 429 RATE_LIMITED, 503 SERVICE_UNAVAILABLE. AUDIO_UNAVAILABLE — безопасный код Answer.error, когда аудио удалено до завершения транскрипции."
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "details": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "request_id"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark",
+              "system"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "name",
+          "theme"
+        ],
+        "additionalProperties": false
+      },
+      "TokenPair": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string"
+          },
+          "refresh": {
+            "type": "string"
+          },
+          "expires_in": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "access",
+          "refresh",
+          "expires_in"
+        ],
+        "additionalProperties": false
+      },
+      "Register": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "Login": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "additionalProperties": false
+      },
+      "Refresh": {
+        "type": "object",
+        "properties": {
+          "refresh": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "refresh"
+        ],
+        "additionalProperties": false
+      },
+      "ProfileUpdate": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark",
+              "system"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "minProperties": 1
+      },
+      "Consent": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "ConsentReceipt": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "accepted_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "version",
+          "accepted_at"
+        ],
+        "additionalProperties": false
+      },
+      "Me": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "consent_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "user",
+          "consent_version"
+        ],
+        "additionalProperties": false
+      },
+      "Technology": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "Topic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "technology": {
+            "$ref": "#/components/schemas/Technology"
+          },
+          "available_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "technology",
+          "available_count"
+        ],
+        "additionalProperties": false
+      },
+      "Specialization": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Topic"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "topics"
+        ],
+        "additionalProperties": false
+      },
+      "Catalog": {
+        "type": "object",
+        "properties": {
+          "specializations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Specialization"
+            }
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "junior",
+                "middle",
+                "senior"
+              ]
+            }
+          }
+        },
+        "required": [
+          "specializations",
+          "levels"
+        ],
+        "additionalProperties": false
+      },
+      "Answer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "main",
+              "clarification"
+            ]
+          },
+          "input_type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "audio"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "transcribing",
+              "transcript_ready",
+              "submitted",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "transcript": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 8000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Error"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "input_type",
+          "state",
+          "transcript",
+          "error"
+        ],
+        "additionalProperties": false,
+        "description": "Транскрипт text/audio можно редактировать только в transcript_ready. После удаления аудио до завершения STT незавершённый ответ получает безопасную ошибку AUDIO_UNAVAILABLE; сохранённый текст и оценки не удаляются."
+      },
+      "Criterion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "correctness",
+              "completeness",
+              "principles",
+              "terminology"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "points": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 40
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "id",
+          "level",
+          "points",
+          "evidence"
+        ],
+        "additionalProperties": false
+      },
+      "Mistake": {
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "explanation": {
+            "type": "string",
+            "maxLength": 1500
+          }
+        },
+        "required": [
+          "issue",
+          "explanation"
+        ],
+        "additionalProperties": false
+      },
+      "Evaluation": {
+        "type": "object",
+        "description": "Рубрика ровно из четырёх разных критериев: correctness (вес 40), completeness (30), principles (20), terminology (10); level целый 0–2. Backend отклоняет дубли id, чужой id, отсутствие/избыток критериев и level вне 0–2. points детерминированно вычисляется как round(weight * level / 2) и не принимается от модели; score — сумма points по четырём критериям, целое 0–100. Модель не меняет веса. Эталонный ответ и alternative_answers всегда берутся из сохранённого snapshot, а не от модели; текстовые поля обратной связи ограничены OpenAPI-лимитами, списки — не более 10 элементов.",
+        "properties": {
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "max_score": {
+            "const": 100
+          },
+          "criteria": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Criterion"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mistake"
+            },
+            "maxItems": 10
+          },
+          "strengths": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "maxItems": 10
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "maxItems": 10
+          },
+          "reference_answer": {
+            "type": "string"
+          },
+          "alternative_answers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "score",
+          "max_score",
+          "criteria",
+          "errors",
+          "strengths",
+          "recommendations",
+          "reference_answer",
+          "alternative_answers"
+        ],
+        "additionalProperties": false
+      },
+      "ItemState": {
+        "type": "string",
+        "enum": [
+          "awaiting_main",
+          "main_processing",
+          "decision_pending",
+          "awaiting_clarification",
+          "clarification_processing",
+          "evaluation_pending",
+          "evaluated",
+          "skipped",
+          "failed"
+        ]
+      },
+      "Item": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ordinal": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "topic_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "question": {
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/ItemState"
+          },
+          "clarification": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "main_answer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Answer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clarification_answer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Answer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evaluation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evaluation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "ordinal",
+          "topic_id",
+          "question",
+          "state",
+          "clarification",
+          "main_answer",
+          "clarification_answer",
+          "evaluation"
+        ],
+        "additionalProperties": false,
+        "description": "В training оценка видна сразу после появления. В active interview оценка скрыта во всех представлениях до завершения сессии. Отказ от уточнения сохраняется в состоянии item и не возвращает израсходованный лимит уточнений."
+      },
+      "Summary": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_score": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "percentage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evaluated_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "skipped_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unanswered_count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "score",
+          "max_score",
+          "percentage",
+          "evaluated_count",
+          "skipped_count",
+          "failed_count",
+          "unanswered_count"
+        ],
+        "additionalProperties": false
+      },
+      "Interview": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "training",
+              "interview"
+            ]
+          },
+          "specialization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "junior",
+              "middle",
+              "senior"
+            ]
+          },
+          "topic_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "question_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "completed",
+              "partial",
+              "cancelled"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "clarifications_used": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "maxItems": 20
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Summary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "mode",
+          "specialization_id",
+          "level",
+          "topic_ids",
+          "question_count",
+          "state",
+          "created_at",
+          "completed_at",
+          "clarifications_used",
+          "items",
+          "summary"
+        ],
+        "additionalProperties": false
+      },
+      "InterviewCreate": {
+        "type": "object",
+        "if": {
+          "properties": {
+            "mode": {
+              "const": "training"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        "then": {
+          "properties": {
+            "topic_ids": {
+              "maxItems": 1
+            }
+          }
+        },
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "training",
+              "interview"
+            ]
+          },
+          "specialization_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "junior",
+              "middle",
+              "senior"
+            ]
+          },
+          "topic_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "question_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          }
+        },
+        "required": [
+          "mode",
+          "specialization_id",
+          "level",
+          "topic_ids",
+          "question_count"
+        ],
+        "additionalProperties": false
+      },
+      "AnswerText": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "main",
+              "clarification"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "AnswerAudio": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "main",
+              "clarification"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "description": "Одна бинарная часть WAV или M4A/AAC, максимум 20 MiB и 180 секунд. Формат проверяется ffprobe; contentType части задан в encoding."
+          }
+        },
+        "required": [
+          "kind",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "AnswerPatch": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "ActionResult": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "$ref": "#/components/schemas/Answer"
+          },
+          "item_state": {
+            "$ref": "#/components/schemas/ItemState"
+          }
+        },
+        "required": [
+          "answer",
+          "item_state"
+        ],
+        "additionalProperties": false
+      },
+      "Deletion": {
+        "type": "object",
+        "properties": {
+          "deletion_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "const": "pending"
+          }
+        },
+        "required": [
+          "deletion_id",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "Pending": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "const": "pending"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "InterviewPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Interview"
+            }
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "Series": {
+        "type": "object",
+        "properties": {
+          "interview_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "percentage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "specialization_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "interview_id",
+          "completed_at",
+          "percentage",
+          "specialization_id"
+        ],
+        "additionalProperties": false
+      },
+      "TopicStats": {
+        "type": "object",
+        "properties": {
+          "topic_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "technology_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "answers_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "percentage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "weak",
+              "ok",
+              "insufficient_data"
+            ]
+          },
+          "recommendations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "topic_id",
+          "technology_id",
+          "answers_count",
+          "percentage",
+          "status",
+          "recommendations"
+        ],
+        "additionalProperties": false
+      },
+      "Statistics": {
+        "type": "object",
+        "properties": {
+          "completed_interviews": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Series"
+            }
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopicStats"
+            }
+          },
+          "technologies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TechnologyStats"
+            }
+          }
+        },
+        "required": [
+          "completed_interviews",
+          "series",
+          "topics",
+          "technologies"
+        ],
+        "additionalProperties": false
+      },
+      "Empty": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "UserEnvelope": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "required": [
+          "user"
+        ],
+        "additionalProperties": false
+      },
+      "TechnologyStats": {
+        "type": "object",
+        "properties": {
+          "technology_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "answers_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "percentage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "technology_id",
+          "answers_count",
+          "percentage"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

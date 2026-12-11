@@ -1,0 +1,60 @@
+# Локальные инструменты, кэши, модели, артефакты и секреты.
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- IDE / OS ---
+.idea/
+.DS_Store
+*.iml
+
+# --- Локальные секреты, TLS CA и pid-файлы P1 ---
+.local/
+
+# --- Локальные стенды, SDK, модели и материалы QA ---
+/experiments/
+/backend/private-media/
+/backend/MVP_FULL_QA_EVIDENCE/
+/backend/MVP*.md
+/backend/GIT_COMMIT*.md
+/backend/P9*.md
+/backend/p8_planning/
+/docs/plans/
+/RELAIX_WORK_CONTEXT.md
+/native_stt/.stt.lock
+/native_stt/.tmp/
+*.apk.idsig
+
+# --- Секреты и ключи ---
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+.env
+.env.*
+!.env.example
+!.env.test.example
+secrets/
+
+# --- P6 mobile: CA копируется сборкой, кеши/сборка локальны ---
+mobile/aiinterview/ca.crt
+mobile/assets/ca.crt
+
+# --- Артефакты сборки ---
+*.apk
+*.aab
+build/
+dist/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+local.properties
+.gradle/

@@ -1,0 +1,698 @@
+specialization_slug: frontend
+technology_slug: html
+topic_slug: semantics
+topic_name: 'HTML: семантика'
+questions:
+- question_id: q-frontend-html-semantics-junior-01
+  specialization_slug: frontend
+  technology_slug: html
+  topic_slug: semantics
+  level: junior
+  version: 1
+  statement: Зачем использовать семантические элементы `header`, `nav`, `main` и `footer` вместо универсальных `div`?
+  reference_answer: Семантические элементы описывают роль участка страницы, поэтому браузер, поисковые системы и вспомогательные технологии понимают структуру без дополнительных атрибутов. `nav` обозначает навигацию, `main` — основное содержимое, `header` и `footer` — соответствующие области. `div` остаётся уместным для чисто оформительской группировки, у которой нет смысловой роли.
+  accepted_alternatives:
+  - Эти элементы дают странице смысловую структуру, по которой можно перемещаться и которую можно озвучить; div не сообщает роль.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Эти элементы дают странице смысловую структуру, по которой можно перемещаться и которую можно озвучить; div не сообщает роль.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про читаемость кода, но не про доступность и роль. Не хватает: Эти элементы дают странице смысловую структуру, по которой можно перемещаться и которую можно озвучить; div не сообщает роль.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Эти элементы дают странице смысловую структуру, по которой можно перемещаться и которую можно озвучить; div не сообщает роль.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Эти элементы дают странице смысловую структуру, по которой можно перемещаться и которую можно озвучить; div не сообщает роль.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про читаемость кода, но не про доступность и роль. Отсутствуют: Эти элементы дают странице смысловую структуру, по которой можно перемещаться и которую можно озвучить; div не сообщает роль.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Эти элементы дают странице смысловую структуру, по которой можно перемещаться и которую можно озвучить; div не сообщает роль.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: семантика переносит смысл из визуального оформления в разметку, поэтому её можно интерпретировать программно; причина в том, что Семантические элементы описывают роль участка страницы, поэтому браузер, поисковые системы и вспомогательные технологии понимают структуру без дополнительных атрибутов.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про читаемость кода, но не про доступность и роль. Не показано: семантика переносит смысл из визуального оформления в разметку, поэтому её можно интерпретировать программно; причина в том, что Семантические элементы описывают роль участка страницы, поэтому браузер, поисковые системы и вспомогательные технологии понимают структуру без дополнительных атрибутов.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: семантика переносит смысл из визуального оформления в разметку, поэтому её можно интерпретировать программно; причина в том, что Семантические элементы описывают роль участка страницы, поэтому браузер, поисковые системы и вспомогательные технологии понимают структуру без дополнительных атрибутов.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины landmark и div отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (landmark и div) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины landmark и div.
+  sources:
+  - title: 'WHATWG HTML: Sections'
+    url: https://html.spec.whatwg.org/multipage/sections.html
+    accessed: '2026-12-05'
+  - title: 'MDN: HTML elements reference'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: WHATWG HTML: Sections — Sections — header, nav, main, article, aside, footer; MDN: HTML elements reference — HTML elements reference — semantics and content model. Подтверждено: Эти элементы дают странице смысловую структуру, по которой можно перемещаться и которую можно озвучить; div не сообщает роль.'
+    note: ''
+  reviewer_evidence: 'WHATWG HTML и MDN описывают семантические элементы, структуру документа; WCAG — ориентиры и доступность. Проверенные разделы: WHATWG HTML: Sections — Sections — header, nav, main, article, aside, footer; MDN: HTML elements reference — HTML elements reference — semantics and content model. Подтверждаемый тезис: Эти элементы дают странице смысловую структуру, по которой можно перемещаться и которую можно озвучить; div не сообщает роль.'
+- question_id: q-frontend-html-semantics-junior-02
+  specialization_slug: frontend
+  technology_slug: html
+  topic_slug: semantics
+  level: junior
+  version: 1
+  statement: Почему важен порядок заголовков `h1`–`h6` и можно ли пропускать уровни?
+  reference_answer: Заголовки образуют иерархию разделов, по которой пользователи вспомогательных технологий перемещаются по документу. Уровень отражает вложенность, а не размер шрифта; размер задают CSS. Пропуск уровня не всегда ошибка валидации, но затрудняет навигацию и понимание структуры, поэтому иерархию лучше сохранять последовательной.
+  accepted_alternatives:
+  - Заголовки задают структуру, а не внешний вид; вложенность должна быть логичной, размер настраивается стилями.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Заголовки задают структуру, а не внешний вид; вложенность должна быть логичной, размер настраивается стилями.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про визуальный размер, но не про навигацию. Не хватает: Заголовки задают структуру, а не внешний вид; вложенность должна быть логичной, размер настраивается стилями.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Заголовки задают структуру, а не внешний вид; вложенность должна быть логичной, размер настраивается стилями.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Заголовки задают структуру, а не внешний вид; вложенность должна быть логичной, размер настраивается стилями.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про визуальный размер, но не про навигацию. Отсутствуют: Заголовки задают структуру, а не внешний вид; вложенность должна быть логичной, размер настраивается стилями.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Заголовки задают структуру, а не внешний вид; вложенность должна быть логичной, размер настраивается стилями.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: уровень заголовка — это структурный ранг, поэтому его выбирают по смыслу вложенности.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про визуальный размер, но не про навигацию. Не показано: уровень заголовка — это структурный ранг, поэтому его выбирают по смыслу вложенности.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: уровень заголовка — это структурный ранг, поэтому его выбирают по смыслу вложенности.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины heading и иерархия отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (heading и иерархия) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины heading и иерархия.
+  sources:
+  - title: 'MDN: HTML elements reference'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+    accessed: '2026-12-05'
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: HTML elements reference — HTML elements reference — semantics and content model; MDN: Accessibility — HTML accessibility — semantic elements and ARIA. Подтверждено: Заголовки задают структуру, а не внешний вид; вложенность должна быть логичной, размер настраивается стилями.'
+    note: ''
+  reviewer_evidence: 'WHATWG HTML и MDN описывают семантические элементы, структуру документа; WCAG — ориентиры и доступность. Проверенные разделы: MDN: HTML elements reference — HTML elements reference — semantics and content model; MDN: Accessibility — HTML accessibility — semantic elements and ARIA. Подтверждаемый тезис: Заголовки задают структуру, а не внешний вид; вложенность должна быть логичной, размер настраивается стилями.'
+- question_id: q-frontend-html-semantics-junior-03
+  specialization_slug: frontend
+  technology_slug: html
+  topic_slug: semantics
+  level: junior
+  version: 1
+  statement: Почему для действия лучше использовать `button`, а не кликабельный `div`?
+  reference_answer: '`button` по умолчанию фокусируется с клавиатуры, активируется Enter и Space и объявляется вспомогательным технологиям как кнопка. Кликабельный `div` этого не делает: ему нужны `role`, `tabindex` и обработчики клавиатуры, которые легко забыть. Поэтому нативный элемент надёжнее и требует меньше кода.'
+  accepted_alternatives:
+  - button уже поддерживает фокус, клавиатурную активацию и роль; div потребует вручную добавить tabindex, role и обработку клавиш.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: button уже поддерживает фокус, клавиатурную активацию и роль; div потребует вручную добавить tabindex, role и обработку клавиш.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про кликабельность, но не про клавиатуру и роль. Не хватает: button уже поддерживает фокус, клавиатурную активацию и роль; div потребует вручную добавить tabindex, role и обработку клавиш.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: button уже поддерживает фокус, клавиатурную активацию и роль; div потребует вручную добавить tabindex, role и обработку клавиш.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: button уже поддерживает фокус, клавиатурную активацию и роль; div потребует вручную добавить tabindex, role и обработку клавиш.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про кликабельность, но не про клавиатуру и роль. Отсутствуют: button уже поддерживает фокус, клавиатурную активацию и роль; div потребует вручную добавить tabindex, role и обработку клавиш.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: button уже поддерживает фокус, клавиатурную активацию и роль; div потребует вручную добавить tabindex, role и обработку клавиш.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: нативный элемент несёт готовое поведение и роль, которые иначе пришлось бы воспроизводить вручную.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про кликабельность, но не про клавиатуру и роль. Не показано: нативный элемент несёт готовое поведение и роль, которые иначе пришлось бы воспроизводить вручную.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: нативный элемент несёт готовое поведение и роль, которые иначе пришлось бы воспроизводить вручную.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины button и keyboard accessibility отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (button и keyboard accessibility) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины button и keyboard accessibility.
+  sources:
+  - title: 'MDN: HTML elements reference'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+    accessed: '2026-12-05'
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: HTML elements reference — HTML elements reference — semantics and content model; MDN: Accessibility — HTML accessibility — semantic elements and ARIA. Подтверждено: button уже поддерживает фокус, клавиатурную активацию и роль; div потребует вручную добавить tabindex, role и обработку клавиш.'
+    note: ''
+  reviewer_evidence: 'WHATWG HTML и MDN описывают семантические элементы, структуру документа; WCAG — ориентиры и доступность. Проверенные разделы: MDN: HTML elements reference — HTML elements reference — semantics and content model; MDN: Accessibility — HTML accessibility — semantic elements and ARIA. Подтверждаемый тезис: button уже поддерживает фокус, клавиатурную активацию и роль; div потребует вручную добавить tabindex, role и обработку клавиш.'
+- question_id: q-frontend-html-semantics-middle-01
+  specialization_slug: frontend
+  technology_slug: html
+  topic_slug: semantics
+  level: middle
+  version: 1
+  statement: Что такое landmark-области и как они помогают навигации по странице?
+  reference_answer: Landmark — семантическая область, например `header`, `nav`, `main`, `aside` или `footer`, по которой можно быстро перемещаться. Вспомогательные технологии показывают список таких областей, позволяя перейти к основному содержимому или навигации без последовательного чтения. Если landmark задан ARIA-ролью, важно не дублировать его нативный аналог.
+  accepted_alternatives:
+  - Это крупные смысловые области страницы; screen reader может перескакивать между ними, поэтому структура становится навигационной.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Это крупные смысловые области страницы; screen reader может перескакивать между ними, поэтому структура становится навигационной.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про области, но не про переходы между ними. Не хватает: Это крупные смысловые области страницы; screen reader может перескакивать между ними, поэтому структура становится навигационной.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Это крупные смысловые области страницы; screen reader может перескакивать между ними, поэтому структура становится навигационной.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Это крупные смысловые области страницы; screen reader может перескакивать между ними, поэтому структура становится навигационной.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про области, но не про переходы между ними. Отсутствуют: Это крупные смысловые области страницы; screen reader может перескакивать между ними, поэтому структура становится навигационной.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Это крупные смысловые области страницы; screen reader может перескакивать между ними, поэтому структура становится навигационной.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: крупные семантические области создают карту документа, независимую от визуальной вёрстки.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про области, но не про переходы между ними. Не показано: крупные семантические области создают карту документа, независимую от визуальной вёрстки.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: крупные семантические области создают карту документа, независимую от визуальной вёрстки.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины landmark и screen reader отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (landmark и screen reader) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины landmark и screen reader.
+  sources:
+  - title: 'MDN: HTML elements reference'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+    accessed: '2026-12-05'
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: HTML elements reference — HTML elements reference — semantics and content model; W3C WAI: WCAG 2.2 Quick Reference — Name, Role, Value; Info and Relationships. Подтверждено: Это крупные смысловые области страницы; screen reader может перескакивать между ними, поэтому структура становится навигационной.'
+    note: ''
+  reviewer_evidence: 'WHATWG HTML и MDN описывают семантические элементы, структуру документа; WCAG — ориентиры и доступность. Проверенные разделы: MDN: HTML elements reference — HTML elements reference — semantics and content model; W3C WAI: WCAG 2.2 Quick Reference — Name, Role, Value; Info and Relationships. Подтверждаемый тезис: Это крупные смысловые области страницы; screen reader может перескакивать между ними, поэтому структура становится навигационной.'
+- question_id: q-frontend-html-semantics-middle-02
+  specialization_slug: frontend
+  technology_slug: html
+  topic_slug: semantics
+  level: middle
+  version: 1
+  statement: Как правильно связать подпись с полем формы и почему одного текста рядом недостаточно?
+  reference_answer: Подпись связывают через `label` с атрибутом `for`, совпадающим с `id` поля, либо оборачивают поле в `label`. Тогда клик по подписи фокусирует поле, а вспомогательная технология озвучивает название. Текст рядом без программной связи может выглядеть правильно, но не будет связан с элементом.
+  accepted_alternatives:
+  - 'Нужна программная связь label for/id: иначе screen reader не поймёт, к какому полю относится текст, а клик по подписи не сработает.'
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Нужна программная связь label for/id: иначе screen reader не поймёт, к какому полю относится текст, а клик по подписи не сработает.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про визуальную подпись, но не про for/id. Не хватает: Нужна программная связь label for/id: иначе screen reader не поймёт, к какому полю относится текст, а клик по подписи не сработает.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Нужна программная связь label for/id: иначе screen reader не поймёт, к какому полю относится текст, а клик по подписи не сработает.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Нужна программная связь label for/id: иначе screen reader не поймёт, к какому полю относится текст, а клик по подписи не сработает.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про визуальную подпись, но не про for/id. Отсутствуют: Нужна программная связь label for/id: иначе screen reader не поймёт, к какому полю относится текст, а клик по подписи не сработает.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Нужна программная связь label for/id: иначе screen reader не поймёт, к какому полю относится текст, а клик по подписи не сработает.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: доступное имя поля вычисляется из связанного label, а не из близости текста на экране.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про визуальную подпись, но не про for/id. Не показано: доступное имя поля вычисляется из связанного label, а не из близости текста на экране.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: доступное имя поля вычисляется из связанного label, а не из близости текста на экране.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины label и accessible name отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (label и accessible name) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины label и accessible name.
+  sources:
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Accessibility — HTML accessibility — semantic elements and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Name, Role, Value; Info and Relationships. Подтверждено: Нужна программная связь label for/id: иначе screen reader не поймёт, к какому полю относится текст, а клик по подписи не сработает.'
+    note: ''
+  reviewer_evidence: 'WHATWG HTML и MDN описывают семантические элементы, структуру документа; WCAG — ориентиры и доступность. Проверенные разделы: MDN: Accessibility — HTML accessibility — semantic elements and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Name, Role, Value; Info and Relationships. Подтверждаемый тезис: Нужна программная связь label for/id: иначе screen reader не поймёт, к какому полю относится текст, а клик по подписи не сработает.'
+- question_id: q-frontend-html-semantics-middle-03
+  specialization_slug: frontend
+  technology_slug: html
+  topic_slug: semantics
+  level: middle
+  version: 1
+  statement: Чем `section` отличается от `article` и когда достаточно обычного `div`?
+  reference_answer: '`article` обозначает самостоятельную единицу, которую можно распространить отдельно, например пост или карточку товара. `section` группирует тематический блок внутри документа и обычно имеет заголовок. `div` используют, когда нужна только обёртка для стилей без смысловой роли; семантические элементы не заменяют продуманную структуру заголовков.'
+  accepted_alternatives:
+  - article — самостоятельная единица, section — тематический раздел, div — нейтральная обёртка; выбор зависит от смысла, а не от оформления.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: article — самостоятельная единица, section — тематический раздел, div — нейтральная обёртка; выбор зависит от смысла, а не от оформления.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: различает article и div, но не объясняет section. Не хватает: article — самостоятельная единица, section — тематический раздел, div — нейтральная обёртка; выбор зависит от смысла, а не от оформления.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: article — самостоятельная единица, section — тематический раздел, div — нейтральная обёртка; выбор зависит от смысла, а не от оформления.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: article — самостоятельная единица, section — тематический раздел, div — нейтральная обёртка; выбор зависит от смысла, а не от оформления.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: различает article и div, но не объясняет section. Отсутствуют: article — самостоятельная единица, section — тематический раздел, div — нейтральная обёртка; выбор зависит от смысла, а не от оформления.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: article — самостоятельная единица, section — тематический раздел, div — нейтральная обёртка; выбор зависит от смысла, а не от оформления.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: элемент выбирают по смыслу содержимого и возможности его автономного использования; причина в том, что `div` используют, когда нужна только обёртка для стилей без смысловой роли; семантические элементы не заменяют продуманную структуру заголовков.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: различает article и div, но не объясняет section. Не показано: элемент выбирают по смыслу содержимого и возможности его автономного использования; причина в том, что `div` используют, когда нужна только обёртка для стилей без смысловой роли; семантические элементы не заменяют продуманную структуру заголовков.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: элемент выбирают по смыслу содержимого и возможности его автономного использования; причина в том, что `div` используют, когда нужна только обёртка для стилей без смысловой роли; семантические элементы не заменяют продуманную структуру заголовков.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины article и section отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (article и section) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины article и section.
+  sources:
+  - title: 'WHATWG HTML: Sections'
+    url: https://html.spec.whatwg.org/multipage/sections.html
+    accessed: '2026-12-05'
+  - title: 'MDN: HTML elements reference'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: WHATWG HTML: Sections — Sections — header, nav, main, article, aside, footer; MDN: HTML elements reference — HTML elements reference — semantics and content model. Подтверждено: article — самостоятельная единица, section — тематический раздел, div — нейтральная обёртка; выбор зависит от смысла, а не от оформления.'
+    note: ''
+  reviewer_evidence: 'WHATWG HTML и MDN описывают семантические элементы, структуру документа; WCAG — ориентиры и доступность. Проверенные разделы: WHATWG HTML: Sections — Sections — header, nav, main, article, aside, footer; MDN: HTML elements reference — HTML elements reference — semantics and content model. Подтверждаемый тезис: article — самостоятельная единица, section — тематический раздел, div — нейтральная обёртка; выбор зависит от смысла, а не от оформления.'
+- question_id: q-frontend-html-semantics-senior-01
+  specialization_slug: frontend
+  technology_slug: html
+  topic_slug: semantics
+  level: senior
+  version: 1
+  statement: Как семантическая разметка отражается в accessibility tree и почему это влияет на работу screen reader?
+  reference_answer: Браузер строит accessibility tree из DOM, вычисляя роли, имена, состояния и отношения элементов. Семантический `button` попадает туда как кнопка с доступным именем, а `div` без роли может не иметь полезной семантики. Screen reader работает с этим деревом, поэтому правильные элементы и подписи важнее визуального сходства.
+  accepted_alternatives:
+  - Браузер преобразует DOM в дерево доступности с ролями и именами; семантика определяет, что именно озвучит screen reader.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Браузер преобразует DOM в дерево доступности с ролями и именами; семантика определяет, что именно озвучит screen reader.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про дерево, но не про вычисление ролей и имён. Не хватает: Браузер преобразует DOM в дерево доступности с ролями и именами; семантика определяет, что именно озвучит screen reader.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Браузер преобразует DOM в дерево доступности с ролями и именами; семантика определяет, что именно озвучит screen reader.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Браузер преобразует DOM в дерево доступности с ролями и именами; семантика определяет, что именно озвучит screen reader.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про дерево, но не про вычисление ролей и имён. Отсутствуют: Браузер преобразует DOM в дерево доступности с ролями и именами; семантика определяет, что именно озвучит screen reader.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Браузер преобразует DOM в дерево доступности с ролями и именами; семантика определяет, что именно озвучит screen reader.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: вспомогательные технологии получают не пиксели, а вычисленную семантическую модель документа; причина в том, что Семантический `button` попадает туда как кнопка с доступным именем, а `div` без роли может не иметь полезной семантики.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про дерево, но не про вычисление ролей и имён. Не показано: вспомогательные технологии получают не пиксели, а вычисленную семантическую модель документа; причина в том, что Семантический `button` попадает туда как кнопка с доступным именем, а `div` без роли может не иметь полезной семантики.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: вспомогательные технологии получают не пиксели, а вычисленную семантическую модель документа; причина в том, что Семантический `button` попадает туда как кнопка с доступным именем, а `div` без роли может не иметь полезной семантики.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины accessibility tree и accessible name отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (accessibility tree и accessible name) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины accessibility tree и accessible name.
+  sources:
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Accessibility — HTML accessibility — semantic elements and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Name, Role, Value; Info and Relationships. Подтверждено: Браузер преобразует DOM в дерево доступности с ролями и именами; семантика определяет, что именно озвучит screen reader.'
+    note: ''
+  reviewer_evidence: 'WHATWG HTML и MDN описывают семантические элементы, структуру документа; WCAG — ориентиры и доступность. Проверенные разделы: MDN: Accessibility — HTML accessibility — semantic elements and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Name, Role, Value; Info and Relationships. Подтверждаемый тезис: Браузер преобразует DOM в дерево доступности с ролями и именами; семантика определяет, что именно озвучит screen reader.'
+- question_id: q-frontend-html-semantics-senior-02
+  specialization_slug: frontend
+  technology_slug: html
+  topic_slug: semantics
+  level: senior
+  version: 1
+  statement: Когда стоит добавить ARIA-роль или атрибут, а когда лучше заменить элемент на нативный?
+  reference_answer: Первое правило ARIA — не использовать ARIA, если нативный элемент уже даёт нужную семантику и поведение. ARIA меняет объявление роли или состояния, но не добавляет клавиатурное поведение и обработку событий. Поэтому `div role=button` требует вручную реализовать фокус, клавиши и состояния, а нативный `button` делает это сам.
+  accepted_alternatives:
+  - ARIA нужен для того, чего нет в HTML, но он не заменяет поведение; если есть подходящий нативный элемент, выбирают его.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: ARIA нужен для того, чего нет в HTML, но он не заменяет поведение; если есть подходящий нативный элемент, выбирают его.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про ARIA, но не про отсутствие поведения. Не хватает: ARIA нужен для того, чего нет в HTML, но он не заменяет поведение; если есть подходящий нативный элемент, выбирают его.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: ARIA нужен для того, чего нет в HTML, но он не заменяет поведение; если есть подходящий нативный элемент, выбирают его.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: ARIA нужен для того, чего нет в HTML, но он не заменяет поведение; если есть подходящий нативный элемент, выбирают его.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про ARIA, но не про отсутствие поведения. Отсутствуют: ARIA нужен для того, чего нет в HTML, но он не заменяет поведение; если есть подходящий нативный элемент, выбирают его.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: ARIA нужен для того, чего нет в HTML, но он не заменяет поведение; если есть подходящий нативный элемент, выбирают его.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: ARIA описывает смысл для дерева доступности, но не реализует взаимодействие с клавиатуры; причина в том, что Поэтому `div role=button` требует вручную реализовать фокус, клавиши и состояния, а нативный `button` делает это сам.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про ARIA, но не про отсутствие поведения. Не показано: ARIA описывает смысл для дерева доступности, но не реализует взаимодействие с клавиатуры; причина в том, что Поэтому `div role=button` требует вручную реализовать фокус, клавиши и состояния, а нативный `button` делает это сам.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: ARIA описывает смысл для дерева доступности, но не реализует взаимодействие с клавиатуры; причина в том, что Поэтому `div role=button` требует вручную реализовать фокус, клавиши и состояния, а нативный `button` делает это сам.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины ARIA и native semantics отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (ARIA и native semantics) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины ARIA и native semantics.
+  sources:
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  - title: 'W3C WAI: ARIA Authoring Practices Guide'
+    url: https://www.w3.org/WAI/ARIA/apg/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Accessibility — HTML accessibility — semantic elements and ARIA; W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction. Подтверждено: ARIA нужен для того, чего нет в HTML, но он не заменяет поведение; если есть подходящий нативный элемент, выбирают его.'
+    note: ''
+  reviewer_evidence: 'WHATWG HTML и MDN описывают семантические элементы, структуру документа; WCAG — ориентиры и доступность. Проверенные разделы: MDN: Accessibility — HTML accessibility — semantic elements and ARIA; W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction. Подтверждаемый тезис: ARIA нужен для того, чего нет в HTML, но он не заменяет поведение; если есть подходящий нативный элемент, выбирают его.'
+- question_id: q-frontend-html-semantics-senior-03
+  specialization_slug: frontend
+  technology_slug: html
+  topic_slug: semantics
+  level: senior
+  version: 1
+  statement: Какие ограничения есть у визуально скрытого текста и как не сломать доступное имя элемента?
+  reference_answer: Текст, скрытый через `display:none` или `visibility:hidden`, обычно исключается из accessibility tree вместе с элементом. Скрытие только визуально, например через clipping, сохраняет текст для screen reader, но требует аккуратной реализации. Нельзя скрывать подпись, если она должна быть доступным именем, и нельзя дублировать её так, чтобы имя звучало дважды.
+  accepted_alternatives:
+  - display:none убирает элемент из дерева доступности, а визуально скрытый класс оставляет текст для озвучивания; подпись нельзя терять.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: display:none убирает элемент из дерева доступности, а визуально скрытый класс оставляет текст для озвучивания; подпись нельзя терять.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про скрытие, но не различает типы и доступное имя. Не хватает: display:none убирает элемент из дерева доступности, а визуально скрытый класс оставляет текст для озвучивания; подпись нельзя терять.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: display:none убирает элемент из дерева доступности, а визуально скрытый класс оставляет текст для озвучивания; подпись нельзя терять.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: display:none убирает элемент из дерева доступности, а визуально скрытый класс оставляет текст для озвучивания; подпись нельзя терять.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про скрытие, но не различает типы и доступное имя. Отсутствуют: display:none убирает элемент из дерева доступности, а визуально скрытый класс оставляет текст для озвучивания; подпись нельзя терять.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: display:none убирает элемент из дерева доступности, а визуально скрытый класс оставляет текст для озвучивания; подпись нельзя терять.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: доступность определяется вычисленным деревом, а не видимостью на экране; причина в том, что Текст, скрытый через `display:none` или `visibility:hidden`, обычно исключается из accessibility tree вместе с элементом.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про скрытие, но не различает типы и доступное имя. Не показано: доступность определяется вычисленным деревом, а не видимостью на экране; причина в том, что Текст, скрытый через `display:none` или `visibility:hidden`, обычно исключается из accessibility tree вместе с элементом.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: доступность определяется вычисленным деревом, а не видимостью на экране; причина в том, что Текст, скрытый через `display:none` или `visibility:hidden`, обычно исключается из accessibility tree вместе с элементом.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины visually hidden и accessible name отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (visually hidden и accessible name) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины visually hidden и accessible name.
+  sources:
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Accessibility — HTML accessibility — semantic elements and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Name, Role, Value; Info and Relationships. Подтверждено: display:none убирает элемент из дерева доступности, а визуально скрытый класс оставляет текст для озвучивания; подпись нельзя терять.'
+    note: ''
+  reviewer_evidence: 'WHATWG HTML и MDN описывают семантические элементы, структуру документа; WCAG — ориентиры и доступность. Проверенные разделы: MDN: Accessibility — HTML accessibility — semantic elements and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Name, Role, Value; Info and Relationships. Подтверждаемый тезис: display:none убирает элемент из дерева доступности, а визуально скрытый класс оставляет текст для озвучивания; подпись нельзя терять.'

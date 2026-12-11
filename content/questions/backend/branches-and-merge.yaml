@@ -1,0 +1,683 @@
+specialization_slug: backend
+technology_slug: git
+topic_slug: branches-and-merge
+topic_name: 'Git: ветки и слияние'
+questions:
+- question_id: q-backend-git-branches-and-merge-junior-01
+  specialization_slug: backend
+  technology_slug: git
+  topic_slug: branches-and-merge
+  level: junior
+  version: 1
+  statement: Что физически представляет собой ветка в Git и почему создание ветки дешево?
+  reference_answer: Ветка — это подвижный указатель на коммит, а не копия файлов. Создание ветки записывает новое имя и ссылку на существующий коммит, поэтому не требует копирования рабочего дерева. При новом коммите указатель текущей ветки перемещается вперёд.
+  accepted_alternatives:
+  - Branch — это ссылка на коммит; создание ветки лишь добавляет указатель, а история общая, пока ветки не разошлись.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Branch — это ссылка на коммит; создание ветки лишь добавляет указатель, а история общая, пока ветки не разошлись.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про указатель, но не объясняет дешевизну создания. Не хватает: Branch — это ссылка на коммит; создание ветки лишь добавляет указатель, а история общая, пока ветки не разошлись.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Branch — это ссылка на коммит; создание ветки лишь добавляет указатель, а история общая, пока ветки не разошлись.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Branch — это ссылка на коммит; создание ветки лишь добавляет указатель, а история общая, пока ветки не разошлись.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про указатель, но не объясняет дешевизну создания. Отсутствуют: Branch — это ссылка на коммит; создание ветки лишь добавляет указатель, а история общая, пока ветки не разошлись.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Branch — это ссылка на коммит; создание ветки лишь добавляет указатель, а история общая, пока ветки не разошлись.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: история хранится как граф коммитов, а ветки — лишь имена для отдельных его вершин.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про указатель, но не объясняет дешевизну создания. Не показано: история хранится как граф коммитов, а ветки — лишь имена для отдельных его вершин.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: история хранится как граф коммитов, а ветки — лишь имена для отдельных его вершин.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины branch и commit отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (branch и commit) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины branch и commit.
+  sources:
+  - title: 'Pro Git: Branches in a Nutshell'
+    url: https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждено: Branch — это ссылка на коммит; создание ветки лишь добавляет указатель, а история общая, пока ветки не разошлись.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают указатели веток, слияние, перебазирование и восстановление истории. Проверенные разделы: Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждаемый тезис: Branch — это ссылка на коммит; создание ветки лишь добавляет указатель, а история общая, пока ветки не разошлись.'
+- question_id: q-backend-git-branches-and-merge-junior-02
+  specialization_slug: backend
+  technology_slug: git
+  topic_slug: branches-and-merge
+  level: junior
+  version: 1
+  statement: Чем `git merge` отличается от `git rebase` по влиянию на историю?
+  reference_answer: '`merge` объединяет две линии, создавая при необходимости новый merge-коммит с двумя родителями и сохраняя исходную историю. `rebase` переносит коммиты на новую базу, создавая их новые версии и переписывая локальную линию. Merge безопаснее для общих веток, rebase даёт более линейную историю, но меняет идентификаторы коммитов.'
+  accepted_alternatives:
+  - Merge сохраняет ветвление и добавляет коммит слияния, rebase переписывает коммиты поверх новой базы и делает историю линейной.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Merge сохраняет ветвление и добавляет коммит слияния, rebase переписывает коммиты поверх новой базы и делает историю линейной.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про линейность, но не про переписывание коммитов. Не хватает: Merge сохраняет ветвление и добавляет коммит слияния, rebase переписывает коммиты поверх новой базы и делает историю линейной.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Merge сохраняет ветвление и добавляет коммит слияния, rebase переписывает коммиты поверх новой базы и делает историю линейной.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Merge сохраняет ветвление и добавляет коммит слияния, rebase переписывает коммиты поверх новой базы и делает историю линейной.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про линейность, но не про переписывание коммитов. Отсутствуют: Merge сохраняет ветвление и добавляет коммит слияния, rebase переписывает коммиты поверх новой базы и делает историю линейной.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Merge сохраняет ветвление и добавляет коммит слияния, rebase переписывает коммиты поверх новой базы и делает историю линейной.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: rebase меняет родителя коммита, поэтому получается новый объект с другим hash.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про линейность, но не про переписывание коммитов. Не показано: rebase меняет родителя коммита, поэтому получается новый объект с другим hash.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: rebase меняет родителя коммита, поэтому получается новый объект с другим hash.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины merge и rebase отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (merge и rebase) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины merge и rebase.
+  sources:
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  - title: git-rebase documentation
+    url: https://git-scm.com/docs/git-rebase
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort; git-rebase documentation — DESCRIPTION — replay commits, --interactive. Подтверждено: Merge сохраняет ветвление и добавляет коммит слияния, rebase переписывает коммиты поверх новой базы и делает историю линейной.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают указатели веток, слияние, перебазирование и восстановление истории. Проверенные разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort; git-rebase documentation — DESCRIPTION — replay commits, --interactive. Подтверждаемый тезис: Merge сохраняет ветвление и добавляет коммит слияния, rebase переписывает коммиты поверх новой базы и делает историю линейной.'
+- question_id: q-backend-git-branches-and-merge-junior-03
+  specialization_slug: backend
+  technology_slug: git
+  topic_slug: branches-and-merge
+  level: junior
+  version: 1
+  statement: Что такое fast-forward merge и когда Git может выполнить его без merge-коммита?
+  reference_answer: Fast-forward возможен, когда целевая ветка не ушла вперёд с момента ответвления, то есть является предком сливаемой. Тогда Git просто перемещает указатель целевой ветки на новый коммит, не создавая merge-коммит. Если обе ветки имеют собственные коммиты, требуется настоящее слияние.
+  accepted_alternatives:
+  - Если целевая ветка не разошлась, Git перематывает её указатель вперёд; merge-коммит не нужен.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Если целевая ветка не разошлась, Git перематывает её указатель вперёд; merge-коммит не нужен.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про перемотку, но не про условие предка. Не хватает: Если целевая ветка не разошлась, Git перематывает её указатель вперёд; merge-коммит не нужен.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Если целевая ветка не разошлась, Git перематывает её указатель вперёд; merge-коммит не нужен.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Если целевая ветка не разошлась, Git перематывает её указатель вперёд; merge-коммит не нужен.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про перемотку, но не про условие предка. Отсутствуют: Если целевая ветка не разошлась, Git перематывает её указатель вперёд; merge-коммит не нужен.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Если целевая ветка не разошлась, Git перематывает её указатель вперёд; merge-коммит не нужен.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: перемотка — это перемещение указателя по уже существующей истории без создания новой вершины; причина в том, что Fast-forward возможен, когда целевая ветка не ушла вперёд с момента ответвления, то есть является предком сливаемой.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про перемотку, но не про условие предка. Не показано: перемотка — это перемещение указателя по уже существующей истории без создания новой вершины; причина в том, что Fast-forward возможен, когда целевая ветка не ушла вперёд с момента ответвления, то есть является предком сливаемой.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: перемотка — это перемещение указателя по уже существующей истории без создания новой вершины; причина в том, что Fast-forward возможен, когда целевая ветка не ушла вперёд с момента ответвления, то есть является предком сливаемой.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины fast-forward и merge commit отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (fast-forward и merge commit) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины fast-forward и merge commit.
+  sources:
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort. Подтверждено: Если целевая ветка не разошлась, Git перематывает её указатель вперёд; merge-коммит не нужен.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают указатели веток, слияние, перебазирование и восстановление истории. Проверенные разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort. Подтверждаемый тезис: Если целевая ветка не разошлась, Git перематывает её указатель вперёд; merge-коммит не нужен.'
+- question_id: q-backend-git-branches-and-merge-middle-01
+  specialization_slug: backend
+  technology_slug: git
+  topic_slug: branches-and-merge
+  level: middle
+  version: 1
+  statement: Как Git разрешает конфликт слияния и что нужно сделать после ручного редактирования файлов?
+  reference_answer: Конфликт возникает, когда обе ветки изменили одни и те же участки и Git не может выбрать вариант автоматически. В файлах появляются маркеры конфликта, а после ручного выбора содержимого нужно удалить маркеры и добавить файлы через `git add`. Слияние завершают `git commit`, а при необходимости отменяют через `git merge --abort`.
+  accepted_alternatives:
+  - Git помечает конфликтующие участки; разработчик выбирает итоговый текст, делает add и завершает merge коммитом.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Git помечает конфликтующие участки; разработчик выбирает итоговый текст, делает add и завершает merge коммитом.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про маркеры, но не про add и завершение. Не хватает: Git помечает конфликтующие участки; разработчик выбирает итоговый текст, делает add и завершает merge коммитом.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Git помечает конфликтующие участки; разработчик выбирает итоговый текст, делает add и завершает merge коммитом.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Git помечает конфликтующие участки; разработчик выбирает итоговый текст, делает add и завершает merge коммитом.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про маркеры, но не про add и завершение. Отсутствуют: Git помечает конфликтующие участки; разработчик выбирает итоговый текст, делает add и завершает merge коммитом.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Git помечает конфликтующие участки; разработчик выбирает итоговый текст, делает add и завершает merge коммитом.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: Git не угадывает бизнес-смысл, поэтому конфликт требует явного решения человека.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про маркеры, но не про add и завершение. Не показано: Git не угадывает бизнес-смысл, поэтому конфликт требует явного решения человека.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: Git не угадывает бизнес-смысл, поэтому конфликт требует явного решения человека.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины merge conflict и git add отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (merge conflict и git add) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины merge conflict и git add.
+  sources:
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort. Подтверждено: Git помечает конфликтующие участки; разработчик выбирает итоговый текст, делает add и завершает merge коммитом.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают указатели веток, слияние, перебазирование и восстановление истории. Проверенные разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort. Подтверждаемый тезис: Git помечает конфликтующие участки; разработчик выбирает итоговый текст, делает add и завершает merge коммитом.'
+- question_id: q-backend-git-branches-and-merge-middle-02
+  specialization_slug: backend
+  technology_slug: git
+  topic_slug: branches-and-merge
+  level: middle
+  version: 1
+  statement: Почему не рекомендуется выполнять rebase ветки, которую уже используют другие, и что делать вместо этого?
+  reference_answer: Rebase создаёт новые коммиты с другими hash, поэтому у коллег остаются старые объекты и общая история расходится. Следующий push потребует force, который может перезаписать чужие изменения. Для опубликованной ветки безопаснее merge, а rebase применяют к собственной локальной ветке до публикации.
+  accepted_alternatives:
+  - После rebase история переписана, и у других остаются старые коммиты; общую ветку лучше merge-ить, а force-push не применять без координации.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: После rebase история переписана, и у других остаются старые коммиты; общую ветку лучше merge-ить, а force-push не применять без координации.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про force, но не объясняет расхождение истории. Не хватает: После rebase история переписана, и у других остаются старые коммиты; общую ветку лучше merge-ить, а force-push не применять без координации.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: После rebase история переписана, и у других остаются старые коммиты; общую ветку лучше merge-ить, а force-push не применять без координации.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: После rebase история переписана, и у других остаются старые коммиты; общую ветку лучше merge-ить, а force-push не применять без координации.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про force, но не объясняет расхождение истории. Отсутствуют: После rebase история переписана, и у других остаются старые коммиты; общую ветку лучше merge-ить, а force-push не применять без координации.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: После rebase история переписана, и у других остаются старые коммиты; общую ветку лучше merge-ить, а force-push не применять без координации.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: идентичность коммита определяется его содержимым и родителем, поэтому перенос создаёт другую историю.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про force, но не объясняет расхождение истории. Не показано: идентичность коммита определяется его содержимым и родителем, поэтому перенос создаёт другую историю.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: идентичность коммита определяется его содержимым и родителем, поэтому перенос создаёт другую историю.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины force push и общая ветка отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (force push и общая ветка) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины force push и общая ветка.
+  sources:
+  - title: git-rebase documentation
+    url: https://git-scm.com/docs/git-rebase
+    accessed: '2026-12-05'
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-rebase documentation — DESCRIPTION — replay commits, --interactive; git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort. Подтверждено: После rebase история переписана, и у других остаются старые коммиты; общую ветку лучше merge-ить, а force-push не применять без координации.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают указатели веток, слияние, перебазирование и восстановление истории. Проверенные разделы: git-rebase documentation — DESCRIPTION — replay commits, --interactive; git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort. Подтверждаемый тезис: После rebase история переписана, и у других остаются старые коммиты; общую ветку лучше merge-ить, а force-push не применять без координации.'
+- question_id: q-backend-git-branches-and-merge-middle-03
+  specialization_slug: backend
+  technology_slug: git
+  topic_slug: branches-and-merge
+  level: middle
+  version: 1
+  statement: Зачем используют squash или interactive rebase перед слиянием и какие риски это создаёт?
+  reference_answer: Squash объединяет несколько коммитов в один, а interactive rebase позволяет переупорядочить, объединить или переписать сообщения. Это делает историю понятнее и убирает промежуточные «wip»-коммиты. Риск в том, что переписывание меняет hash и требует force-push, поэтому операцию выполняют до публикации или на отдельной ветке.
+  accepted_alternatives:
+  - Squash и interactive rebase чистят историю перед merge, но переписывают коммиты, поэтому опасны для уже опубликованных веток.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Squash и interactive rebase чистят историю перед merge, но переписывают коммиты, поэтому опасны для уже опубликованных веток.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про чистку истории, но не про последствия переписывания. Не хватает: Squash и interactive rebase чистят историю перед merge, но переписывают коммиты, поэтому опасны для уже опубликованных веток.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Squash и interactive rebase чистят историю перед merge, но переписывают коммиты, поэтому опасны для уже опубликованных веток.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Squash и interactive rebase чистят историю перед merge, но переписывают коммиты, поэтому опасны для уже опубликованных веток.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про чистку истории, но не про последствия переписывания. Отсутствуют: Squash и interactive rebase чистят историю перед merge, но переписывают коммиты, поэтому опасны для уже опубликованных веток.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Squash и interactive rebase чистят историю перед merge, но переписывают коммиты, поэтому опасны для уже опубликованных веток.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: изменение набора коммитов меняет граф и идентификаторы, поэтому операция локальна по своей природе.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про чистку истории, но не про последствия переписывания. Не показано: изменение набора коммитов меняет граф и идентификаторы, поэтому операция локальна по своей природе.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: изменение набора коммитов меняет граф и идентификаторы, поэтому операция локальна по своей природе.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины squash и interactive rebase отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (squash и interactive rebase) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины squash и interactive rebase.
+  sources:
+  - title: git-rebase documentation
+    url: https://git-scm.com/docs/git-rebase
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-rebase documentation — DESCRIPTION — replay commits, --interactive. Подтверждено: Squash и interactive rebase чистят историю перед merge, но переписывают коммиты, поэтому опасны для уже опубликованных веток.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают указатели веток, слияние, перебазирование и восстановление истории. Проверенные разделы: git-rebase documentation — DESCRIPTION — replay commits, --interactive. Подтверждаемый тезис: Squash и interactive rebase чистят историю перед merge, но переписывают коммиты, поэтому опасны для уже опубликованных веток.'
+- question_id: q-backend-git-branches-and-merge-senior-01
+  specialization_slug: backend
+  technology_slug: git
+  topic_slug: branches-and-merge
+  level: senior
+  version: 1
+  statement: Как Git выполняет трёхстороннее слияние и что такое merge base?
+  reference_answer: Merge base — ближайший общий предок сливаемых веток. Git сравнивает изменения каждой стороны относительно этого предка и применяет их; если обе стороны изменили один участок по-разному, возникает конфликт. Поэтому важна не только разница между ветками, но и то, что каждая из них изменила относительно общей базы.
+  accepted_alternatives:
+  - Git находит общего предка и применяет изменения обеих веток относительно него; конфликт возникает при несовместимых правках одного участка.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Git находит общего предка и применяет изменения обеих веток относительно него; конфликт возникает при несовместимых правках одного участка.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про общего предка, но не объясняет трёхстороннее сравнение. Не хватает: Git находит общего предка и применяет изменения обеих веток относительно него; конфликт возникает при несовместимых правках одного участка.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Git находит общего предка и применяет изменения обеих веток относительно него; конфликт возникает при несовместимых правках одного участка.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Git находит общего предка и применяет изменения обеих веток относительно него; конфликт возникает при несовместимых правках одного участка.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про общего предка, но не объясняет трёхстороннее сравнение. Отсутствуют: Git находит общего предка и применяет изменения обеих веток относительно него; конфликт возникает при несовместимых правках одного участка.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Git находит общего предка и применяет изменения обеих веток относительно него; конфликт возникает при несовместимых правках одного участка.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: слияние — это применение двух наборов изменений к общей базе, а не сравнение только итоговых файлов.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про общего предка, но не объясняет трёхстороннее сравнение. Не показано: слияние — это применение двух наборов изменений к общей базе, а не сравнение только итоговых файлов.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: слияние — это применение двух наборов изменений к общей базе, а не сравнение только итоговых файлов.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины merge base и three-way merge отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (merge base и three-way merge) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины merge base и three-way merge.
+  sources:
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort. Подтверждено: Git находит общего предка и применяет изменения обеих веток относительно него; конфликт возникает при несовместимых правках одного участка.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают указатели веток, слияние, перебазирование и восстановление истории. Проверенные разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts, --abort. Подтверждаемый тезис: Git находит общего предка и применяет изменения обеих веток относительно него; конфликт возникает при несовместимых правках одного участка.'
+- question_id: q-backend-git-branches-and-merge-senior-02
+  specialization_slug: backend
+  technology_slug: git
+  topic_slug: branches-and-merge
+  level: senior
+  version: 1
+  statement: Как восстановить потерянные коммиты через reflog и чем опасен detached HEAD?
+  reference_answer: 'Reflog хранит историю перемещений HEAD и ссылок, поэтому позволяет найти коммит, на который больше не указывает ветка, и создать из него новую ветку. В detached HEAD коммиты не привязаны к ветке: новые коммиты могут стать недостижимыми после переключения. Reflog помогает восстановить их, пока записи не истекли и объекты не удалены сборщиком.'
+  accepted_alternatives:
+  - Reflog показывает прошлые положения HEAD; detached HEAD позволяет коммитить без ветки, и такие коммиты легко потерять, но можно вернуть по reflog.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Reflog показывает прошлые положения HEAD; detached HEAD позволяет коммитить без ветки, и такие коммиты легко потерять, но можно вернуть по reflog.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про reflog, но не про detached HEAD и достижимость. Не хватает: Reflog показывает прошлые положения HEAD; detached HEAD позволяет коммитить без ветки, и такие коммиты легко потерять, но можно вернуть по reflog.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Reflog показывает прошлые положения HEAD; detached HEAD позволяет коммитить без ветки, и такие коммиты легко потерять, но можно вернуть по reflog.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Reflog показывает прошлые положения HEAD; detached HEAD позволяет коммитить без ветки, и такие коммиты легко потерять, но можно вернуть по reflog.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про reflog, но не про detached HEAD и достижимость. Отсутствуют: Reflog показывает прошлые положения HEAD; detached HEAD позволяет коммитить без ветки, и такие коммиты легко потерять, но можно вернуть по reflog.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Reflog показывает прошлые положения HEAD; detached HEAD позволяет коммитить без ветки, и такие коммиты легко потерять, но можно вернуть по reflog.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: коммит сохраняется, пока на него есть ссылка или запись reflog; без них сборщик может удалить объект.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про reflog, но не про detached HEAD и достижимость. Не показано: коммит сохраняется, пока на него есть ссылка или запись reflog; без них сборщик может удалить объект.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: коммит сохраняется, пока на него есть ссылка или запись reflog; без них сборщик может удалить объект.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины reflog и detached HEAD отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (reflog и detached HEAD) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины reflog и detached HEAD.
+  sources:
+  - title: git-reflog documentation
+    url: https://git-scm.com/docs/git-reflog
+    accessed: '2026-12-05'
+  - title: 'Pro Git: Branches in a Nutshell'
+    url: https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-reflog documentation — DESCRIPTION — HEAD reflog and recovery; Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждено: Reflog показывает прошлые положения HEAD; detached HEAD позволяет коммитить без ветки, и такие коммиты легко потерять, но можно вернуть по reflog.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают указатели веток, слияние, перебазирование и восстановление истории. Проверенные разделы: git-reflog documentation — DESCRIPTION — HEAD reflog and recovery; Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждаемый тезис: Reflog показывает прошлые положения HEAD; detached HEAD позволяет коммитить без ветки, и такие коммиты легко потерять, но можно вернуть по reflog.'
+- question_id: q-backend-git-branches-and-merge-senior-03
+  specialization_slug: backend
+  technology_slug: git
+  topic_slug: branches-and-merge
+  level: senior
+  version: 1
+  statement: Сравните trunk-based development и модель с долгоживущими ветками по рискам интеграции.
+  reference_answer: Trunk-based development предполагает частые небольшие слияния в основную ветку и короткоживущие ветки, что уменьшает объём конфликтов и ускоряет обратную связь. Долгоживущие ветки позволяют изолировать крупную работу, но накапливают расхождения и делают интеграцию дорогой. Выбор зависит от размера изменений, зрелости CI и необходимости выпускать часто.
+  accepted_alternatives:
+  - Trunk-based даёт частую интеграцию и меньше конфликтов, а долгие ветки удобны для крупных изоляций, но дороже сливаются.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: считает trunk-based и долгоживущие ветки равноценными по цене интеграции, не связывая объём конфликтов со временем расхождения. Полный ответ должен содержать: Trunk-based даёт частую интеграцию и меньше конфликтов, а долгие ветки удобны для крупных изоляций, но дороже сливаются.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про частоту слияний, но не связывает с ценой конфликтов. Не хватает: Trunk-based даёт частую интеграцию и меньше конфликтов, а долгие ветки удобны для крупных изоляций, но дороже сливаются.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Trunk-based даёт частую интеграцию и меньше конфликтов, а долгие ветки удобны для крупных изоляций, но дороже сливаются.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Trunk-based даёт частую интеграцию и меньше конфликтов, а долгие ветки удобны для крупных изоляций, но дороже сливаются.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про частоту слияний, но не связывает с ценой конфликтов. Отсутствуют: Trunk-based даёт частую интеграцию и меньше конфликтов, а долгие ветки удобны для крупных изоляций, но дороже сливаются.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Trunk-based даёт частую интеграцию и меньше конфликтов, а долгие ветки удобны для крупных изоляций, но дороже сливаются.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: стоимость слияния растёт с объёмом и временем расхождения веток.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про частоту слияний, но не связывает с ценой конфликтов. Не показано: стоимость слияния растёт с объёмом и временем расхождения веток.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: стоимость слияния растёт с объёмом и временем расхождения веток.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины trunk-based и долгоживущая ветка отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (trunk-based и долгоживущая ветка) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины trunk-based и долгоживущая ветка.
+  sources:
+  - title: Trunk Based Development
+    url: https://trunkbaseddevelopment.com/
+    accessed: '2026-12-05'
+  - title: 'Martin Fowler: Patterns for Managing Source Code Branches'
+    url: https://martinfowler.com/articles/branching-patterns.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Trunk Based Development — Introduction, Short-Lived Feature Branches, Branch for release; Martin Fowler: Patterns for Managing Source Code Branches — Integration Frequency, Feature Branching, Release Branch, Trunk-Based Development. Подтверждено: Trunk-based даёт частую интеграцию и меньше конфликтов, а долгие ветки удобны для крупных изоляций, но дороже сливаются.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают указатели веток, слияние, перебазирование и восстановление истории. Проверенные разделы: Trunk Based Development — Introduction, Short-Lived Feature Branches, Branch for release; Martin Fowler: Patterns for Managing Source Code Branches — Integration Frequency, Feature Branching, Release Branch, Trunk-Based Development. Подтверждаемый тезис: Trunk-based даёт частую интеграцию и меньше конфликтов, а долгие ветки удобны для крупных изоляций, но дороже сливаются.'

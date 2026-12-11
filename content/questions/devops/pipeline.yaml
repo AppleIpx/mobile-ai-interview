@@ -1,0 +1,698 @@
+specialization_slug: devops
+technology_slug: ci-cd
+topic_slug: pipeline
+topic_name: 'CI/CD: pipeline'
+questions:
+- question_id: q-devops-ci-cd-pipeline-junior-01
+  specialization_slug: devops
+  technology_slug: ci-cd
+  topic_slug: pipeline
+  level: junior
+  version: 1
+  statement: Чем continuous integration отличается от continuous delivery и continuous deployment?
+  reference_answer: CI автоматически собирает и проверяет изменения. Continuous delivery держит артефакт готовым к выпуску, но развёртывание в production требует решения. Continuous deployment автоматически выпускает прошедшие проверки изменения без ручного шага.
+  accepted_alternatives:
+  - CI проверяет код, delivery готовит релиз к ручному запуску, deployment выпускает автоматически.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: CI проверяет код, delivery готовит релиз к ручному запуску, deployment выпускает автоматически.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает CI, но путает delivery и deployment. Не хватает: CI проверяет код, delivery готовит релиз к ручному запуску, deployment выпускает автоматически.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: CI проверяет код, delivery готовит релиз к ручному запуску, deployment выпускает автоматически.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: CI проверяет код, delivery готовит релиз к ручному запуску, deployment выпускает автоматически.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает CI, но путает delivery и deployment. Отсутствуют: CI проверяет код, delivery готовит релиз к ручному запуску, deployment выпускает автоматически.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: CI проверяет код, delivery готовит релиз к ручному запуску, deployment выпускает автоматически.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: разница между практиками — в том, где находится последнее решение о production; причина в том, что Continuous delivery держит артефакт готовым к выпуску, но развёртывание в production требует решения.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает CI, но путает delivery и deployment. Не показано: разница между практиками — в том, где находится последнее решение о production; причина в том, что Continuous delivery держит артефакт готовым к выпуску, но развёртывание в production требует решения.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: разница между практиками — в том, где находится последнее решение о production; причина в том, что Continuous delivery держит артефакт готовым к выпуску, но развёртывание в production требует решения.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины continuous delivery и continuous deployment отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (continuous delivery и continuous deployment) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины continuous delivery и continuous deployment.
+  sources:
+  - title: 'Martin Fowler: Continuous Integration'
+    url: https://martinfowler.com/articles/continuousIntegration.html
+    accessed: '2026-12-05'
+  - title: 'Martin Fowler: Continuous Delivery'
+    url: https://martinfowler.com/bliki/ContinuousDelivery.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Martin Fowler: Continuous Integration — Continuous Integration — build and test on every change; Martin Fowler: Continuous Delivery — Continuous Delivery — release-ready artifact. Подтверждено: CI проверяет код, delivery готовит релиз к ручному запуску, deployment выпускает автоматически.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают job, stages, окружения, артефакты, секреты, кеш и стратегии развёртывания. Проверенные разделы: Martin Fowler: Continuous Integration — Continuous Integration — build and test on every change; Martin Fowler: Continuous Delivery — Continuous Delivery — release-ready artifact. Подтверждаемый тезис: CI проверяет код, delivery готовит релиз к ручному запуску, deployment выпускает автоматически.'
+- question_id: q-devops-ci-cd-pipeline-junior-02
+  specialization_slug: devops
+  technology_slug: ci-cd
+  topic_slug: pipeline
+  level: junior
+  version: 1
+  statement: Из каких этапов обычно состоит pipeline и почему сборка отделена от развёртывания?
+  reference_answer: Pipeline включает проверку кода, тесты, сборку артефакта и развёртывание. Сборка отделена, чтобы один и тот же артефакт можно было проверить и затем выпустить в разные окружения. Это уменьшает расхождение между тем, что тестировали, и тем, что выкатили.
+  accepted_alternatives:
+  - Код проверяют, тестируют, собирают и деплоят; отдельный артефакт гарантирует, что в окружения идёт одно и то же.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Код проверяют, тестируют, собирают и деплоят; отдельный артефакт гарантирует, что в окружения идёт одно и то же.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает этапы, но не смысл разделения. Не хватает: Код проверяют, тестируют, собирают и деплоят; отдельный артефакт гарантирует, что в окружения идёт одно и то же.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Код проверяют, тестируют, собирают и деплоят; отдельный артефакт гарантирует, что в окружения идёт одно и то же.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Код проверяют, тестируют, собирают и деплоят; отдельный артефакт гарантирует, что в окружения идёт одно и то же.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает этапы, но не смысл разделения. Отсутствуют: Код проверяют, тестируют, собирают и деплоят; отдельный артефакт гарантирует, что в окружения идёт одно и то же.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Код проверяют, тестируют, собирают и деплоят; отдельный артефакт гарантирует, что в окружения идёт одно и то же.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: неизменяемый артефакт связывает проверку и выпуск одной версией.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает этапы, но не смысл разделения. Не показано: неизменяемый артефакт связывает проверку и выпуск одной версией.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: неизменяемый артефакт связывает проверку и выпуск одной версией.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины build и artifact отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (build и artifact) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины build и artifact.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency; GitLab CI/CD documentation — Pipeline configuration — stages, rules, artifacts. Подтверждено: Код проверяют, тестируют, собирают и деплоят; отдельный артефакт гарантирует, что в окружения идёт одно и то же.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают job, stages, окружения, артефакты, секреты, кеш и стратегии развёртывания. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency; GitLab CI/CD documentation — Pipeline configuration — stages, rules, artifacts. Подтверждаемый тезис: Код проверяют, тестируют, собирают и деплоят; отдельный артефакт гарантирует, что в окружения идёт одно и то же.'
+- question_id: q-devops-ci-cd-pipeline-junior-03
+  specialization_slug: devops
+  technology_slug: ci-cd
+  topic_slug: pipeline
+  level: junior
+  version: 1
+  statement: Зачем pipeline сохраняет артефакты и как они передаются между job?
+  reference_answer: 'Артефакты — файлы, созданные job: собранные пакеты, отчёты, бинарники. Они сохраняются в хранилище pipeline и могут быть скачаны следующими job или человеком. Это позволяет не пересобирать одно и то же и разбирать результаты после запуска.'
+  accepted_alternatives:
+  - Артефакты передают результат job дальше и сохраняют для диагностики; следующий job скачивает их, а не собирает заново.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Артефакты передают результат job дальше и сохраняют для диагностики; следующий job скачивает их, а не собирает заново.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про сохранение, но не про передачу. Не хватает: Артефакты передают результат job дальше и сохраняют для диагностики; следующий job скачивает их, а не собирает заново.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Артефакты передают результат job дальше и сохраняют для диагностики; следующий job скачивает их, а не собирает заново.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Артефакты передают результат job дальше и сохраняют для диагностики; следующий job скачивает их, а не собирает заново.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про сохранение, но не про передачу. Отсутствуют: Артефакты передают результат job дальше и сохраняют для диагностики; следующий job скачивает их, а не собирает заново.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Артефакты передают результат job дальше и сохраняют для диагностики; следующий job скачивает их, а не собирает заново.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: job изолированы, поэтому результат нужно явно опубликовать как артефакт.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про сохранение, но не про передачу. Не показано: job изолированы, поэтому результат нужно явно опубликовать как артефакт.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: job изолированы, поэтому результат нужно явно опубликовать как артефакт.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины artifact и job отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (artifact и job) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины artifact и job.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency; GitLab CI/CD documentation — Pipeline configuration — stages, rules, artifacts. Подтверждено: Артефакты передают результат job дальше и сохраняют для диагностики; следующий job скачивает их, а не собирает заново.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают job, stages, окружения, артефакты, секреты, кеш и стратегии развёртывания. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency; GitLab CI/CD documentation — Pipeline configuration — stages, rules, artifacts. Подтверждаемый тезис: Артефакты передают результат job дальше и сохраняют для диагностики; следующий job скачивает их, а не собирает заново.'
+- question_id: q-devops-ci-cd-pipeline-middle-01
+  specialization_slug: devops
+  technology_slug: ci-cd
+  topic_slug: pipeline
+  level: middle
+  version: 1
+  statement: Зачем нужны окружения и ручные approvals в CD и когда они тормозят доставку?
+  reference_answer: Окружения разделяют dev/staging/production и позволяют задать свои правила, секреты и approvals. Ручное утверждение снижает риск для критичного production, но увеличивает время доставки и зависит от доступности людей. Для частых релизов часть шагов автоматизируют, оставляя approvals только для рискованных изменений.
+  accepted_alternatives:
+  - Окружения изолируют конфигурацию и доступ, approvals добавляют контроль; на частых релизах они становятся узким местом.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Окружения изолируют конфигурацию и доступ, approvals добавляют контроль; на частых релизах они становятся узким местом.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про контроль, но не про стоимость. Не хватает: Окружения изолируют конфигурацию и доступ, approvals добавляют контроль; на частых релизах они становятся узким местом.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Окружения изолируют конфигурацию и доступ, approvals добавляют контроль; на частых релизах они становятся узким местом.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Окружения изолируют конфигурацию и доступ, approvals добавляют контроль; на частых релизах они становятся узким местом.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про контроль, но не про стоимость. Отсутствуют: Окружения изолируют конфигурацию и доступ, approvals добавляют контроль; на частых релизах они становятся узким местом.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Окружения изолируют конфигурацию и доступ, approvals добавляют контроль; на частых релизах они становятся узким местом.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: контрольная точка уменьшает риск, но добавляет задержку и человеческую зависимость.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про контроль, но не про стоимость. Не показано: контрольная точка уменьшает риск, но добавляет задержку и человеческую зависимость.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: контрольная точка уменьшает риск, но добавляет задержку и человеческую зависимость.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины environment и approval отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (environment и approval) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины environment и approval.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency; GitLab CI/CD documentation — Pipeline configuration — stages, rules, artifacts. Подтверждено: Окружения изолируют конфигурацию и доступ, approvals добавляют контроль; на частых релизах они становятся узким местом.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают job, stages, окружения, артефакты, секреты, кеш и стратегии развёртывания. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency; GitLab CI/CD documentation — Pipeline configuration — stages, rules, artifacts. Подтверждаемый тезис: Окружения изолируют конфигурацию и доступ, approvals добавляют контроль; на частых релизах они становятся узким местом.'
+- question_id: q-devops-ci-cd-pipeline-middle-02
+  specialization_slug: devops
+  technology_slug: ci-cd
+  topic_slug: pipeline
+  level: middle
+  version: 1
+  statement: Как передавать секреты в CD-пайплайн и почему их нельзя печатать в логах?
+  reference_answer: Секреты хранят в защищённом хранилище и выдают только нужным job и окружениям. Логи и артефакты могут быть доступны шире, поэтому секрет не должен попадать в вывод, командную строку или файл. Маскирование помогает, но не заменяет минимальные права и короткий срок жизни.
+  accepted_alternatives:
+  - Секреты берут из хранилища и ограничивают по job/окружению; логи доступны шире, поэтому печатать их нельзя.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Секреты берут из хранилища и ограничивают по job/окружению; логи доступны шире, поэтому печатать их нельзя.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про маскирование, но не про область доступа. Не хватает: Секреты берут из хранилища и ограничивают по job/окружению; логи доступны шире, поэтому печатать их нельзя.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Секреты берут из хранилища и ограничивают по job/окружению; логи доступны шире, поэтому печатать их нельзя.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Секреты берут из хранилища и ограничивают по job/окружению; логи доступны шире, поэтому печатать их нельзя.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про маскирование, но не про область доступа. Отсутствуют: Секреты берут из хранилища и ограничивают по job/окружению; логи доступны шире, поэтому печатать их нельзя.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Секреты берут из хранилища и ограничивают по job/окружению; логи доступны шире, поэтому печатать их нельзя.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: секрет защищён только пока ограничены его читатели и срок жизни.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про маскирование, но не про область доступа. Не показано: секрет защищён только пока ограничены его читатели и срок жизни.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: секрет защищён только пока ограничены его читатели и срок жизни.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины secret store и masking отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (secret store и masking) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины secret store и masking.
+  sources:
+  - title: 'GitHub Docs: Security hardening for GitHub Actions'
+    url: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+    accessed: '2026-12-05'
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Docs: Security hardening for GitHub Actions — Security hardening — permissions, secrets, third-party actions; GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency. Подтверждено: Секреты берут из хранилища и ограничивают по job/окружению; логи доступны шире, поэтому печатать их нельзя.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают job, stages, окружения, артефакты, секреты, кеш и стратегии развёртывания. Проверенные разделы: GitHub Docs: Security hardening for GitHub Actions — Security hardening — permissions, secrets, third-party actions; GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency. Подтверждаемый тезис: Секреты берут из хранилища и ограничивают по job/окружению; логи доступны шире, поэтому печатать их нельзя.'
+- question_id: q-devops-ci-cd-pipeline-middle-03
+  specialization_slug: devops
+  technology_slug: ci-cd
+  topic_slug: pipeline
+  level: middle
+  version: 1
+  statement: Как кеш и параллельные job ускоряют pipeline и какие ошибки при этом возникают?
+  reference_answer: Кеш переиспользует зависимости и промежуточные артефакты, а параллелизм запускает независимые job одновременно. Неверный ключ кеша даёт устаревшие данные, а параллельные job могут конфликтовать за общие ресурсы. Поэтому кеш привязан к lock-файлу, а job изолированы.
+  accepted_alternatives:
+  - Кеш экономит установку, параллелизм — время; устаревший кеш и общие ресурсы дают невоспроизводимые падения.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Кеш экономит установку, параллелизм — время; устаревший кеш и общие ресурсы дают невоспроизводимые падения.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про ускорение, но не про конфликты. Не хватает: Кеш экономит установку, параллелизм — время; устаревший кеш и общие ресурсы дают невоспроизводимые падения.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Кеш экономит установку, параллелизм — время; устаревший кеш и общие ресурсы дают невоспроизводимые падения.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Кеш экономит установку, параллелизм — время; устаревший кеш и общие ресурсы дают невоспроизводимые падения.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про ускорение, но не про конфликты. Отсутствуют: Кеш экономит установку, параллелизм — время; устаревший кеш и общие ресурсы дают невоспроизводимые падения.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Кеш экономит установку, параллелизм — время; устаревший кеш и общие ресурсы дают невоспроизводимые падения.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: ускорение не должно нарушать воспроизводимость и независимость job; причина в том, что Неверный ключ кеша даёт устаревшие данные, а параллельные job могут конфликтовать за общие ресурсы.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про ускорение, но не про конфликты. Не показано: ускорение не должно нарушать воспроизводимость и независимость job; причина в том, что Неверный ключ кеша даёт устаревшие данные, а параллельные job могут конфликтовать за общие ресурсы.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: ускорение не должно нарушать воспроизводимость и независимость job; причина в том, что Неверный ключ кеша даёт устаревшие данные, а параллельные job могут конфликтовать за общие ресурсы.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины cache key и parallel jobs отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (cache key и parallel jobs) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины cache key и parallel jobs.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency; GitLab CI/CD documentation — Pipeline configuration — stages, rules, artifacts. Подтверждено: Кеш экономит установку, параллелизм — время; устаревший кеш и общие ресурсы дают невоспроизводимые падения.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают job, stages, окружения, артефакты, секреты, кеш и стратегии развёртывания. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, needs, permissions, concurrency; GitLab CI/CD documentation — Pipeline configuration — stages, rules, artifacts. Подтверждаемый тезис: Кеш экономит установку, параллелизм — время; устаревший кеш и общие ресурсы дают невоспроизводимые падения.'
+- question_id: q-devops-ci-cd-pipeline-senior-01
+  specialization_slug: devops
+  technology_slug: ci-cd
+  topic_slug: pipeline
+  level: senior
+  version: 1
+  statement: Сравните blue-green и canary deployment по риску, стоимости и скорости отката.
+  reference_answer: Blue-green держит две среды и переключает трафик целиком, что ускоряет откат, но требует двойных ресурсов. Canary направляет небольшую долю трафика на новую версию и постепенно увеличивает её, снижая риск, но усложняет мониторинг и маршрутизацию. Выбор зависит от стоимости ресурсов и зрелости наблюдаемости.
+  accepted_alternatives:
+  - Blue-green переключает всё и быстро откатывается ценой двойной среды; canary выпускает постепенно и безопаснее, но сложнее.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: считает canary полной заменой blue-green и не учитывает стоимость двойной среды или сложность маршрутизации. Полный ответ должен содержать: Blue-green переключает всё и быстро откатывается ценой двойной среды; canary выпускает постепенно и безопаснее, но сложнее.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает оба, но не сравнивает стоимость. Не хватает: Blue-green переключает всё и быстро откатывается ценой двойной среды; canary выпускает постепенно и безопаснее, но сложнее.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Blue-green переключает всё и быстро откатывается ценой двойной среды; canary выпускает постепенно и безопаснее, но сложнее.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Blue-green переключает всё и быстро откатывается ценой двойной среды; canary выпускает постепенно и безопаснее, но сложнее.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает оба, но не сравнивает стоимость. Отсутствуют: Blue-green переключает всё и быстро откатывается ценой двойной среды; canary выпускает постепенно и безопаснее, но сложнее.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Blue-green переключает всё и быстро откатывается ценой двойной среды; canary выпускает постепенно и безопаснее, но сложнее.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: стратегия выпуска выбирает, чем платить за снижение риска: ресурсами или сложностью контроля; причина в том, что Canary направляет небольшую долю трафика на новую версию и постепенно увеличивает её, снижая риск, но усложняет мониторинг и маршрутизацию.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает оба, но не сравнивает стоимость. Не показано: стратегия выпуска выбирает, чем платить за снижение риска: ресурсами или сложностью контроля; причина в том, что Canary направляет небольшую долю трафика на новую версию и постепенно увеличивает её, снижая риск, но усложняет мониторинг и маршрутизацию.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: стратегия выпуска выбирает, чем платить за снижение риска: ресурсами или сложностью контроля; причина в том, что Canary направляет небольшую долю трафика на новую версию и постепенно увеличивает её, снижая риск, но усложняет мониторинг и маршрутизацию.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины blue-green и canary отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (blue-green и canary) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины blue-green и canary.
+  sources:
+  - title: 'Martin Fowler: Blue Green Deployment'
+    url: https://martinfowler.com/bliki/BlueGreenDeployment.html
+    accessed: '2026-12-05'
+  - title: 'Martin Fowler: Canary Release'
+    url: https://martinfowler.com/bliki/CanaryRelease.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Martin Fowler: Blue Green Deployment — Blue Green Deployment — two environments and router switch; Martin Fowler: Canary Release — Canary Release — subset of users and gradual rollout. Подтверждено: Blue-green переключает всё и быстро откатывается ценой двойной среды; canary выпускает постепенно и безопаснее, но сложнее.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают job, stages, окружения, артефакты, секреты, кеш и стратегии развёртывания. Проверенные разделы: Martin Fowler: Blue Green Deployment — Blue Green Deployment — two environments and router switch; Martin Fowler: Canary Release — Canary Release — subset of users and gradual rollout. Подтверждаемый тезис: Blue-green переключает всё и быстро откатывается ценой двойной среды; canary выпускает постепенно и безопаснее, но сложнее.'
+- question_id: q-devops-ci-cd-pipeline-senior-02
+  specialization_slug: devops
+  technology_slug: ci-cd
+  topic_slug: pipeline
+  level: senior
+  version: 1
+  statement: Как обеспечить быстрый и надёжный rollback приложения и почему откат образа не всегда достаточен?
+  reference_answer: Нужно хранить предыдущие версии артефактов и уметь переключить трафик или Deployment на них. Но изменения схемы БД, миграции и внешние побочные эффекты могут быть несовместимы со старой версией. Поэтому миграции проектируют обратимыми или двухфазными, а откат проверяют заранее.
+  accepted_alternatives:
+  - Откат образа быстрый, но миграции БД и побочные эффекты могут сделать старую версию несовместимой; нужны обратимые миграции.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Откат образа быстрый, но миграции БД и побочные эффекты могут сделать старую версию несовместимой; нужны обратимые миграции.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про предыдущий образ, но не про данные. Не хватает: Откат образа быстрый, но миграции БД и побочные эффекты могут сделать старую версию несовместимой; нужны обратимые миграции.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Откат образа быстрый, но миграции БД и побочные эффекты могут сделать старую версию несовместимой; нужны обратимые миграции.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Откат образа быстрый, но миграции БД и побочные эффекты могут сделать старую версию несовместимой; нужны обратимые миграции.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про предыдущий образ, но не про данные. Отсутствуют: Откат образа быстрый, но миграции БД и побочные эффекты могут сделать старую версию несовместимой; нужны обратимые миграции.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Откат образа быстрый, но миграции БД и побочные эффекты могут сделать старую версию несовместимой; нужны обратимые миграции.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: код и состояние данных развиваются вместе, поэтому откат кода без совместимости состояния недостаточен.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про предыдущий образ, но не про данные. Не показано: код и состояние данных развиваются вместе, поэтому откат кода без совместимости состояния недостаточен.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: код и состояние данных развиваются вместе, поэтому откат кода без совместимости состояния недостаточен.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины rollback и migration отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (rollback и migration) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины rollback и migration.
+  sources:
+  - title: 'Martin Fowler: Blue Green Deployment'
+    url: https://martinfowler.com/bliki/BlueGreenDeployment.html
+    accessed: '2026-12-05'
+  - title: 'Martin Fowler: Canary Release'
+    url: https://martinfowler.com/bliki/CanaryRelease.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Martin Fowler: Blue Green Deployment — Blue Green Deployment — two environments and router switch; Martin Fowler: Canary Release — Canary Release — subset of users and gradual rollout. Подтверждено: Откат образа быстрый, но миграции БД и побочные эффекты могут сделать старую версию несовместимой; нужны обратимые миграции.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают job, stages, окружения, артефакты, секреты, кеш и стратегии развёртывания. Проверенные разделы: Martin Fowler: Blue Green Deployment — Blue Green Deployment — two environments and router switch; Martin Fowler: Canary Release — Canary Release — subset of users and gradual rollout. Подтверждаемый тезис: Откат образа быстрый, но миграции БД и побочные эффекты могут сделать старую версию несовместимой; нужны обратимые миграции.'
+- question_id: q-devops-ci-cd-pipeline-senior-03
+  specialization_slug: devops
+  technology_slug: ci-cd
+  topic_slug: pipeline
+  level: senior
+  version: 1
+  statement: Как защитить цепочку поставки CI/CD от подмены артефактов и компрометации зависимостей?
+  reference_answer: Ограничивают права токенов, фиксируют версии и digest зависимостей, подписывают артефакты и проверяют provenance. Сборочные секреты выдают минимально и на короткий срок, а сторонние actions/образы закрепляют по commit/digest. Дополнительно сканируют зависимости и контролируют, кто может менять pipeline.
+  accepted_alternatives:
+  - Пинят зависимости и actions, подписывают артефакты, ограничивают токены и сканируют; иначе подмена происходит до проверки.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: ограничивается сканированием зависимостей, не проверяя provenance, подпись и права pipeline. Полный ответ должен содержать: фиксируют версии и digest зависимостей, закрепляют сторонние actions и образы по commit/digest, подписывают артефакты, проверяют provenance по SLSA, выдают минимальные permissions и сканируют зависимости.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про сканирование, но не про подпись/provenance. Не хватает: фиксируют версии и digest зависимостей, закрепляют сторонние actions и образы по commit/digest, подписывают артефакты, проверяют provenance по SLSA, выдают минимальные permissions и сканируют зависимости.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: фиксируют версии и digest зависимостей, закрепляют сторонние actions и образы по commit/digest, подписывают артефакты, проверяют provenance по SLSA, выдают минимальные permissions и сканируют зависимости.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: фиксируют версии и digest зависимостей, закрепляют сторонние actions и образы по commit/digest, подписывают артефакты, проверяют provenance по SLSA, выдают минимальные permissions и сканируют зависимости.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про сканирование, но не про подпись/provenance. Отсутствуют: фиксируют версии и digest зависимостей, закрепляют сторонние actions и образы по commit/digest, подписывают артефакты, проверяют provenance по SLSA, выдают минимальные permissions и сканируют зависимости.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: фиксируют версии и digest зависимостей, закрепляют сторонние actions и образы по commit/digest, подписывают артефакты, проверяют provenance по SLSA, выдают минимальные permissions и сканируют зависимости.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: доверие к артефакту должно подтверждаться происхождением и целостностью, а не только успешным тестом; причина в том, что Сборочные секреты выдают минимально и на короткий срок, а сторонние actions/образы закрепляют по commit/digest.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про сканирование, но не про подпись/provenance. Не показано: доверие к артефакту должно подтверждаться происхождением и целостностью, а не только успешным тестом; причина в том, что Сборочные секреты выдают минимально и на короткий срок, а сторонние actions/образы закрепляют по commit/digest.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: доверие к артефакту должно подтверждаться происхождением и целостностью, а не только успешным тестом; причина в том, что Сборочные секреты выдают минимально и на короткий срок, а сторонние actions/образы закрепляют по commit/digest.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины supply chain и provenance отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (supply chain и provenance) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины supply chain и provenance.
+  sources:
+  - title: SLSA specification v1.2
+    url: https://slsa.dev/spec/v1.2/
+    accessed: '2026-12-05'
+  - title: 'GitHub Docs: Security hardening for GitHub Actions'
+    url: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: SLSA specification v1.2 — Security levels, Producing artifacts, Verifying artifacts, Provenance; GitHub Docs: Security hardening for GitHub Actions — Security hardening — permissions, secrets, third-party actions. Подтверждено: фиксируют версии и digest зависимостей, закрепляют сторонние actions и образы по commit/digest, подписывают артефакты, проверяют provenance по SLSA, выдают минимальные permissions и сканируют зависимости.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают job, stages, окружения, артефакты, секреты, кеш и стратегии развёртывания. Проверенные разделы: SLSA specification v1.2 — Security levels, Producing artifacts, Verifying artifacts, Provenance; GitHub Docs: Security hardening for GitHub Actions — Security hardening — permissions, secrets, third-party actions. Подтверждаемый тезис: фиксируют версии и digest зависимостей, закрепляют сторонние actions и образы по commit/digest, подписывают артефакты, проверяют provenance по SLSA, выдают минимальные permissions и сканируют зависимости.'

@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$SCRIPT_DIR/lib/common.sh"
+
+umask 077
+require_cmd openssl
+mkdir -p "$TLS_DIR" "$RUN_DIR" "$LOCAL_DIR/redis"
+chmod 700 "$LOCAL_DIR" "$TLS_DIR" "$RUN_DIR" "$LOCAL_DIR/redis"
+
+if [ ! -f "$ENV_FILE" ]; then
+    cp "$ROOT_DIR/.env.example" "$ENV_FILE"
+fi
+chmod 600 "$ENV_FILE"
+load_env
+
+set_env() {
+    local key="$1" value="$2" tmp
+    [ "$(sed -n "s/^$key=//p" "$ENV_FILE")" != "$value" ] || return 0
+    tmp="$(mktemp "$ENV_FILE.XXXXXX")"
+    awk -v key="$key" -v value="$value" '
+        index($0, key "=") == 1 { if (!found++) print key "=" value; next }
+        { print }
+        END { if (!found) print key "=" value }
+    ' "$ENV_FILE" >"$tmp"
+    mv "$tmp" "$ENV_FILE"
+}
+
+iface="$(route -n get default 2>/dev/null | awk '/interface:/ {print $2}')"
+LAN_IP="$(ipconfig getifaddr "${iface:-en0}" 2>/dev/null || ipconfig getifaddr en0 2>/dev/null || true)"
+[ -n "$LAN_IP" ] || die "Mac не получил LAN IPv4. Подключите его к сети телефона."
+
+set_env AIINTERVIEW_LAN_IP "$LAN_IP"
+set_env AIINTERVIEW_TLS_BIND "$LAN_IP"
+set_env DJANGO_ALLOWED_HOSTS "localhost,127.0.0.1,backend,host.docker.internal,10.0.2.2,$LAN_IP"
+set_env DJANGO_CSRF_TRUSTED_ORIGINS "https://localhost:$AIINTERVIEW_TLS_PORT,https://127.0.0.1:$AIINTERVIEW_TLS_PORT,https://$LAN_IP:$AIINTERVIEW_TLS_PORT"
+
+for key in DJANGO_SECRET_KEY POSTGRES_PASSWORD REDIS_PASSWORD STT_TOKEN; do
+    if [ -z "${!key:-}" ]; then
+        set_env "$key" "$(openssl rand -hex 32)"
+    fi
+done
+load_env
+
+redis_config="$LOCAL_DIR/redis/redis.conf"
+redis_content="$(printf 'bind 0.0.0.0\nprotected-mode yes\nappendonly yes\nsave 60 1\nrequirepass %s\n' "$REDIS_PASSWORD")"
+if [ ! -f "$redis_config" ] || [ "$(cat "$redis_config")" != "$redis_content" ]; then
+    printf '%s\n' "$redis_content" >"$redis_config"
+    chmod 600 "$redis_config"
+fi
+
+if [ ! -e "$TLS_DIR/ca.crt" ] && [ ! -e "$TLS_DIR/ca.key" ]; then
+    openssl req -x509 -newkey rsa:4096 -nodes -sha256 -days 3650 \
+        -subj '/CN=AI Interview Local CA' \
+        -addext 'basicConstraints=critical,CA:TRUE' \
+        -addext 'keyUsage=critical,keyCertSign,cRLSign' \
+        -keyout "$TLS_DIR/ca.key" -out "$TLS_DIR/ca.crt" 2>/dev/null
+fi
+[ -s "$TLS_DIR/ca.crt" ] || die "Отсутствует публичный сертификат существующего CA"
+
+certificate_matches() {
+    local ip public_key cert_key
+    openssl x509 -in "$TLS_DIR/server.crt" -noout -checkend 86400 >/dev/null 2>&1 || return 1
+    for ip in "$LAN_IP" 127.0.0.1 10.0.2.2; do
+        openssl verify -CAfile "$TLS_DIR/ca.crt" -verify_ip "$ip" "$TLS_DIR/server.crt" >/dev/null 2>&1 || return 1
+    done
+    openssl verify -CAfile "$TLS_DIR/ca.crt" -verify_hostname localhost "$TLS_DIR/server.crt" >/dev/null 2>&1 || return 1
+    public_key="$(openssl pkey -in "$TLS_DIR/server.key" -pubout 2>/dev/null)" || return 1
+    cert_key="$(openssl x509 -in "$TLS_DIR/server.crt" -pubkey -noout 2>/dev/null)" || return 1
+    [ "$public_key" = "$cert_key" ]
+}
+
+if ! certificate_matches; then
+    [ -s "$TLS_DIR/ca.key" ] || die "Для перевыпуска серверного сертификата нужен ключ текущего CA"
+    tmp="$(mktemp -d "$TLS_DIR/.server.XXXXXX")"
+    trap 'rm -rf "$tmp"' EXIT
+    cat >"$tmp/extensions" <<EXTENSIONS
+basicConstraints=critical,CA:FALSE
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth
+subjectAltName=DNS:localhost,IP:127.0.0.1,IP:10.0.2.2,IP:$LAN_IP
+EXTENSIONS
+    openssl req -new -newkey rsa:2048 -nodes -subj '/CN=aiinterview.local' \
+        -keyout "$tmp/server.key" -out "$tmp/server.csr" 2>/dev/null
+    openssl x509 -req -in "$tmp/server.csr" -CA "$TLS_DIR/ca.crt" -CAkey "$TLS_DIR/ca.key" \
+        -set_serial "0x$(openssl rand -hex 16)" -days 365 -sha256 -extfile "$tmp/extensions" \
+        -out "$tmp/server.crt" 2>/dev/null
+    openssl verify -CAfile "$TLS_DIR/ca.crt" -verify_ip "$LAN_IP" "$tmp/server.crt"
+    # nginx видит текущие файлы через отдельные bind mounts.
+    cat "$tmp/server.key" >"$TLS_DIR/server.key"
+    cat "$tmp/server.crt" >"$TLS_DIR/server.crt"
+fi
+
+log "Конфигурация готова, TLS проверен для $LAN_IP"

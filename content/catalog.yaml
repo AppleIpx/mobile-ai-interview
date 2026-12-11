@@ -1,0 +1,217 @@
+version: 1
+
+# Специализации ссылаются на темы через пару (technology_slug, topic_slug).
+# Одна и та же тема (например, docker/images-and-containers) может входить
+# в несколько специализаций; вопросы при этом различаются specialization_slug.
+specializations:
+  - slug: backend
+    name: "Backend"
+    topics:
+      - {technology_slug: python, topic_slug: types-and-objects}
+      - {technology_slug: django, topic_slug: orm-and-queries}
+      - {technology_slug: fastapi, topic_slug: request-handling}
+      - {technology_slug: sql, topic_slug: queries-and-joins}
+      - {technology_slug: postgresql, topic_slug: indexes-and-transactions}
+      - {technology_slug: redis, topic_slug: data-structures}
+      - {technology_slug: rest-api, topic_slug: http-and-idempotency}
+      - {technology_slug: asyncio, topic_slug: concurrency}
+      - {technology_slug: architecture, topic_slug: component-boundaries}
+      - {technology_slug: git, topic_slug: branches-and-merge}
+      - {technology_slug: docker, topic_slug: images-and-containers}
+  - slug: frontend
+    name: "Frontend"
+    topics:
+      - {technology_slug: html, topic_slug: semantics}
+      - {technology_slug: css, topic_slug: layout}
+      - {technology_slug: javascript, topic_slug: events-and-promises}
+      - {technology_slug: typescript, topic_slug: typing}
+      - {technology_slug: react, topic_slug: components-and-state}
+      - {technology_slug: http-rest, topic_slug: data-exchange}
+      - {technology_slug: browser, topic_slug: rendering}
+      - {technology_slug: accessibility, topic_slug: accessible-elements}
+      - {technology_slug: testing, topic_slug: ui-tests}
+      - {technology_slug: git, topic_slug: branches-and-merge}
+      - {technology_slug: build, topic_slug: modules-and-bundlers}
+  - slug: qa
+    name: "QA"
+    topics:
+      - {technology_slug: test-design, topic_slug: equivalence-classes}
+      - {technology_slug: manual-testing, topic_slug: bug-reports}
+      - {technology_slug: api, topic_slug: contract-testing}
+      - {technology_slug: http, topic_slug: methods-and-statuses}
+      - {technology_slug: sql, topic_slug: data-verification}
+      - {technology_slug: python, topic_slug: fundamentals}
+      - {technology_slug: ui-automation, topic_slug: selector-stability}
+      - {technology_slug: pytest, topic_slug: fixtures}
+      - {technology_slug: ci, topic_slug: pipeline-checks}
+      - {technology_slug: git, topic_slug: branches}
+      - {technology_slug: docker, topic_slug: test-environment}
+  - slug: devops
+    name: "DevOps"
+    topics:
+      - {technology_slug: linux, topic_slug: processes-and-permissions}
+      - {technology_slug: networking, topic_slug: dns-and-tcp}
+      - {technology_slug: git, topic_slug: branching}
+      - {technology_slug: docker, topic_slug: images-and-containers}
+      - {technology_slug: kubernetes, topic_slug: workloads-and-services}
+      - {technology_slug: ci-cd, topic_slug: pipeline}
+      - {technology_slug: observability, topic_slug: logs-and-metrics}
+      - {technology_slug: security, topic_slug: secrets-and-access}
+      - {technology_slug: databases, topic_slug: backup}
+      - {technology_slug: iac, topic_slug: declarative-changes}
+      - {technology_slug: scripting, topic_slug: shell-and-error-handling}
+
+technologies:
+  - slug: python
+    name: "Python"
+    topics:
+      - {slug: types-and-objects, name: "Python: типы и объекты"}
+      - {slug: fundamentals, name: "Python: основы"}
+  - slug: django
+    name: "Django"
+    topics:
+      - {slug: orm-and-queries, name: "Django: ORM и запросы"}
+  - slug: fastapi
+    name: "FastAPI"
+    topics:
+      - {slug: request-handling, name: "FastAPI: обработка запросов"}
+  - slug: sql
+    name: "SQL"
+    topics:
+      - {slug: queries-and-joins, name: "SQL: запросы и соединения"}
+      - {slug: data-verification, name: "SQL: проверка данных"}
+  - slug: postgresql
+    name: "PostgreSQL"
+    topics:
+      - {slug: indexes-and-transactions, name: "PostgreSQL: индексы и транзакции"}
+  - slug: redis
+    name: "Redis"
+    topics:
+      - {slug: data-structures, name: "Redis: структуры данных"}
+  - slug: rest-api
+    name: "REST API"
+    topics:
+      - {slug: http-and-idempotency, name: "REST API: HTTP и идемпотентность"}
+  - slug: asyncio
+    name: "asyncio"
+    topics:
+      - {slug: concurrency, name: "asyncio: конкурентность"}
+  - slug: architecture
+    name: "Архитектура"
+    topics:
+      - {slug: component-boundaries, name: "Архитектура: границы компонентов"}
+  - slug: git
+    name: "Git"
+    topics:
+      - {slug: branches-and-merge, name: "Git: ветки и слияние"}
+      - {slug: branches, name: "Git: ветки"}
+      - {slug: branching, name: "Git: ветвление"}
+  - slug: docker
+    name: "Docker"
+    topics:
+      - {slug: images-and-containers, name: "Docker: образы и контейнеры"}
+      - {slug: test-environment, name: "Docker: запуск тестового окружения"}
+  - slug: html
+    name: "HTML"
+    topics:
+      - {slug: semantics, name: "HTML: семантика"}
+  - slug: css
+    name: "CSS"
+    topics:
+      - {slug: layout, name: "CSS: layout"}
+  - slug: javascript
+    name: "JavaScript"
+    topics:
+      - {slug: events-and-promises, name: "JavaScript: события и промисы"}
+  - slug: typescript
+    name: "TypeScript"
+    topics:
+      - {slug: typing, name: "TypeScript: типизация"}
+  - slug: react
+    name: "React"
+    topics:
+      - {slug: components-and-state, name: "React: компоненты и состояние"}
+  - slug: http-rest
+    name: "HTTP/REST"
+    topics:
+      - {slug: data-exchange, name: "HTTP/REST: обмен данными"}
+  - slug: browser
+    name: "Браузер"
+    topics:
+      - {slug: rendering, name: "Браузер: рендеринг"}
+  - slug: accessibility
+    name: "Accessibility"
+    topics:
+      - {slug: accessible-elements, name: "Accessibility: доступные элементы"}
+  - slug: testing
+    name: "Тестирование"
+    topics:
+      - {slug: ui-tests, name: "Тестирование: тесты интерфейса"}
+  - slug: build
+    name: "Сборка"
+    topics:
+      - {slug: modules-and-bundlers, name: "Сборка: модули и бандлеры"}
+  - slug: test-design
+    name: "Тест-дизайн"
+    topics:
+      - {slug: equivalence-classes, name: "Тест-дизайн: классы эквивалентности"}
+  - slug: manual-testing
+    name: "Ручное тестирование"
+    topics:
+      - {slug: bug-reports, name: "Ручное тестирование: баг-репорты"}
+  - slug: api
+    name: "API"
+    topics:
+      - {slug: contract-testing, name: "API: тестирование контрактов"}
+  - slug: http
+    name: "HTTP"
+    topics:
+      - {slug: methods-and-statuses, name: "HTTP: методы и статусы"}
+  - slug: ui-automation
+    name: "UI automation"
+    topics:
+      - {slug: selector-stability, name: "UI automation: стабильность селекторов"}
+  - slug: pytest
+    name: "pytest"
+    topics:
+      - {slug: fixtures, name: "pytest: fixtures"}
+  - slug: ci
+    name: "CI"
+    topics:
+      - {slug: pipeline-checks, name: "CI: проверки пайплайна"}
+  - slug: linux
+    name: "Linux"
+    topics:
+      - {slug: processes-and-permissions, name: "Linux: процессы и права"}
+  - slug: networking
+    name: "Сети"
+    topics:
+      - {slug: dns-and-tcp, name: "Сети: DNS и TCP"}
+  - slug: kubernetes
+    name: "Kubernetes"
+    topics:
+      - {slug: workloads-and-services, name: "Kubernetes: workload и service"}
+  - slug: ci-cd
+    name: "CI/CD"
+    topics:
+      - {slug: pipeline, name: "CI/CD: pipeline"}
+  - slug: observability
+    name: "Observability"
+    topics:
+      - {slug: logs-and-metrics, name: "Observability: логи и метрики"}
+  - slug: security
+    name: "Безопасность"
+    topics:
+      - {slug: secrets-and-access, name: "Безопасность: секреты и доступ"}
+  - slug: databases
+    name: "Базы данных"
+    topics:
+      - {slug: backup, name: "Базы данных: резервное копирование"}
+  - slug: iac
+    name: "IaC"
+    topics:
+      - {slug: declarative-changes, name: "IaC: декларативные изменения"}
+  - slug: scripting
+    name: "Scripting"
+    topics:
+      - {slug: shell-and-error-handling, name: "Scripting: shell и обработка ошибок"}

@@ -1,0 +1,683 @@
+specialization_slug: devops
+technology_slug: networking
+topic_slug: dns-and-tcp
+topic_name: 'Сети: DNS и TCP'
+questions:
+- question_id: q-devops-networking-dns-and-tcp-junior-01
+  specialization_slug: devops
+  technology_slug: networking
+  topic_slug: dns-and-tcp
+  level: junior
+  version: 1
+  statement: Как происходит разрешение доменного имени в IP-адрес и кто участвует в этом процессе?
+  reference_answer: Клиент обращается к настроенному resolver-у, который при необходимости идёт к корневым, доменным и авторитативным серверам. Resolver получает записи и возвращает IP клиенту, кешируя ответ на время TTL. Приложение обычно не общается с авторитативными серверами напрямую.
+  accepted_alternatives:
+  - Клиент спрашивает resolver, тот проходит иерархию DNS и возвращает адрес; ответ кешируется на TTL.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Клиент спрашивает resolver, тот проходит иерархию DNS и возвращает адрес; ответ кешируется на TTL.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про сервер, но не про иерархию. Не хватает: Клиент спрашивает resolver, тот проходит иерархию DNS и возвращает адрес; ответ кешируется на TTL.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Клиент спрашивает resolver, тот проходит иерархию DNS и возвращает адрес; ответ кешируется на TTL.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Клиент спрашивает resolver, тот проходит иерархию DNS и возвращает адрес; ответ кешируется на TTL.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про сервер, но не про иерархию. Отсутствуют: Клиент спрашивает resolver, тот проходит иерархию DNS и возвращает адрес; ответ кешируется на TTL.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Клиент спрашивает resolver, тот проходит иерархию DNS и возвращает адрес; ответ кешируется на TTL.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: DNS — распределённая иерархия делегирования, а не одна центральная таблица; причина в том, что Клиент обращается к настроенному resolver-у, который при необходимости идёт к корневым, доменным и авторитативным серверам.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про сервер, но не про иерархию. Не показано: DNS — распределённая иерархия делегирования, а не одна центральная таблица; причина в том, что Клиент обращается к настроенному resolver-у, который при необходимости идёт к корневым, доменным и авторитативным серверам.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: DNS — распределённая иерархия делегирования, а не одна центральная таблица; причина в том, что Клиент обращается к настроенному resolver-у, который при необходимости идёт к корневым, доменным и авторитативным серверам.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины resolver и authoritative server отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (resolver и authoritative server) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины resolver и authoritative server.
+  sources:
+  - title: 'RFC 1034: Domain names — concepts and facilities'
+    url: https://www.rfc-editor.org/rfc/rfc1034
+    accessed: '2026-12-05'
+  - title: 'RFC 1035: Domain names — implementation and specification'
+    url: https://www.rfc-editor.org/rfc/rfc1035
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: RFC 1034: Domain names — concepts and facilities — Domain name space, resolvers and name servers; RFC 1035: Domain names — implementation and specification — Resource records and message format. Подтверждено: Клиент спрашивает resolver, тот проходит иерархию DNS и возвращает адрес; ответ кешируется на TTL.'
+    note: ''
+  reviewer_evidence: 'RFC 1034/1035 описывают DNS, RFC 9293 — TCP: установление соединения, надёжность, окна и закрытие. Проверенные разделы: RFC 1034: Domain names — concepts and facilities — Domain name space, resolvers and name servers; RFC 1035: Domain names — implementation and specification — Resource records and message format. Подтверждаемый тезис: Клиент спрашивает resolver, тот проходит иерархию DNS и возвращает адрес; ответ кешируется на TTL.'
+- question_id: q-devops-networking-dns-and-tcp-junior-02
+  specialization_slug: devops
+  technology_slug: networking
+  topic_slug: dns-and-tcp
+  level: junior
+  version: 1
+  statement: Какие шаги включает установление TCP-соединения и зачем нужен трёхсторонний handshake?
+  reference_answer: Клиент отправляет SYN с начальным sequence number, сервер отвечает SYN-ACK, клиент подтверждает ACK. Стороны согласуют параметры и убеждаются, что канал в обе стороны работает. Только после этого передаются данные приложения.
+  accepted_alternatives:
+  - SYN, SYN-ACK, ACK подтверждают готовность обеих сторон и синхронизируют sequence numbers.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: SYN, SYN-ACK, ACK подтверждают готовность обеих сторон и синхронизируют sequence numbers.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про три пакета, но не про согласование. Не хватает: SYN, SYN-ACK, ACK подтверждают готовность обеих сторон и синхронизируют sequence numbers.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: SYN, SYN-ACK, ACK подтверждают готовность обеих сторон и синхронизируют sequence numbers.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: SYN, SYN-ACK, ACK подтверждают готовность обеих сторон и синхронизируют sequence numbers.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про три пакета, но не про согласование. Отсутствуют: SYN, SYN-ACK, ACK подтверждают готовность обеих сторон и синхронизируют sequence numbers.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: SYN, SYN-ACK, ACK подтверждают готовность обеих сторон и синхронизируют sequence numbers.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: TCP устанавливает двустороннее состояние до передачи данных, чтобы обеспечить надёжность.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про три пакета, но не про согласование. Не показано: TCP устанавливает двустороннее состояние до передачи данных, чтобы обеспечить надёжность.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: TCP устанавливает двустороннее состояние до передачи данных, чтобы обеспечить надёжность.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины SYN и handshake отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (SYN и handshake) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины SYN и handshake.
+  sources:
+  - title: 'RFC 9293: Transmission Control Protocol (TCP)'
+    url: https://www.rfc-editor.org/rfc/rfc9293
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждено: SYN, SYN-ACK, ACK подтверждают готовность обеих сторон и синхронизируют sequence numbers.'
+    note: ''
+  reviewer_evidence: 'RFC 1034/1035 описывают DNS, RFC 9293 — TCP: установление соединения, надёжность, окна и закрытие. Проверенные разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждаемый тезис: SYN, SYN-ACK, ACK подтверждают готовность обеих сторон и синхронизируют sequence numbers.'
+- question_id: q-devops-networking-dns-and-tcp-junior-03
+  specialization_slug: devops
+  technology_slug: networking
+  topic_slug: dns-and-tcp
+  level: junior
+  version: 1
+  statement: Что такое сокет и чем IP-адрес с портом отличается от просто адреса хоста?
+  reference_answer: Сокет — конечная точка соединения, определяемая адресом и портом вместе с протоколом. IP-адрес указывает хост, а порт — конкретный процесс или службу на нём. Поэтому несколько сервисов могут работать на одном хосте, различаясь портами.
+  accepted_alternatives:
+  - Сокет = IP + порт + протокол; адрес находит машину, порт — приложение на ней.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Сокет = IP + порт + протокол; адрес находит машину, порт — приложение на ней.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про порт, но не про сокет. Не хватает: Сокет = IP + порт + протокол; адрес находит машину, порт — приложение на ней.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Сокет = IP + порт + протокол; адрес находит машину, порт — приложение на ней.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Сокет = IP + порт + протокол; адрес находит машину, порт — приложение на ней.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про порт, но не про сокет. Отсутствуют: Сокет = IP + порт + протокол; адрес находит машину, порт — приложение на ней.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Сокет = IP + порт + протокол; адрес находит машину, порт — приложение на ней.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: сетевой пакет адресуется хосту, а доставка нужному процессу требует порта.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про порт, но не про сокет. Не показано: сетевой пакет адресуется хосту, а доставка нужному процессу требует порта.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: сетевой пакет адресуется хосту, а доставка нужному процессу требует порта.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины socket и port отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (socket и port) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины socket и port.
+  sources:
+  - title: 'RFC 9293: Transmission Control Protocol (TCP)'
+    url: https://www.rfc-editor.org/rfc/rfc9293
+    accessed: '2026-12-05'
+  - title: 'RFC 1035: Domain names — implementation and specification'
+    url: https://www.rfc-editor.org/rfc/rfc1035
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability; RFC 1035: Domain names — implementation and specification — Resource records and message format. Подтверждено: Сокет = IP + порт + протокол; адрес находит машину, порт — приложение на ней.'
+    note: ''
+  reviewer_evidence: 'RFC 1034/1035 описывают DNS, RFC 9293 — TCP: установление соединения, надёжность, окна и закрытие. Проверенные разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability; RFC 1035: Domain names — implementation and specification — Resource records and message format. Подтверждаемый тезис: Сокет = IP + порт + протокол; адрес находит машину, порт — приложение на ней.'
+- question_id: q-devops-networking-dns-and-tcp-middle-01
+  specialization_slug: devops
+  technology_slug: networking
+  topic_slug: dns-and-tcp
+  level: middle
+  version: 1
+  statement: Чем записи A, AAAA и CNAME различаются и когда какую используют?
+  reference_answer: A сопоставляет имя с IPv4-адресом, AAAA — с IPv6. CNAME делает имя псевдонимом другого имени, и разрешение продолжается по цепочке. CNAME нельзя ставить на вершину зоны вместе с другими записями, поэтому для apex используют другие механизмы.
+  accepted_alternatives:
+  - A — IPv4, AAAA — IPv6, CNAME — алиас на другое имя; CNAME имеет ограничения на apex.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: A — IPv4, AAAA — IPv6, CNAME — алиас на другое имя; CNAME имеет ограничения на apex.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает A/AAAA, но не CNAME. Не хватает: A — IPv4, AAAA — IPv6, CNAME — алиас на другое имя; CNAME имеет ограничения на apex.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: A — IPv4, AAAA — IPv6, CNAME — алиас на другое имя; CNAME имеет ограничения на apex.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: A — IPv4, AAAA — IPv6, CNAME — алиас на другое имя; CNAME имеет ограничения на apex.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает A/AAAA, но не CNAME. Отсутствуют: A — IPv4, AAAA — IPv6, CNAME — алиас на другое имя; CNAME имеет ограничения на apex.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: A — IPv4, AAAA — IPv6, CNAME — алиас на другое имя; CNAME имеет ограничения на apex.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: запись DNS задаёт тип результата, поэтому цепочка разрешения зависит от типа; причина в том, что CNAME нельзя ставить на вершину зоны вместе с другими записями, поэтому для apex используют другие механизмы.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает A/AAAA, но не CNAME. Не показано: запись DNS задаёт тип результата, поэтому цепочка разрешения зависит от типа; причина в том, что CNAME нельзя ставить на вершину зоны вместе с другими записями, поэтому для apex используют другие механизмы.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: запись DNS задаёт тип результата, поэтому цепочка разрешения зависит от типа; причина в том, что CNAME нельзя ставить на вершину зоны вместе с другими записями, поэтому для apex используют другие механизмы.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины A record и CNAME отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (A record и CNAME) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины A record и CNAME.
+  sources:
+  - title: 'RFC 1035: Domain names — implementation and specification'
+    url: https://www.rfc-editor.org/rfc/rfc1035
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: RFC 1035: Domain names — implementation and specification — Resource records and message format. Подтверждено: A — IPv4, AAAA — IPv6, CNAME — алиас на другое имя; CNAME имеет ограничения на apex.'
+    note: ''
+  reviewer_evidence: 'RFC 1034/1035 описывают DNS, RFC 9293 — TCP: установление соединения, надёжность, окна и закрытие. Проверенные разделы: RFC 1035: Domain names — implementation and specification — Resource records and message format. Подтверждаемый тезис: A — IPv4, AAAA — IPv6, CNAME — алиас на другое имя; CNAME имеет ограничения на apex.'
+- question_id: q-devops-networking-dns-and-tcp-middle-02
+  specialization_slug: devops
+  technology_slug: networking
+  topic_slug: dns-and-tcp
+  level: middle
+  version: 1
+  statement: Почему TCP обеспечивает надёжную доставку, а UDP — нет, и когда UDP всё равно выбирают?
+  reference_answer: TCP подтверждает доставку, переотправляет потерянные сегменты, сохраняет порядок и управляет потоком. UDP не гарантирует доставку, порядок и защиту от дублей, зато не устанавливает соединение и меньше задерживает. UDP выбирают для DNS, потокового медиа, игр и протоколов, которые сами реализуют нужную надёжность.
+  accepted_alternatives:
+  - TCP даёт подтверждения, порядок и retransmission, UDP — минимальные накладные расходы без гарантий; для реального времени UDP часто лучше.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: TCP даёт подтверждения, порядок и retransmission, UDP — минимальные накладные расходы без гарантий; для реального времени UDP часто лучше.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про гарантии, но не про сценарии UDP. Не хватает: TCP даёт подтверждения, порядок и retransmission, UDP — минимальные накладные расходы без гарантий; для реального времени UDP часто лучше.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: TCP даёт подтверждения, порядок и retransmission, UDP — минимальные накладные расходы без гарантий; для реального времени UDP часто лучше.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: TCP даёт подтверждения, порядок и retransmission, UDP — минимальные накладные расходы без гарантий; для реального времени UDP часто лучше.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про гарантии, но не про сценарии UDP. Отсутствуют: TCP даёт подтверждения, порядок и retransmission, UDP — минимальные накладные расходы без гарантий; для реального времени UDP часто лучше.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: TCP даёт подтверждения, порядок и retransmission, UDP — минимальные накладные расходы без гарантий; для реального времени UDP часто лучше.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: TCP платит задержкой и состоянием за подтверждения и порядок, а UDP не устанавливает соединение и оставляет надёжность приложению, поэтому выбор зависит от задачи.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про гарантии, но не про сценарии UDP. Не показано: TCP платит задержкой и состоянием за подтверждения и порядок, а UDP не устанавливает соединение и оставляет надёжность приложению, поэтому выбор зависит от задачи.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: TCP платит задержкой и состоянием за подтверждения и порядок, а UDP не устанавливает соединение и оставляет надёжность приложению, поэтому выбор зависит от задачи.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины TCP и UDP отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (TCP и UDP) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины TCP и UDP.
+  sources:
+  - title: 'RFC 9293: Transmission Control Protocol (TCP)'
+    url: https://www.rfc-editor.org/rfc/rfc9293
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждено: TCP даёт подтверждения, порядок и retransmission, UDP — минимальные накладные расходы без гарантий; для реального времени UDP часто лучше.'
+    note: ''
+  reviewer_evidence: 'RFC 1034/1035 описывают DNS, RFC 9293 — TCP: установление соединения, надёжность, окна и закрытие. Проверенные разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждаемый тезис: TCP даёт подтверждения, порядок и retransmission, UDP — минимальные накладные расходы без гарантий; для реального времени UDP часто лучше.'
+- question_id: q-devops-networking-dns-and-tcp-middle-03
+  specialization_slug: devops
+  technology_slug: networking
+  topic_slug: dns-and-tcp
+  level: middle
+  version: 1
+  statement: Почему соединение может оставаться в состоянии TIME_WAIT и как это влияет на новые подключения?
+  reference_answer: TIME_WAIT удерживается после закрытия, чтобы запоздавшие сегменты старого соединения не были приняты за новые, и длится примерно два максимальных времени жизни сегмента. Он занимает локальный порт пары адрес-порт, но обычно не мешает новым соединениям с другими эфемерными портами. Массовый TIME_WAIT может исчерпать порты при высокой частоте коротких соединений.
+  accepted_alternatives:
+  - TIME_WAIT защищает от старых дублей и держится 2MSL; много таких состояний может утомить пул портов.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: TIME_WAIT защищает от старых дублей и держится 2MSL; много таких состояний может утомить пул портов.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про ожидание, но не про защиту от дублей. Не хватает: TIME_WAIT защищает от старых дублей и держится 2MSL; много таких состояний может утомить пул портов.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: TIME_WAIT защищает от старых дублей и держится 2MSL; много таких состояний может утомить пул портов.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: TIME_WAIT защищает от старых дублей и держится 2MSL; много таких состояний может утомить пул портов.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про ожидание, но не про защиту от дублей. Отсутствуют: TIME_WAIT защищает от старых дублей и держится 2MSL; много таких состояний может утомить пул портов.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: TIME_WAIT защищает от старых дублей и держится 2MSL; много таких состояний может утомить пул портов.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: состояние закрытия сохраняется, чтобы поздние пакеты не попали в новое соединение с той же парой портов.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про ожидание, но не про защиту от дублей. Не показано: состояние закрытия сохраняется, чтобы поздние пакеты не попали в новое соединение с той же парой портов.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: состояние закрытия сохраняется, чтобы поздние пакеты не попали в новое соединение с той же парой портов.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины TIME_WAIT и 2MSL отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (TIME_WAIT и 2MSL) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины TIME_WAIT и 2MSL.
+  sources:
+  - title: 'RFC 9293: Transmission Control Protocol (TCP)'
+    url: https://www.rfc-editor.org/rfc/rfc9293
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждено: TIME_WAIT защищает от старых дублей и держится 2MSL; много таких состояний может утомить пул портов.'
+    note: ''
+  reviewer_evidence: 'RFC 1034/1035 описывают DNS, RFC 9293 — TCP: установление соединения, надёжность, окна и закрытие. Проверенные разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждаемый тезис: TIME_WAIT защищает от старых дублей и держится 2MSL; много таких состояний может утомить пул портов.'
+- question_id: q-devops-networking-dns-and-tcp-senior-01
+  specialization_slug: devops
+  technology_slug: networking
+  topic_slug: dns-and-tcp
+  level: senior
+  version: 1
+  statement: Как TTL и кеширование DNS влияют на переключение трафика и почему изменения видны не сразу?
+  reference_answer: Resolver и клиенты хранят ответ до истечения TTL, поэтому старый адрес может использоваться ещё некоторое время. Большой TTL снижает нагрузку и ускоряет ответы, но замедляет смену адреса; малый TTL ускоряет переключение ценой большего числа запросов. Перед миграцией TTL уменьшают заранее.
+  accepted_alternatives:
+  - Ответ живёт в кеше до конца TTL; большой TTL стабилен, но затрудняет быструю смену, поэтому его снижают заранее.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Ответ живёт в кеше до конца TTL; большой TTL стабилен, но затрудняет быструю смену, поэтому его снижают заранее.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про кеш, но не про подготовку миграции. Не хватает: Ответ живёт в кеше до конца TTL; большой TTL стабилен, но затрудняет быструю смену, поэтому его снижают заранее.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Ответ живёт в кеше до конца TTL; большой TTL стабилен, но затрудняет быструю смену, поэтому его снижают заранее.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Ответ живёт в кеше до конца TTL; большой TTL стабилен, но затрудняет быструю смену, поэтому его снижают заранее.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про кеш, но не про подготовку миграции. Отсутствуют: Ответ живёт в кеше до конца TTL; большой TTL стабилен, но затрудняет быструю смену, поэтому его снижают заранее.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Ответ живёт в кеше до конца TTL; большой TTL стабилен, но затрудняет быструю смену, поэтому его снижают заранее.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: DNS-изменение распространяется по мере истечения кешей, а не мгновенно.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про кеш, но не про подготовку миграции. Не показано: DNS-изменение распространяется по мере истечения кешей, а не мгновенно.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: DNS-изменение распространяется по мере истечения кешей, а не мгновенно.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины TTL и DNS cache отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (TTL и DNS cache) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины TTL и DNS cache.
+  sources:
+  - title: 'RFC 1034: Domain names — concepts and facilities'
+    url: https://www.rfc-editor.org/rfc/rfc1034
+    accessed: '2026-12-05'
+  - title: 'RFC 1035: Domain names — implementation and specification'
+    url: https://www.rfc-editor.org/rfc/rfc1035
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: RFC 1034: Domain names — concepts and facilities — Domain name space, resolvers and name servers; RFC 1035: Domain names — implementation and specification — Resource records and message format. Подтверждено: Ответ живёт в кеше до конца TTL; большой TTL стабилен, но затрудняет быструю смену, поэтому его снижают заранее.'
+    note: ''
+  reviewer_evidence: 'RFC 1034/1035 описывают DNS, RFC 9293 — TCP: установление соединения, надёжность, окна и закрытие. Проверенные разделы: RFC 1034: Domain names — concepts and facilities — Domain name space, resolvers and name servers; RFC 1035: Domain names — implementation and specification — Resource records and message format. Подтверждаемый тезис: Ответ живёт в кеше до конца TTL; большой TTL стабилен, но затрудняет быструю смену, поэтому его снижают заранее.'
+- question_id: q-devops-networking-dns-and-tcp-senior-02
+  specialization_slug: devops
+  technology_slug: networking
+  topic_slug: dns-and-tcp
+  level: senior
+  version: 1
+  statement: Как TCP обнаруживает потерю сегмента и что происходит при retransmission и перегрузке сети?
+  reference_answer: Отправитель использует таймер повторной передачи и подтверждения; отсутствие ACK приводит к повтору. TCP также отслеживает перегрузку через потери и задержки и снижает окно, чтобы разгрузить сеть. Поэтому при перегрузке скорость растёт не мгновенно, а по мере подтверждения успешной доставки.
+  accepted_alternatives:
+  - Нет ACK — сегмент повторяют; при потерях TCP уменьшает окно и затем постепенно увеличивает его.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Нет ACK — сегмент повторяют; при потерях TCP уменьшает окно и затем постепенно увеличивает его.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про повтор, но не про управление окном. Не хватает: Нет ACK — сегмент повторяют; при потерях TCP уменьшает окно и затем постепенно увеличивает его.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Нет ACK — сегмент повторяют; при потерях TCP уменьшает окно и затем постепенно увеличивает его.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Нет ACK — сегмент повторяют; при потерях TCP уменьшает окно и затем постепенно увеличивает его.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про повтор, но не про управление окном. Отсутствуют: Нет ACK — сегмент повторяют; при потерях TCP уменьшает окно и затем постепенно увеличивает его.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Нет ACK — сегмент повторяют; при потерях TCP уменьшает окно и затем постепенно увеличивает его.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: надёжность и вежливость к сети требуют обратной связи по подтверждениям и ограничения скорости.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про повтор, но не про управление окном. Не показано: надёжность и вежливость к сети требуют обратной связи по подтверждениям и ограничения скорости.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: надёжность и вежливость к сети требуют обратной связи по подтверждениям и ограничения скорости.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины retransmission и congestion window отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (retransmission и congestion window) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины retransmission и congestion window.
+  sources:
+  - title: 'RFC 9293: Transmission Control Protocol (TCP)'
+    url: https://www.rfc-editor.org/rfc/rfc9293
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждено: Нет ACK — сегмент повторяют; при потерях TCP уменьшает окно и затем постепенно увеличивает его.'
+    note: ''
+  reviewer_evidence: 'RFC 1034/1035 описывают DNS, RFC 9293 — TCP: установление соединения, надёжность, окна и закрытие. Проверенные разделы: RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждаемый тезис: Нет ACK — сегмент повторяют; при потерях TCP уменьшает окно и затем постепенно увеличивает его.'
+- question_id: q-devops-networking-dns-and-tcp-senior-03
+  specialization_slug: devops
+  technology_slug: networking
+  topic_slug: dns-and-tcp
+  level: senior
+  version: 1
+  statement: Как с помощью `dig`, `ss` и `tcpdump` локализовать проблему DNS или TCP, не меняя систему вслепую?
+  reference_answer: '`dig` показывает ответ resolver-а, коды и цепочку, `ss` — состояние сокетов, очереди и таймеры, `tcpdump` — фактические пакеты и повторные передачи. Сначала выясняют, проблема в разрешении имени, установлении соединения или передаче данных. Затем сравнивают поведение на клиенте, резолвере и сервере.'
+  accepted_alternatives:
+  - dig проверяет DNS, ss — сокеты и очереди, tcpdump — пакеты и retransmission; это разделяет уровни проблемы.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: dig проверяет DNS, ss — сокеты и очереди, tcpdump — пакеты и retransmission; это разделяет уровни проблемы.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает инструменты, но не порядок диагностики. Не хватает: dig проверяет DNS, ss — сокеты и очереди, tcpdump — пакеты и retransmission; это разделяет уровни проблемы.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: dig проверяет DNS, ss — сокеты и очереди, tcpdump — пакеты и retransmission; это разделяет уровни проблемы.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: dig проверяет DNS, ss — сокеты и очереди, tcpdump — пакеты и retransmission; это разделяет уровни проблемы.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает инструменты, но не порядок диагностики. Отсутствуют: dig проверяет DNS, ss — сокеты и очереди, tcpdump — пакеты и retransmission; это разделяет уровни проблемы.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: dig проверяет DNS, ss — сокеты и очереди, tcpdump — пакеты и retransmission; это разделяет уровни проблемы.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: диагностика идёт по слоям, и каждый инструмент наблюдает свой уровень модели; причина в том, что `dig` показывает ответ resolver-а, коды и цепочку, `ss` — состояние сокетов, очереди и таймеры, `tcpdump` — фактические пакеты и повторные передачи.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает инструменты, но не порядок диагностики. Не показано: диагностика идёт по слоям, и каждый инструмент наблюдает свой уровень модели; причина в том, что `dig` показывает ответ resolver-а, коды и цепочку, `ss` — состояние сокетов, очереди и таймеры, `tcpdump` — фактические пакеты и повторные передачи.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: диагностика идёт по слоям, и каждый инструмент наблюдает свой уровень модели; причина в том, что `dig` показывает ответ resolver-а, коды и цепочку, `ss` — состояние сокетов, очереди и таймеры, `tcpdump` — фактические пакеты и повторные передачи.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины dig и tcpdump отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (dig и tcpdump) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины dig и tcpdump.
+  sources:
+  - title: 'RFC 1034: Domain names — concepts and facilities'
+    url: https://www.rfc-editor.org/rfc/rfc1034
+    accessed: '2026-12-05'
+  - title: 'RFC 9293: Transmission Control Protocol (TCP)'
+    url: https://www.rfc-editor.org/rfc/rfc9293
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: RFC 1034: Domain names — concepts and facilities — Domain name space, resolvers and name servers; RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждено: dig проверяет DNS, ss — сокеты и очереди, tcpdump — пакеты и retransmission; это разделяет уровни проблемы.'
+    note: ''
+  reviewer_evidence: 'RFC 1034/1035 описывают DNS, RFC 9293 — TCP: установление соединения, надёжность, окна и закрытие. Проверенные разделы: RFC 1034: Domain names — concepts and facilities — Domain name space, resolvers and name servers; RFC 9293: Transmission Control Protocol (TCP) — TCP — connection state machine and reliability. Подтверждаемый тезис: dig проверяет DNS, ss — сокеты и очереди, tcpdump — пакеты и retransmission; это разделяет уровни проблемы.'

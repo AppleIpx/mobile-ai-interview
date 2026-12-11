@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Предстартовая проверка ресурсов Mac и выбранного Docker context.
+# Не меняет состояние Docker и не останавливает чужие процессы.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/common.sh
+. "$SCRIPT_DIR/lib/common.sh"
+
+if [ -f "$ENV_FILE" ]; then
+    load_env
+fi
+
+MODE="light"
+case "${1:-}" in
+    --heavy | heavy) MODE="heavy" ;;
+    --light | light | "") MODE="light" ;;
+    -h | --help)
+        echo "usage: $0 [--light|--heavy]"
+        exit 0
+        ;;
+    *) die "неизвестный аргумент: $1" ;;
+esac
+
+require_cmd df
+require_cmd memory_pressure
+require_cmd sysctl
+require_cmd docker
+
+STATUS=0
+log "preflight ($MODE)"
+log "time_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+log "root=$ROOT_DIR"
+
+FREE_KB="$(df -Pk "$ROOT_DIR" | awk 'NR==2 {print $4}')"
+FREE_GIB=$((FREE_KB / 1024 / 1024))
+log "disk_free_gib=$FREE_GIB"
+
+MEM_LINE="$(memory_pressure 2>/dev/null | sed -n 's/.*free percentage: *\([0-9][0-9]*\)%.*/\1/p' | head -1)"
+if [ -n "$MEM_LINE" ]; then
+    log "memory_free_percent=$MEM_LINE"
+else
+    warn "не удалось извлечь memory_pressure free percentage"
+    STATUS=2
+fi
+
+SWAP_LINE="$(sysctl -n vm.swapusage 2>/dev/null || true)"
+log "swap=$SWAP_LINE"
+SWAP_USED_MB="$(printf '%s' "$SWAP_LINE" | sed -n 's/.*used = \([0-9.][0-9.]*\)M.*/\1/p')"
+SWAP_TOTAL_MB="$(printf '%s' "$SWAP_LINE" | sed -n 's/.*total = \([0-9.][0-9.]*\)M.*/\1/p')"
+if [ -n "$SWAP_USED_MB" ] && [ -n "$SWAP_TOTAL_MB" ] && [ "$(printf '%.0f' "$SWAP_TOTAL_MB")" -gt 0 ]; then
+    SWAP_PERCENT="$(awk -v used="$SWAP_USED_MB" -v total="$SWAP_TOTAL_MB" 'BEGIN {printf "%.0f", used * 100 / total}')"
+    log "swap_used_percent=$SWAP_PERCENT"
+    if [ "$SWAP_PERCENT" -ge 90 ]; then
+        warn "swap занят на ${SWAP_PERCENT}% (наблюдение; gate по плану — давление памяти и диск, чужие процессы не трогаем)"
+    fi
+fi
+
+if docker --context "$DOCKER_CONTEXT" info >/dev/null 2>&1; then
+    DOCKER_VERSION="$(docker --context "$DOCKER_CONTEXT" version --format '{{.Server.Version}}' 2>/dev/null || echo unknown)"
+    RUNNING_TOTAL="$(docker --context "$DOCKER_CONTEXT" ps -q | wc -l | tr -d ' ')"
+    RUNNING_PROJECT="$(docker --context "$DOCKER_CONTEXT" ps -q --filter "label=com.docker.compose.project=$PROJECT_NAME" | wc -l | tr -d ' ')"
+    log "docker_context=$DOCKER_CONTEXT docker_server=$DOCKER_VERSION"
+    log "docker_running_total=$RUNNING_TOTAL docker_running_project=$RUNNING_PROJECT"
+else
+    warn "Docker context '$DOCKER_CONTEXT' недоступен"
+    STATUS=2
+fi
+
+if [ "$FREE_GIB" -lt 10 ]; then
+    warn "свободно ${FREE_GIB} GiB < 10 GiB"
+    STATUS=2
+fi
+if [ -n "$MEM_LINE" ] && [ "$MEM_LINE" -lt 20 ]; then
+    warn "низкое давление памяти: свободно ${MEM_LINE}% < 20%"
+    STATUS=2
+fi
+
+if [ "$STATUS" -ne 0 ]; then
+    log "RESULT: BLOCKED (ресурсы или Docker context не проходят gate; чужие процессы не останавливались)"
+    exit 2
+fi
+
+log "RESULT: PASS"

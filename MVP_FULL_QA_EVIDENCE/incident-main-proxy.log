@@ -1,2 +1,0 @@
-192.168.163.1 - - [08/Dec/2026:15:01:39 +0000] "POST /api/v1/auth/register HTTP/1.1" 201 125 "-" "AIInterviewMobile/0.1"
-192.168.163.1 - - [08/Dec/2026:15:01:39 +0000] "POST /api/v1/auth/login HTTP/1.1" 200 271 "-" "AIInterviewMobile/0.1"

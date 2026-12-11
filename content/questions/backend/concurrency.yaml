@@ -1,0 +1,683 @@
+specialization_slug: backend
+technology_slug: asyncio
+topic_slug: concurrency
+topic_name: 'asyncio: конкурентность'
+questions:
+- question_id: q-backend-asyncio-concurrency-junior-01
+  specialization_slug: backend
+  technology_slug: asyncio
+  topic_slug: concurrency
+  level: junior
+  version: 1
+  statement: Чем корутина (coroutine) отличается от задачи (Task) в asyncio и зачем нужен `await`?
+  reference_answer: Корутина — это функция с `async def`, которая может приостанавливаться на `await`; сама по себе она ещё не выполняется. Task оборачивает корутину и планирует её в event loop, поэтому несколько задач могут продвигаться конкурентно. `await` передаёт управление loop до готовности результата, не блокируя остальные задачи.
+  accepted_alternatives:
+  - Корутина описывает вычисление, Task ставит его в планировщик; await позволяет ждать результат, уступая управление другим задачам.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Корутина описывает вычисление, Task ставит его в планировщик; await позволяет ждать результат, уступая управление другим задачам.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: различает определения, но не объясняет планирование и уступление управления. Не хватает: Корутина описывает вычисление, Task ставит его в планировщик; await позволяет ждать результат, уступая управление другим задачам.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Корутина описывает вычисление, Task ставит его в планировщик; await позволяет ждать результат, уступая управление другим задачам.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Корутина описывает вычисление, Task ставит его в планировщик; await позволяет ждать результат, уступая управление другим задачам.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: различает определения, но не объясняет планирование и уступление управления. Отсутствуют: Корутина описывает вычисление, Task ставит его в планировщик; await позволяет ждать результат, уступая управление другим задачам.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Корутина описывает вычисление, Task ставит его в планировщик; await позволяет ждать результат, уступая управление другим задачам.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: event loop продвигает задачи по точкам await, поэтому конкурентность достигается кооперативно, а не потоками.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: различает определения, но не объясняет планирование и уступление управления. Не показано: event loop продвигает задачи по точкам await, поэтому конкурентность достигается кооперативно, а не потоками.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: event loop продвигает задачи по точкам await, поэтому конкурентность достигается кооперативно, а не потоками.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины coroutine и Task отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (coroutine и Task) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины coroutine и Task.
+  sources:
+  - title: 'Python asyncio: Coroutines and Tasks'
+    url: https://docs.python.org/3/library/asyncio-task.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждено: Корутина описывает вычисление, Task ставит его в планировщик; await позволяет ждать результат, уступая управление другим задачам.'
+    note: ''
+  reviewer_evidence: 'Документация asyncio описывает корутины, задачи, event loop, отмену, таймауты, TaskGroup, примитивы синхронизации и очереди. Проверенные разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждаемый тезис: Корутина описывает вычисление, Task ставит его в планировщик; await позволяет ждать результат, уступая управление другим задачам.'
+- question_id: q-backend-asyncio-concurrency-junior-02
+  specialization_slug: backend
+  technology_slug: asyncio
+  topic_slug: concurrency
+  level: junior
+  version: 1
+  statement: Почему event loop в asyncio называют однопоточным и что из этого следует для обработчиков?
+  reference_answer: 'Event loop выполняет колбэки и шаги корутин в одном потоке, переключаясь между ними в точках await. Поэтому конкурентность здесь кооперативная: задача должна сама уступить управление, иначе остальные не продвинутся. Следствие — нельзя надолго занимать поток синхронными вычислениями или блокирующим вводом-выводом.'
+  accepted_alternatives:
+  - Loop обрабатывает задачи в одном потоке и переключается на await; долгая синхронная операция останавливает все остальные задачи.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Loop обрабатывает задачи в одном потоке и переключается на await; долгая синхронная операция останавливает все остальные задачи.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про один поток, но не делает вывода о блокировках. Не хватает: Loop обрабатывает задачи в одном потоке и переключается на await; долгая синхронная операция останавливает все остальные задачи.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Loop обрабатывает задачи в одном потоке и переключается на await; долгая синхронная операция останавливает все остальные задачи.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Loop обрабатывает задачи в одном потоке и переключается на await; долгая синхронная операция останавливает все остальные задачи.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про один поток, но не делает вывода о блокировках. Отсутствуют: Loop обрабатывает задачи в одном потоке и переключается на await; долгая синхронная операция останавливает все остальные задачи.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Loop обрабатывает задачи в одном потоке и переключается на await; долгая синхронная операция останавливает все остальные задачи.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: без точки await управление не возвращается в loop, поэтому конкурентные задачи ждут завершения текущей.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про один поток, но не делает вывода о блокировках. Не показано: без точки await управление не возвращается в loop, поэтому конкурентные задачи ждут завершения текущей.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: без точки await управление не возвращается в loop, поэтому конкурентные задачи ждут завершения текущей.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины event loop и cooperative multitasking отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (event loop и cooperative multitasking) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины event loop и cooperative multitasking.
+  sources:
+  - title: 'Python asyncio: Event Loop'
+    url: https://docs.python.org/3/library/asyncio-eventloop.html
+    accessed: '2026-12-05'
+  - title: 'Python asyncio: Coroutines and Tasks'
+    url: https://docs.python.org/3/library/asyncio-task.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Python asyncio: Event Loop — Event Loop — call_soon, run_forever, отладка медленных колбэков; Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждено: Loop обрабатывает задачи в одном потоке и переключается на await; долгая синхронная операция останавливает все остальные задачи.'
+    note: ''
+  reviewer_evidence: 'Документация asyncio описывает корутины, задачи, event loop, отмену, таймауты, TaskGroup, примитивы синхронизации и очереди. Проверенные разделы: Python asyncio: Event Loop — Event Loop — call_soon, run_forever, отладка медленных колбэков; Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждаемый тезис: Loop обрабатывает задачи в одном потоке и переключается на await; долгая синхронная операция останавливает все остальные задачи.'
+- question_id: q-backend-asyncio-concurrency-junior-03
+  specialization_slug: backend
+  technology_slug: asyncio
+  topic_slug: concurrency
+  level: junior
+  version: 1
+  statement: Как запустить несколько корутин конкурентно через `asyncio.gather` и в каком порядке придут результаты?
+  reference_answer: '`asyncio.gather` принимает несколько awaitable и возвращает список результатов в порядке переданных аргументов, а не в порядке завершения. Запускать конкурентно нужно после создания задач или передачи корутин в gather; простой последовательный await выполняет их по очереди. При исключении поведение зависит от параметра `return_exceptions`.'
+  accepted_alternatives:
+  - gather запускает корутины одновременно и собирает результаты в порядке аргументов; без return_exceptions первое исключение прерывает ожидание.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: gather запускает корутины одновременно и собирает результаты в порядке аргументов; без return_exceptions первое исключение прерывает ожидание.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про конкурентный запуск, но путает порядок результатов. Не хватает: gather запускает корутины одновременно и собирает результаты в порядке аргументов; без return_exceptions первое исключение прерывает ожидание.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: gather запускает корутины одновременно и собирает результаты в порядке аргументов; без return_exceptions первое исключение прерывает ожидание.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: gather запускает корутины одновременно и собирает результаты в порядке аргументов; без return_exceptions первое исключение прерывает ожидание.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про конкурентный запуск, но путает порядок результатов. Отсутствуют: gather запускает корутины одновременно и собирает результаты в порядке аргументов; без return_exceptions первое исключение прерывает ожидание.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: gather запускает корутины одновременно и собирает результаты в порядке аргументов; без return_exceptions первое исключение прерывает ожидание.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: gather планирует дочерние задачи и сохраняет соответствие результата исходной позиции.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про конкурентный запуск, но путает порядок результатов. Не показано: gather планирует дочерние задачи и сохраняет соответствие результата исходной позиции.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: gather планирует дочерние задачи и сохраняет соответствие результата исходной позиции.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины gather и awaitable отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (gather и awaitable) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины gather и awaitable.
+  sources:
+  - title: 'Python asyncio: Coroutines and Tasks'
+    url: https://docs.python.org/3/library/asyncio-task.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждено: gather запускает корутины одновременно и собирает результаты в порядке аргументов; без return_exceptions первое исключение прерывает ожидание.'
+    note: ''
+  reviewer_evidence: 'Документация asyncio описывает корутины, задачи, event loop, отмену, таймауты, TaskGroup, примитивы синхронизации и очереди. Проверенные разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждаемый тезис: gather запускает корутины одновременно и собирает результаты в порядке аргументов; без return_exceptions первое исключение прерывает ожидание.'
+- question_id: q-backend-asyncio-concurrency-middle-01
+  specialization_slug: backend
+  technology_slug: asyncio
+  topic_slug: concurrency
+  level: middle
+  version: 1
+  statement: Что произойдёт, если внутри `async def` вызвать блокирующую функцию, и как исправить ситуацию?
+  reference_answer: 'Блокирующий вызов займёт поток event loop и не даст другим задачам выполняться до возврата. Для синхронного ввода-вывода или CPU-работы используют `asyncio.to_thread` или `loop.run_in_executor`, либо переходят на асинхронную библиотеку. Выбор зависит от типа работы: для CPU-bound в Python потоки ограничены GIL, поэтому может понадобиться процесс.'
+  accepted_alternatives:
+  - Он заблокирует loop; синхронную операцию выносят в executor через to_thread/run_in_executor, а CPU-нагрузку — в процесс.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Он заблокирует loop; синхронную операцию выносят в executor через to_thread/run_in_executor, а CPU-нагрузку — в процесс.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про блокировку, но не предлагает executor. Не хватает: Он заблокирует loop; синхронную операцию выносят в executor через to_thread/run_in_executor, а CPU-нагрузку — в процесс.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Он заблокирует loop; синхронную операцию выносят в executor через to_thread/run_in_executor, а CPU-нагрузку — в процесс.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Он заблокирует loop; синхронную операцию выносят в executor через to_thread/run_in_executor, а CPU-нагрузку — в процесс.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про блокировку, но не предлагает executor. Отсутствуют: Он заблокирует loop; синхронную операцию выносят в executor через to_thread/run_in_executor, а CPU-нагрузку — в процесс.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Он заблокирует loop; синхронную операцию выносят в executor через to_thread/run_in_executor, а CPU-нагрузку — в процесс.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: loop не может переключиться, пока синхронный вызов не вернёт управление, поэтому блокировку нужно вынести за его пределы.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про блокировку, но не предлагает executor. Не показано: loop не может переключиться, пока синхронный вызов не вернёт управление, поэтому блокировку нужно вынести за его пределы.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: loop не может переключиться, пока синхронный вызов не вернёт управление, поэтому блокировку нужно вынести за его пределы.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины blocking call и executor отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (blocking call и executor) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины blocking call и executor.
+  sources:
+  - title: 'Python asyncio: Coroutines and Tasks'
+    url: https://docs.python.org/3/library/asyncio-task.html
+    accessed: '2026-12-05'
+  - title: 'Python asyncio: Event Loop'
+    url: https://docs.python.org/3/library/asyncio-eventloop.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently; Python asyncio: Event Loop — Event Loop — call_soon, run_forever, отладка медленных колбэков. Подтверждено: Он заблокирует loop; синхронную операцию выносят в executor через to_thread/run_in_executor, а CPU-нагрузку — в процесс.'
+    note: ''
+  reviewer_evidence: 'Документация asyncio описывает корутины, задачи, event loop, отмену, таймауты, TaskGroup, примитивы синхронизации и очереди. Проверенные разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently; Python asyncio: Event Loop — Event Loop — call_soon, run_forever, отладка медленных колбэков. Подтверждаемый тезис: Он заблокирует loop; синхронную операцию выносят в executor через to_thread/run_in_executor, а CPU-нагрузку — в процесс.'
+- question_id: q-backend-asyncio-concurrency-middle-02
+  specialization_slug: backend
+  technology_slug: asyncio
+  topic_slug: concurrency
+  level: middle
+  version: 1
+  statement: Как корректно отменить задачу в asyncio и почему `CancelledError` нельзя молча проглатывать?
+  reference_answer: Отмена запрашивается через `task.cancel()` и проявляется как `CancelledError` в точке await. Задача может выполнить очистку в `finally`, но не должна подавлять отмену без веской причины. Если поймать исключение и продолжить работу, родитель будет считать задачу отменённой, а фактическая работа останется — это ломает таймауты и завершение приложения.
+  accepted_alternatives:
+  - cancel() поднимает CancelledError; в finally освобождают ресурсы, а исключение пробрасывают дальше, иначе отмена не сработает.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: cancel() поднимает CancelledError; в finally освобождают ресурсы, а исключение пробрасывают дальше, иначе отмена не сработает.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про cancel, но не про подавление исключения. Не хватает: cancel() поднимает CancelledError; в finally освобождают ресурсы, а исключение пробрасывают дальше, иначе отмена не сработает.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: cancel() поднимает CancelledError; в finally освобождают ресурсы, а исключение пробрасывают дальше, иначе отмена не сработает.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: cancel() поднимает CancelledError; в finally освобождают ресурсы, а исключение пробрасывают дальше, иначе отмена не сработает.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про cancel, но не про подавление исключения. Отсутствуют: cancel() поднимает CancelledError; в finally освобождают ресурсы, а исключение пробрасывают дальше, иначе отмена не сработает.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: cancel() поднимает CancelledError; в finally освобождают ресурсы, а исключение пробрасывают дальше, иначе отмена не сработает.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: отмена — это кооперативный сигнал, который распространяется исключением через точки await.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про cancel, но не про подавление исключения. Не показано: отмена — это кооперативный сигнал, который распространяется исключением через точки await.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: отмена — это кооперативный сигнал, который распространяется исключением через точки await.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины cancel() и CancelledError отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (cancel() и CancelledError) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины cancel() и CancelledError.
+  sources:
+  - title: 'Python asyncio: Coroutines and Tasks'
+    url: https://docs.python.org/3/library/asyncio-task.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждено: cancel() поднимает CancelledError; в finally освобождают ресурсы, а исключение пробрасывают дальше, иначе отмена не сработает.'
+    note: ''
+  reviewer_evidence: 'Документация asyncio описывает корутины, задачи, event loop, отмену, таймауты, TaskGroup, примитивы синхронизации и очереди. Проверенные разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждаемый тезис: cancel() поднимает CancelledError; в finally освобождают ресурсы, а исключение пробрасывают дальше, иначе отмена не сработает.'
+- question_id: q-backend-asyncio-concurrency-middle-03
+  specialization_slug: backend
+  technology_slug: asyncio
+  topic_slug: concurrency
+  level: middle
+  version: 1
+  statement: Чем `asyncio.gather` отличается от `asyncio.TaskGroup` при обработке ошибок?
+  reference_answer: '`gather` запускает набор awaitable и по умолчанию пробрасывает первое исключение, оставляя остальные задачи выполняться, если их не отменили. `TaskGroup` связывает задачи структурно: при ошибке одной он отменяет остальные и объединяет ошибки в `ExceptionGroup`. Для нового кода TaskGroup обычно даёт более предсказуемое управление жизненным циклом.'
+  accepted_alternatives:
+  - gather сообщает первое исключение, а TaskGroup отменяет группу и собирает ошибки; поэтому TaskGroup удобнее для структурной конкурентности.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: gather сообщает первое исключение, а TaskGroup отменяет группу и собирает ошибки; поэтому TaskGroup удобнее для структурной конкурентности.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про разницу, но не про отмену остальных задач. Не хватает: gather сообщает первое исключение, а TaskGroup отменяет группу и собирает ошибки; поэтому TaskGroup удобнее для структурной конкурентности.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: gather сообщает первое исключение, а TaskGroup отменяет группу и собирает ошибки; поэтому TaskGroup удобнее для структурной конкурентности.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: gather сообщает первое исключение, а TaskGroup отменяет группу и собирает ошибки; поэтому TaskGroup удобнее для структурной конкурентности.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про разницу, но не про отмену остальных задач. Отсутствуют: gather сообщает первое исключение, а TaskGroup отменяет группу и собирает ошибки; поэтому TaskGroup удобнее для структурной конкурентности.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: gather сообщает первое исключение, а TaskGroup отменяет группу и собирает ошибки; поэтому TaskGroup удобнее для структурной конкурентности.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: TaskGroup задаёт область жизни задач, поэтому выход из блока гарантирует их завершение или отмену.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про разницу, но не про отмену остальных задач. Не показано: TaskGroup задаёт область жизни задач, поэтому выход из блока гарантирует их завершение или отмену.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: TaskGroup задаёт область жизни задач, поэтому выход из блока гарантирует их завершение или отмену.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины TaskGroup и ExceptionGroup отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (TaskGroup и ExceptionGroup) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины TaskGroup и ExceptionGroup.
+  sources:
+  - title: 'Python asyncio: Coroutines and Tasks'
+    url: https://docs.python.org/3/library/asyncio-task.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждено: gather сообщает первое исключение, а TaskGroup отменяет группу и собирает ошибки; поэтому TaskGroup удобнее для структурной конкурентности.'
+    note: ''
+  reviewer_evidence: 'Документация asyncio описывает корутины, задачи, event loop, отмену, таймауты, TaskGroup, примитивы синхронизации и очереди. Проверенные разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently. Подтверждаемый тезис: gather сообщает первое исключение, а TaskGroup отменяет группу и собирает ошибки; поэтому TaskGroup удобнее для структурной конкурентности.'
+- question_id: q-backend-asyncio-concurrency-senior-01
+  specialization_slug: backend
+  technology_slug: asyncio
+  topic_slug: concurrency
+  level: senior
+  version: 1
+  statement: Почему `asyncio.sleep(0)` уступает управление другим задачам и как это связано с очередью готовых колбэков event loop?
+  reference_answer: '`asyncio.sleep(0)` не ждёт таймер: CPython использует `__sleep0()` с bare `yield`, а `Task.__step` ставит продолжение через `call_soon` в очередь готовых колбэков `_ready`. Поэтому нулевая задержка означает «в следующем проходе event loop» и даёт другим готовым задачам шанс продвинуться. Это не гарантирует честного распределения при бесконечном потоке готовых задач и не заменяет полноценный yield при длительной работе.'
+  accepted_alternatives:
+  - sleep(0) ставит продолжение в очередь готовых и возвращает управление loop; другие готовые задачи получают шанс выполниться на следующем шаге.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: считает sleep(0) немедленным продолжением или гарантией честного планирования. Полный ответ должен содержать: sleep(0) ставит продолжение в очередь готовых и возвращает управление loop; другие готовые задачи получают шанс выполниться на следующем шаге.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про уступку, но не про очередь готовых колбэков. Не хватает: sleep(0) ставит продолжение в очередь готовых и возвращает управление loop; другие готовые задачи получают шанс выполниться на следующем шаге.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: sleep(0) ставит продолжение в очередь готовых и возвращает управление loop; другие готовые задачи получают шанс выполниться на следующем шаге.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: sleep(0) ставит продолжение в очередь готовых и возвращает управление loop; другие готовые задачи получают шанс выполниться на следующем шаге.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про уступку, но не про очередь готовых колбэков. Отсутствуют: sleep(0) ставит продолжение в очередь готовых и возвращает управление loop; другие готовые задачи получают шанс выполниться на следующем шаге.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: sleep(0) ставит продолжение в очередь готовых и возвращает управление loop; другие готовые задачи получают шанс выполниться на следующем шаге.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: loop продвигает задачи порциями между итерациями, поэтому нулевая задержка означает «в следующем проходе», а не немедленное продолжение.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про уступку, но не про очередь готовых колбэков. Не показано: loop продвигает задачи порциями между итерациями, поэтому нулевая задержка означает «в следующем проходе», а не немедленное продолжение.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: loop продвигает задачи порциями между итерациями, поэтому нулевая задержка означает «в следующем проходе», а не немедленное продолжение.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины sleep(0) и ready queue отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (sleep(0) и ready queue) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины sleep(0) и ready queue.
+  sources:
+  - title: 'CPython: Lib/asyncio/tasks.py'
+    url: https://github.com/python/cpython/blob/main/Lib/asyncio/tasks.py
+    accessed: '2026-12-05'
+  - title: 'CPython: Lib/asyncio/base_events.py'
+    url: https://github.com/python/cpython/blob/main/Lib/asyncio/base_events.py
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: CPython: Lib/asyncio/tasks.py — sleep(), __sleep0(), Task.__step(), all_tasks(); CPython: Lib/asyncio/base_events.py — BaseEventLoop._ready, _run_once, call_soon. Подтверждено: sleep(0) ставит продолжение в очередь готовых и возвращает управление loop; другие готовые задачи получают шанс выполниться на следующем шаге.'
+    note: ''
+  reviewer_evidence: 'Документация asyncio описывает корутины, задачи, event loop, отмену, таймауты, TaskGroup, примитивы синхронизации и очереди. Проверенные разделы: CPython: Lib/asyncio/tasks.py — sleep(), __sleep0(), Task.__step(), all_tasks(); CPython: Lib/asyncio/base_events.py — BaseEventLoop._ready, _run_once, call_soon. Подтверждаемый тезис: sleep(0) ставит продолжение в очередь готовых и возвращает управление loop; другие готовые задачи получают шанс выполниться на следующем шаге.'
+- question_id: q-backend-asyncio-concurrency-senior-02
+  specialization_slug: backend
+  technology_slug: asyncio
+  topic_slug: concurrency
+  level: senior
+  version: 1
+  statement: Зачем в asyncio нужны `Lock`, `Semaphore` и `Queue`, если код выполняется в одном потоке?
+  reference_answer: 'Однопоточность не отменяет гонки на уровне логики: между await несколько задач могут чередовать чтение и изменение общего состояния. `Lock` защищает критическую секцию, `Semaphore` ограничивает число одновременных операций, а `Queue` передаёт элементы и создаёт backpressure. Эти примитивы кооперативные: они приостанавливают задачу, а не блокируют поток.'
+  accepted_alternatives:
+  - Переключения на await создают чередование; Lock сериализует доступ, Semaphore ограничивает параллелизм, Queue связывает producer и consumer.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Переключения на await создают чередование; Lock сериализует доступ, Semaphore ограничивает параллелизм, Queue связывает producer и consumer.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про защиту состояния, но не про Semaphore и Queue. Не хватает: Переключения на await создают чередование; Lock сериализует доступ, Semaphore ограничивает параллелизм, Queue связывает producer и consumer.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Переключения на await создают чередование; Lock сериализует доступ, Semaphore ограничивает параллелизм, Queue связывает producer и consumer.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Переключения на await создают чередование; Lock сериализует доступ, Semaphore ограничивает параллелизм, Queue связывает producer и consumer.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про защиту состояния, но не про Semaphore и Queue. Отсутствуют: Переключения на await создают чередование; Lock сериализует доступ, Semaphore ограничивает параллелизм, Queue связывает producer и consumer.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Переключения на await создают чередование; Lock сериализует доступ, Semaphore ограничивает параллелизм, Queue связывает producer и consumer.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: атомарность между await не гарантирована, поэтому общее состояние нужно защищать кооперативными примитивами.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про защиту состояния, но не про Semaphore и Queue. Не показано: атомарность между await не гарантирована, поэтому общее состояние нужно защищать кооперативными примитивами.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: атомарность между await не гарантирована, поэтому общее состояние нужно защищать кооперативными примитивами.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Lock и Semaphore отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Lock и Semaphore) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Lock и Semaphore.
+  sources:
+  - title: 'Python asyncio: Synchronization Primitives'
+    url: https://docs.python.org/3/library/asyncio-sync.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Python asyncio: Synchronization Primitives — Synchronization Primitives — Lock, Semaphore, Queue. Подтверждено: Переключения на await создают чередование; Lock сериализует доступ, Semaphore ограничивает параллелизм, Queue связывает producer и consumer.'
+    note: ''
+  reviewer_evidence: 'Документация asyncio описывает корутины, задачи, event loop, отмену, таймауты, TaskGroup, примитивы синхронизации и очереди. Проверенные разделы: Python asyncio: Synchronization Primitives — Synchronization Primitives — Lock, Semaphore, Queue. Подтверждаемый тезис: Переключения на await создают чередование; Lock сериализует доступ, Semaphore ограничивает параллелизм, Queue связывает producer и consumer.'
+- question_id: q-backend-asyncio-concurrency-senior-03
+  specialization_slug: backend
+  technology_slug: asyncio
+  topic_slug: concurrency
+  level: senior
+  version: 1
+  statement: Как диагностировать утечку задач и зависание event loop в asyncio-приложении?
+  reference_answer: Полезно смотреть `asyncio.all_tasks()` и предупреждения о задачах, уничтоженных без await, а также логировать время выполнения колбэков и медленные операции. Зависание часто вызывает блокирующий вызов или задача, которая не завершается и не отменяется. Для диагностики применяют отладочный режим loop, профилирование и явные таймауты вокруг внешних операций.
+  accepted_alternatives:
+  - Проверяют список живых задач, предупреждения о pending tasks и медленные колбэки; причиной обычно блокирующий вызов или забытая задача.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Проверяют список живых задач, предупреждения о pending tasks и медленные колбэки; причиной обычно блокирующий вызов или забытая задача.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про список задач, но не связывает с блокировками и таймаутами. Не хватает: Проверяют список живых задач, предупреждения о pending tasks и медленные колбэки; причиной обычно блокирующий вызов или забытая задача.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Проверяют список живых задач, предупреждения о pending tasks и медленные колбэки; причиной обычно блокирующий вызов или забытая задача.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Проверяют список живых задач, предупреждения о pending tasks и медленные колбэки; причиной обычно блокирующий вызов или забытая задача.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про список задач, но не связывает с блокировками и таймаутами. Отсутствуют: Проверяют список живых задач, предупреждения о pending tasks и медленные колбэки; причиной обычно блокирующий вызов или забытая задача.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Проверяют список живых задач, предупреждения о pending tasks и медленные колбэки; причиной обычно блокирующий вызов или забытая задача.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: задача, которая не завершается и не отменяется, остаётся в loop и удерживает ресурсы, поэтому её жизненный цикл нужно контролировать.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про список задач, но не связывает с блокировками и таймаутами. Не показано: задача, которая не завершается и не отменяется, остаётся в loop и удерживает ресурсы, поэтому её жизненный цикл нужно контролировать.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: задача, которая не завершается и не отменяется, остаётся в loop и удерживает ресурсы, поэтому её жизненный цикл нужно контролировать.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины all_tasks() и task leak отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (all_tasks() и task leak) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины all_tasks() и task leak.
+  sources:
+  - title: 'Python asyncio: Coroutines and Tasks'
+    url: https://docs.python.org/3/library/asyncio-task.html
+    accessed: '2026-12-05'
+  - title: 'Python asyncio: Event Loop'
+    url: https://docs.python.org/3/library/asyncio-eventloop.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently; Python asyncio: Event Loop — Event Loop — call_soon, run_forever, отладка медленных колбэков. Подтверждено: Проверяют список живых задач, предупреждения о pending tasks и медленные колбэки; причиной обычно блокирующий вызов или забытая задача.'
+    note: ''
+  reviewer_evidence: 'Документация asyncio описывает корутины, задачи, event loop, отмену, таймауты, TaskGroup, примитивы синхронизации и очереди. Проверенные разделы: Python asyncio: Coroutines and Tasks — Coroutines, Creating tasks, Task cancellation, Task groups, Sleeping, Running tasks concurrently; Python asyncio: Event Loop — Event Loop — call_soon, run_forever, отладка медленных колбэков. Подтверждаемый тезис: Проверяют список живых задач, предупреждения о pending tasks и медленные колбэки; причиной обычно блокирующий вызов или забытая задача.'

@@ -1,0 +1,686 @@
+specialization_slug: backend
+technology_slug: sql
+topic_slug: queries-and-joins
+topic_name: 'SQL: запросы и соединения'
+questions:
+- question_id: q-backend-sql-queries-and-joins-junior-01
+  specialization_slug: backend
+  technology_slug: sql
+  topic_slug: queries-and-joins
+  level: junior
+  version: 1
+  statement: Чем INNER JOIN отличается от LEFT JOIN и какие строки попадают в результат?
+  reference_answer: INNER JOIN возвращает только пары строк, для которых условие соединения истинно. LEFT JOIN сохраняет все строки левой таблицы, а при отсутствии совпадения подставляет NULL в колонки правой. Поэтому LEFT JOIN используют, когда нужны и записи без связанных данных, а INNER JOIN — когда связи обязательны.
+  accepted_alternatives:
+  - INNER JOIN оставляет только совпадения, LEFT JOIN — все строки слева плюс NULL справа, если пары нет.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: INNER JOIN оставляет только совпадения, LEFT JOIN — все строки слева плюс NULL справа, если пары нет.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про совпадения, но не объясняет сохранение строк левой таблицы. Не хватает: INNER JOIN оставляет только совпадения, LEFT JOIN — все строки слева плюс NULL справа, если пары нет.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: INNER JOIN оставляет только совпадения, LEFT JOIN — все строки слева плюс NULL справа, если пары нет.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: INNER JOIN оставляет только совпадения, LEFT JOIN — все строки слева плюс NULL справа, если пары нет.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про совпадения, но не объясняет сохранение строк левой таблицы. Отсутствуют: INNER JOIN оставляет только совпадения, LEFT JOIN — все строки слева плюс NULL справа, если пары нет.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: INNER JOIN оставляет только совпадения, LEFT JOIN — все строки слева плюс NULL справа, если пары нет.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: LEFT JOIN сначала сохраняет левый набор, затем дополняет его совпадениями справа, а пропуски заполняет NULL.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про совпадения, но не объясняет сохранение строк левой таблицы. Не показано: LEFT JOIN сначала сохраняет левый набор, затем дополняет его совпадениями справа, а пропуски заполняет NULL.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: LEFT JOIN сначала сохраняет левый набор, затем дополняет его совпадениями справа, а пропуски заполняет NULL.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины INNER JOIN и LEFT JOIN отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (INNER JOIN и LEFT JOIN) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины INNER JOIN и LEFT JOIN.
+  sources:
+  - title: 'PostgreSQL: Table Expressions'
+    url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждено: INNER JOIN оставляет только совпадения, LEFT JOIN — все строки слева плюс NULL справа, если пары нет.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает соединения, условия WHERE/HAVING, GROUP BY, порядок обработки запроса и семантику NULL. Проверенные разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждаемый тезис: INNER JOIN оставляет только совпадения, LEFT JOIN — все строки слева плюс NULL справа, если пары нет.'
+- question_id: q-backend-sql-queries-and-joins-junior-02
+  specialization_slug: backend
+  technology_slug: sql
+  topic_slug: queries-and-joins
+  level: junior
+  version: 1
+  statement: Чем WHERE отличается от HAVING и на каком этапе выполняется каждое условие?
+  reference_answer: WHERE фильтрует строки до группировки и не может использовать агрегаты. HAVING фильтрует уже сгруппированные результаты, поэтому применяется к результатам COUNT, SUM и других агрегатных функций. Если условие не содержит агрегата, его обычно ставят в WHERE, чтобы уменьшить объём данных до GROUP BY.
+  accepted_alternatives:
+  - WHERE работает до GROUP BY с отдельными строками, HAVING — после группировки и может проверять агрегаты.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: WHERE работает до GROUP BY с отдельными строками, HAVING — после группировки и может проверять агрегаты.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про порядок, но не объясняет, почему агрегат допустим только в HAVING. Не хватает: WHERE работает до GROUP BY с отдельными строками, HAVING — после группировки и может проверять агрегаты.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: WHERE работает до GROUP BY с отдельными строками, HAVING — после группировки и может проверять агрегаты.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: WHERE работает до GROUP BY с отдельными строками, HAVING — после группировки и может проверять агрегаты.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про порядок, но не объясняет, почему агрегат допустим только в HAVING. Отсутствуют: WHERE работает до GROUP BY с отдельными строками, HAVING — после группировки и может проверять агрегаты.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: WHERE работает до GROUP BY с отдельными строками, HAVING — после группировки и может проверять агрегаты.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: группировка создаёт новые строки, поэтому условия над агрегатами можно проверить только после неё.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про порядок, но не объясняет, почему агрегат допустим только в HAVING. Не показано: группировка создаёт новые строки, поэтому условия над агрегатами можно проверить только после неё.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: группировка создаёт новые строки, поэтому условия над агрегатами можно проверить только после неё.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины WHERE и HAVING отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (WHERE и HAVING) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины WHERE и HAVING.
+  sources:
+  - title: 'PostgreSQL: SELECT'
+    url: https://www.postgresql.org/docs/current/sql-select.html
+    accessed: '2026-12-05'
+  - title: 'PostgreSQL: Table Expressions'
+    url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET; PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждено: WHERE работает до GROUP BY с отдельными строками, HAVING — после группировки и может проверять агрегаты.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает соединения, условия WHERE/HAVING, GROUP BY, порядок обработки запроса и семантику NULL. Проверенные разделы: PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET; PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждаемый тезис: WHERE работает до GROUP BY с отдельными строками, HAVING — после группировки и может проверять агрегаты.'
+- question_id: q-backend-sql-queries-and-joins-junior-03
+  specialization_slug: backend
+  technology_slug: sql
+  topic_slug: queries-and-joins
+  level: junior
+  version: 1
+  statement: Что делает GROUP BY и какие колонки можно выбирать вместе с агрегатной функцией?
+  reference_answer: GROUP BY объединяет строки с одинаковыми значениями указанных колонок в группы. В SELECT можно выбирать эти группирующие колонки и агрегаты по каждой группе, например COUNT или SUM. Обычная неагрегированная колонка, которой нет в GROUP BY, не имеет однозначного значения для группы и в строгом режиме не допускается.
+  accepted_alternatives:
+  - GROUP BY схлопывает одинаковые значения в группы; выбирать можно ключи группировки и агрегаты, а произвольные колонки — нельзя.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: GROUP BY схлопывает одинаковые значения в группы; выбирать можно ключи группировки и агрегаты, а произвольные колонки — нельзя.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: объясняет объединение строк, но не правило выбора колонок. Не хватает: GROUP BY схлопывает одинаковые значения в группы; выбирать можно ключи группировки и агрегаты, а произвольные колонки — нельзя.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: GROUP BY схлопывает одинаковые значения в группы; выбирать можно ключи группировки и агрегаты, а произвольные колонки — нельзя.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: GROUP BY схлопывает одинаковые значения в группы; выбирать можно ключи группировки и агрегаты, а произвольные колонки — нельзя.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: объясняет объединение строк, но не правило выбора колонок. Отсутствуют: GROUP BY схлопывает одинаковые значения в группы; выбирать можно ключи группировки и агрегаты, а произвольные колонки — нельзя.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: GROUP BY схлопывает одинаковые значения в группы; выбирать можно ключи группировки и агрегаты, а произвольные колонки — нельзя.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: после группировки одна выходная строка представляет много входных, поэтому неагрегированное поле должно быть одинаковым внутри группы.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: объясняет объединение строк, но не правило выбора колонок. Не показано: после группировки одна выходная строка представляет много входных, поэтому неагрегированное поле должно быть одинаковым внутри группы.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: после группировки одна выходная строка представляет много входных, поэтому неагрегированное поле должно быть одинаковым внутри группы.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины GROUP BY и агрегатная функция отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (GROUP BY и агрегатная функция) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины GROUP BY и агрегатная функция.
+  sources:
+  - title: 'PostgreSQL: Aggregate Functions'
+    url: https://www.postgresql.org/docs/current/functions-aggregate.html
+    accessed: '2026-12-05'
+  - title: 'PostgreSQL: SELECT'
+    url: https://www.postgresql.org/docs/current/sql-select.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Aggregate Functions — Aggregate Functions — COUNT, SUM, GROUP BY, HAVING; PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET. Подтверждено: GROUP BY схлопывает одинаковые значения в группы; выбирать можно ключи группировки и агрегаты, а произвольные колонки — нельзя.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает соединения, условия WHERE/HAVING, GROUP BY, порядок обработки запроса и семантику NULL. Проверенные разделы: PostgreSQL: Aggregate Functions — Aggregate Functions — COUNT, SUM, GROUP BY, HAVING; PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET. Подтверждаемый тезис: GROUP BY схлопывает одинаковые значения в группы; выбирать можно ключи группировки и агрегаты, а произвольные колонки — нельзя.'
+- question_id: q-backend-sql-queries-and-joins-middle-01
+  specialization_slug: backend
+  technology_slug: sql
+  topic_slug: queries-and-joins
+  level: middle
+  version: 1
+  statement: Почему JOIN с таблицей «один ко многим» может увеличить сумму или количество и как этого избежать?
+  reference_answer: Соединение с дочерней таблицей размножает родительскую строку по числу связанных записей. Если после этого считать SUM по родительским полям, значения повторятся и итог завысится; COUNT также посчитает пары, а не родительские записи. Помогает предварительная агрегация дочерней таблицы в подзапросе или отдельный агрегат с DISTINCT там, где это семантически корректно.
+  accepted_alternatives:
+  - JOIN размножает строки, поэтому суммы дублируются; сначала агрегируют дочерние данные, а потом соединяют с родителем.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: JOIN размножает строки, поэтому суммы дублируются; сначала агрегируют дочерние данные, а потом соединяют с родителем.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: замечает дублирование, но не предлагает корректный способ агрегации. Не хватает: JOIN размножает строки, поэтому суммы дублируются; сначала агрегируют дочерние данные, а потом соединяют с родителем.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: JOIN размножает строки, поэтому суммы дублируются; сначала агрегируют дочерние данные, а потом соединяют с родителем.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: JOIN размножает строки, поэтому суммы дублируются; сначала агрегируют дочерние данные, а потом соединяют с родителем.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: замечает дублирование, но не предлагает корректный способ агрегации. Отсутствуют: JOIN размножает строки, поэтому суммы дублируются; сначала агрегируют дочерние данные, а потом соединяют с родителем.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: JOIN размножает строки, поэтому суммы дублируются; сначала агрегируют дочерние данные, а потом соединяют с родителем.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: гранулярность результата JOIN определяется самой детальной таблицей, поэтому агрегат по более крупной сущности требует восстановить её гранулярность.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: замечает дублирование, но не предлагает корректный способ агрегации. Не показано: гранулярность результата JOIN определяется самой детальной таблицей, поэтому агрегат по более крупной сущности требует восстановить её гранулярность.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: гранулярность результата JOIN определяется самой детальной таблицей, поэтому агрегат по более крупной сущности требует восстановить её гранулярность.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины fan-out и предварительная агрегация отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (fan-out и предварительная агрегация) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины fan-out и предварительная агрегация.
+  sources:
+  - title: 'PostgreSQL: Table Expressions'
+    url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждено: JOIN размножает строки, поэтому суммы дублируются; сначала агрегируют дочерние данные, а потом соединяют с родителем.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает соединения, условия WHERE/HAVING, GROUP BY, порядок обработки запроса и семантику NULL. Проверенные разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждаемый тезис: JOIN размножает строки, поэтому суммы дублируются; сначала агрегируют дочерние данные, а потом соединяют с родителем.'
+- question_id: q-backend-sql-queries-and-joins-middle-02
+  specialization_slug: backend
+  technology_slug: sql
+  topic_slug: queries-and-joins
+  level: middle
+  version: 1
+  statement: Почему условие по правой таблице в WHERE может превратить LEFT JOIN в INNER JOIN и как сохранить внешнее соединение?
+  reference_answer: После LEFT JOIN у несопоставленных строк правая часть содержит NULL. Условие `right.col = value` в WHERE отбрасывает такие строки, потому что сравнение с NULL не истинно, и остаются только совпадения. Чтобы сохранить левые строки, условие размещают в ON, а в WHERE оставляют проверки, не отсекающие NULL.
+  accepted_alternatives:
+  - WHERE по правой колонке убирает NULL-строки и делает результат похожим на INNER; условие нужно перенести в ON.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: WHERE по правой колонке убирает NULL-строки и делает результат похожим на INNER; условие нужно перенести в ON.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает, что результат меняется, но не объясняет роль NULL и размещения условия. Не хватает: WHERE по правой колонке убирает NULL-строки и делает результат похожим на INNER; условие нужно перенести в ON.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: WHERE по правой колонке убирает NULL-строки и делает результат похожим на INNER; условие нужно перенести в ON.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: WHERE по правой колонке убирает NULL-строки и делает результат похожим на INNER; условие нужно перенести в ON.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает, что результат меняется, но не объясняет роль NULL и размещения условия. Отсутствуют: WHERE по правой колонке убирает NULL-строки и делает результат похожим на INNER; условие нужно перенести в ON.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: WHERE по правой колонке убирает NULL-строки и делает результат похожим на INNER; условие нужно перенести в ON.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: WHERE применяется после соединения и не различает «не было пары» и «пара не прошла фильтр», поэтому семантику внешнего соединения задают в ON; причина в том, что Условие `right.col = value` в WHERE отбрасывает такие строки, потому что сравнение с NULL не истинно, и остаются только совпадения.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает, что результат меняется, но не объясняет роль NULL и размещения условия. Не показано: WHERE применяется после соединения и не различает «не было пары» и «пара не прошла фильтр», поэтому семантику внешнего соединения задают в ON; причина в том, что Условие `right.col = value` в WHERE отбрасывает такие строки, потому что сравнение с NULL не истинно, и остаются только совпадения.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: WHERE применяется после соединения и не различает «не было пары» и «пара не прошла фильтр», поэтому семантику внешнего соединения задают в ON; причина в том, что Условие `right.col = value` в WHERE отбрасывает такие строки, потому что сравнение с NULL не истинно, и остаются только совпадения.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины LEFT JOIN и ON отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (LEFT JOIN и ON) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины LEFT JOIN и ON.
+  sources:
+  - title: 'PostgreSQL: Table Expressions'
+    url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждено: WHERE по правой колонке убирает NULL-строки и делает результат похожим на INNER; условие нужно перенести в ON.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает соединения, условия WHERE/HAVING, GROUP BY, порядок обработки запроса и семантику NULL. Проверенные разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждаемый тезис: WHERE по правой колонке убирает NULL-строки и делает результат похожим на INNER; условие нужно перенести в ON.'
+- question_id: q-backend-sql-queries-and-joins-middle-03
+  specialization_slug: backend
+  technology_slug: sql
+  topic_slug: queries-and-joins
+  level: middle
+  version: 1
+  statement: Когда для проверки существования связанных строк лучше использовать EXISTS, а когда JOIN или IN?
+  reference_answer: EXISTS проверяет наличие хотя бы одной строки и обычно хорошо сочетается с коррелированным подзапросом, не размножая результат. JOIN нужен, когда требуются колонки связанной таблицы, но без DISTINCT может размножить строки. IN удобен для небольшого списка значений, однако подзапрос с NULL требует осторожности.
+  accepted_alternatives:
+  - EXISTS отвечает на вопрос «есть ли связь» без дублей; JOIN — когда нужны поля справа; IN — для простого списка.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: EXISTS отвечает на вопрос «есть ли связь» без дублей; JOIN — когда нужны поля справа; IN — для простого списка.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает о существовании вариантов, но не различает цели и риск дублей. Не хватает: EXISTS отвечает на вопрос «есть ли связь» без дублей; JOIN — когда нужны поля справа; IN — для простого списка.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: EXISTS отвечает на вопрос «есть ли связь» без дублей; JOIN — когда нужны поля справа; IN — для простого списка.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: EXISTS отвечает на вопрос «есть ли связь» без дублей; JOIN — когда нужны поля справа; IN — для простого списка.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает о существовании вариантов, но не различает цели и риск дублей. Отсутствуют: EXISTS отвечает на вопрос «есть ли связь» без дублей; JOIN — когда нужны поля справа; IN — для простого списка.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: EXISTS отвечает на вопрос «есть ли связь» без дублей; JOIN — когда нужны поля справа; IN — для простого списка.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: EXISTS может остановиться на первом совпадении, а JOIN материализует пары, поэтому цели запросов различаются.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает о существовании вариантов, но не различает цели и риск дублей. Не показано: EXISTS может остановиться на первом совпадении, а JOIN материализует пары, поэтому цели запросов различаются.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: EXISTS может остановиться на первом совпадении, а JOIN материализует пары, поэтому цели запросов различаются.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины EXISTS и подзапрос отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (EXISTS и подзапрос) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины EXISTS и подзапрос.
+  sources:
+  - title: 'PostgreSQL: Table Expressions'
+    url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждено: EXISTS отвечает на вопрос «есть ли связь» без дублей; JOIN — когда нужны поля справа; IN — для простого списка.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает соединения, условия WHERE/HAVING, GROUP BY, порядок обработки запроса и семантику NULL. Проверенные разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждаемый тезис: EXISTS отвечает на вопрос «есть ли связь» без дублей; JOIN — когда нужны поля справа; IN — для простого списка.'
+- question_id: q-backend-sql-queries-and-joins-senior-01
+  specialization_slug: backend
+  technology_slug: sql
+  topic_slug: queries-and-joins
+  level: senior
+  version: 1
+  statement: Чем оконные функции отличаются от GROUP BY и в каких задачах они уместны?
+  reference_answer: GROUP BY сворачивает строки в группы и теряет детализацию. Оконная функция вычисляет значение по окну, но сохраняет каждую исходную строку, поэтому подходит для ранжирования, накопительных сумм и сравнения с соседними строками. Окно задаётся через OVER с PARTITION BY и ORDER BY, а фильтровать результат оконной функции можно только во внешнем запросе.
+  accepted_alternatives:
+  - Оконные функции считают по группе, но не схлопывают строки; поэтому ими делают рейтинги и накопительные итоги без потери деталей.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Оконные функции считают по группе, но не схлопывают строки; поэтому ими делают рейтинги и накопительные итоги без потери деталей.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про сохранение строк, но не объясняет PARTITION BY и фильтрацию. Не хватает: Оконные функции считают по группе, но не схлопывают строки; поэтому ими делают рейтинги и накопительные итоги без потери деталей.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Оконные функции считают по группе, но не схлопывают строки; поэтому ими делают рейтинги и накопительные итоги без потери деталей.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Оконные функции считают по группе, но не схлопывают строки; поэтому ими делают рейтинги и накопительные итоги без потери деталей.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про сохранение строк, но не объясняет PARTITION BY и фильтрацию. Отсутствуют: Оконные функции считают по группе, но не схлопывают строки; поэтому ими делают рейтинги и накопительные итоги без потери деталей.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Оконные функции считают по группе, но не схлопывают строки; поэтому ими делают рейтинги и накопительные итоги без потери деталей.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: окно вычисляется после формирования строк, но до финального ORDER BY и LIMIT, поэтому фильтр по результату окна требует подзапроса.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про сохранение строк, но не объясняет PARTITION BY и фильтрацию. Не показано: окно вычисляется после формирования строк, но до финального ORDER BY и LIMIT, поэтому фильтр по результату окна требует подзапроса.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: окно вычисляется после формирования строк, но до финального ORDER BY и LIMIT, поэтому фильтр по результату окна требует подзапроса.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины оконная функция и OVER отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (оконная функция и OVER) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины оконная функция и OVER.
+  sources:
+  - title: 'PostgreSQL: Table Expressions'
+    url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    accessed: '2026-12-05'
+  - title: 'PostgreSQL: SELECT'
+    url: https://www.postgresql.org/docs/current/sql-select.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order; PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET. Подтверждено: Оконные функции считают по группе, но не схлопывают строки; поэтому ими делают рейтинги и накопительные итоги без потери деталей.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает соединения, условия WHERE/HAVING, GROUP BY, порядок обработки запроса и семантику NULL. Проверенные разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order; PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET. Подтверждаемый тезис: Оконные функции считают по группе, но не схлопывают строки; поэтому ими делают рейтинги и накопительные итоги без потери деталей.'
+- question_id: q-backend-sql-queries-and-joins-senior-02
+  specialization_slug: backend
+  technology_slug: sql
+  topic_slug: queries-and-joins
+  level: senior
+  version: 1
+  statement: В каком логическом порядке СУБД обрабатывает части SQL-запроса и почему это важно для псевдонимов и фильтрации?
+  reference_answer: 'Логически запрос обрабатывается примерно так: FROM и JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT/OFFSET. Поэтому псевдоним из SELECT обычно недоступен в WHERE, но доступен в ORDER BY, а агрегаты нельзя фильтровать в WHERE. Понимание порядка помогает объяснить, почему условие попало не в тот этап и почему план выполнения отличается от текста запроса.'
+  accepted_alternatives:
+  - Сначала источники и соединения, затем WHERE, группировка, HAVING, SELECT, сортировка и лимит; поэтому псевдонимы SELECT не видны в WHERE.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Сначала источники и соединения, затем WHERE, группировка, HAVING, SELECT, сортировка и лимит; поэтому псевдонимы SELECT не видны в WHERE.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: перечисляет часть этапов, но не делает выводов о псевдонимах и агрегатах. Не хватает: Сначала источники и соединения, затем WHERE, группировка, HAVING, SELECT, сортировка и лимит; поэтому псевдонимы SELECT не видны в WHERE.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Сначала источники и соединения, затем WHERE, группировка, HAVING, SELECT, сортировка и лимит; поэтому псевдонимы SELECT не видны в WHERE.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Сначала источники и соединения, затем WHERE, группировка, HAVING, SELECT, сортировка и лимит; поэтому псевдонимы SELECT не видны в WHERE.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: перечисляет часть этапов, но не делает выводов о псевдонимах и агрегатах. Отсутствуют: Сначала источники и соединения, затем WHERE, группировка, HAVING, SELECT, сортировка и лимит; поэтому псевдонимы SELECT не видны в WHERE.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Сначала источники и соединения, затем WHERE, группировка, HAVING, SELECT, сортировка и лимит; поэтому псевдонимы SELECT не видны в WHERE.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: каждый этап формирует промежуточный набор, поэтому доступность имён и агрегатов определяется тем, на каком этапе они появляются.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: перечисляет часть этапов, но не делает выводов о псевдонимах и агрегатах. Не показано: каждый этап формирует промежуточный набор, поэтому доступность имён и агрегатов определяется тем, на каком этапе они появляются.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: каждый этап формирует промежуточный набор, поэтому доступность имён и агрегатов определяется тем, на каком этапе они появляются.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины логический порядок и псевдоним отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (логический порядок и псевдоним) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины логический порядок и псевдоним.
+  sources:
+  - title: 'PostgreSQL: SELECT'
+    url: https://www.postgresql.org/docs/current/sql-select.html
+    accessed: '2026-12-05'
+  - title: 'PostgreSQL: Table Expressions'
+    url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET; PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждено: Сначала источники и соединения, затем WHERE, группировка, HAVING, SELECT, сортировка и лимит; поэтому псевдонимы SELECT не видны в WHERE.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает соединения, условия WHERE/HAVING, GROUP BY, порядок обработки запроса и семантику NULL. Проверенные разделы: PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET; PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждаемый тезис: Сначала источники и соединения, затем WHERE, группировка, HAVING, SELECT, сортировка и лимит; поэтому псевдонимы SELECT не видны в WHERE.'
+- question_id: q-backend-sql-queries-and-joins-senior-03
+  specialization_slug: backend
+  technology_slug: sql
+  topic_slug: queries-and-joins
+  level: senior
+  version: 1
+  statement: Почему `NOT IN` с подзапросом, содержащим NULL, может вернуть пустой результат и чем его заменить?
+  reference_answer: '`x NOT IN (подзапрос)` эквивалентно серии сравнений `x <> value`. Если в подзапросе есть NULL, сравнение даёт UNKNOWN, и условие не становится истинным, поэтому строки могут отфильтроваться все. Надёжнее использовать `NOT EXISTS` с коррелированным условием или явно исключить NULL в подзапросе, если это соответствует смыслу.'
+  accepted_alternatives:
+  - 'NOT IN ломается из-за NULL: UNKNOWN не проходит фильтр; NOT EXISTS обрабатывает отсутствие совпадения корректно.'
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: NOT IN ломается из-за NULL: UNKNOWN не проходит фильтр; NOT EXISTS обрабатывает отсутствие совпадения корректно.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает о проблеме NULL, но не объясняет трёхзначную логику. Не хватает: NOT IN ломается из-за NULL: UNKNOWN не проходит фильтр; NOT EXISTS обрабатывает отсутствие совпадения корректно.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: NOT IN ломается из-за NULL: UNKNOWN не проходит фильтр; NOT EXISTS обрабатывает отсутствие совпадения корректно.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: NOT IN ломается из-за NULL: UNKNOWN не проходит фильтр; NOT EXISTS обрабатывает отсутствие совпадения корректно.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает о проблеме NULL, но не объясняет трёхзначную логику. Отсутствуют: NOT IN ломается из-за NULL: UNKNOWN не проходит фильтр; NOT EXISTS обрабатывает отсутствие совпадения корректно.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: NOT IN ломается из-за NULL: UNKNOWN не проходит фильтр; NOT EXISTS обрабатывает отсутствие совпадения корректно.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: трёхзначная логика SQL делает результат сравнения с NULL неизвестным, а WHERE пропускает только истинные значения.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает о проблеме NULL, но не объясняет трёхзначную логику. Не показано: трёхзначная логика SQL делает результат сравнения с NULL неизвестным, а WHERE пропускает только истинные значения.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: трёхзначная логика SQL делает результат сравнения с NULL неизвестным, а WHERE пропускает только истинные значения.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины NOT IN и NOT EXISTS отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (NOT IN и NOT EXISTS) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины NOT IN и NOT EXISTS.
+  sources:
+  - title: 'PostgreSQL: SELECT'
+    url: https://www.postgresql.org/docs/current/sql-select.html
+    accessed: '2026-12-05'
+  - title: 'PostgreSQL: Table Expressions'
+    url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET; PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждено: NOT IN ломается из-за NULL: UNKNOWN не проходит фильтр; NOT EXISTS обрабатывает отсутствие совпадения корректно.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает соединения, условия WHERE/HAVING, GROUP BY, порядок обработки запроса и семантику NULL. Проверенные разделы: PostgreSQL: SELECT — SELECT — DISTINCT, ORDER BY, LIMIT/OFFSET; PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждаемый тезис: NOT IN ломается из-за NULL: UNKNOWN не проходит фильтр; NOT EXISTS обрабатывает отсутствие совпадения корректно.'

@@ -1,0 +1,680 @@
+specialization_slug: devops
+technology_slug: kubernetes
+topic_slug: workloads-and-services
+topic_name: 'Kubernetes: workload и service'
+questions:
+- question_id: q-devops-kubernetes-workloads-and-services-junior-01
+  specialization_slug: devops
+  technology_slug: kubernetes
+  topic_slug: workloads-and-services
+  level: junior
+  version: 1
+  statement: Что такое Pod в Kubernetes и почему контейнеры внутри одного Pod разделяют сеть?
+  reference_answer: Pod — минимальная единица развёртывания, содержащая один или несколько контейнеров. Контейнеры Pod делят сетевой namespace и адрес, поэтому общаются через localhost. Они также могут разделять тома, но остаются отдельными процессами.
+  accepted_alternatives:
+  - Pod — группа контейнеров с общей сетью и адресом; внутри они видят друг друга через localhost.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Pod — группа контейнеров с общей сетью и адресом; внутри они видят друг друга через localhost.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про контейнеры, но не про общую сеть. Не хватает: Pod — группа контейнеров с общей сетью и адресом; внутри они видят друг друга через localhost.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Pod — группа контейнеров с общей сетью и адресом; внутри они видят друг друга через localhost.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Pod — группа контейнеров с общей сетью и адресом; внутри они видят друг друга через localhost.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про контейнеры, но не про общую сеть. Отсутствуют: Pod — группа контейнеров с общей сетью и адресом; внутри они видят друг друга через localhost.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Pod — группа контейнеров с общей сетью и адресом; внутри они видят друг друга через localhost.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: Pod задаёт границу совместного размещения, поэтому сеть и некоторые тома общие.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про контейнеры, но не про общую сеть. Не показано: Pod задаёт границу совместного размещения, поэтому сеть и некоторые тома общие.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: Pod задаёт границу совместного размещения, поэтому сеть и некоторые тома общие.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Pod и network namespace отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Pod и network namespace) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Pod и network namespace.
+  sources:
+  - title: 'Kubernetes: Workloads'
+    url: https://kubernetes.io/docs/concepts/workloads/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Kubernetes: Workloads — Workloads — Pods, Deployments, StatefulSets, DaemonSets. Подтверждено: Pod — группа контейнеров с общей сетью и адресом; внутри они видят друг друга через localhost.'
+    note: ''
+  reviewer_evidence: 'Документация Kubernetes описывает Pod, Deployment, ReplicaSet, Service, probes, ConfigMap, Secret и QoS. Проверенные разделы: Kubernetes: Workloads — Workloads — Pods, Deployments, StatefulSets, DaemonSets. Подтверждаемый тезис: Pod — группа контейнеров с общей сетью и адресом; внутри они видят друг друга через localhost.'
+- question_id: q-devops-kubernetes-workloads-and-services-junior-02
+  specialization_slug: devops
+  technology_slug: kubernetes
+  topic_slug: workloads-and-services
+  level: junior
+  version: 1
+  statement: Зачем нужен Deployment, если Pod уже можно запустить напрямую?
+  reference_answer: Deployment управляет ReplicaSet и поддерживает желаемое число реплик Pod. Он перезапускает и заменяет Pod при обновлении и масштабировании, тогда как отдельный Pod не самовосстанавливается. Поэтому stateless-приложения обычно описывают через Deployment.
+  accepted_alternatives:
+  - Deployment обеспечивает нужное число реплик и обновления; голый Pod не восстанавливается автоматически.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Deployment обеспечивает нужное число реплик и обновления; голый Pod не восстанавливается автоматически.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про реплики, но не про обновления. Не хватает: Deployment обеспечивает нужное число реплик и обновления; голый Pod не восстанавливается автоматически.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Deployment обеспечивает нужное число реплик и обновления; голый Pod не восстанавливается автоматически.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Deployment обеспечивает нужное число реплик и обновления; голый Pod не восстанавливается автоматически.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про реплики, но не про обновления. Отсутствуют: Deployment обеспечивает нужное число реплик и обновления; голый Pod не восстанавливается автоматически.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Deployment обеспечивает нужное число реплик и обновления; голый Pod не восстанавливается автоматически.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: контроллер сравнивает желаемое состояние с фактическим и приводит систему к нему; причина в том, что Он перезапускает и заменяет Pod при обновлении и масштабировании, тогда как отдельный Pod не самовосстанавливается.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про реплики, но не про обновления. Не показано: контроллер сравнивает желаемое состояние с фактическим и приводит систему к нему; причина в том, что Он перезапускает и заменяет Pod при обновлении и масштабировании, тогда как отдельный Pod не самовосстанавливается.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: контроллер сравнивает желаемое состояние с фактическим и приводит систему к нему; причина в том, что Он перезапускает и заменяет Pod при обновлении и масштабировании, тогда как отдельный Pod не самовосстанавливается.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Deployment и ReplicaSet отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Deployment и ReplicaSet) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Deployment и ReplicaSet.
+  sources:
+  - title: 'Kubernetes: Workloads'
+    url: https://kubernetes.io/docs/concepts/workloads/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Kubernetes: Workloads — Workloads — Pods, Deployments, StatefulSets, DaemonSets. Подтверждено: Deployment обеспечивает нужное число реплик и обновления; голый Pod не восстанавливается автоматически.'
+    note: ''
+  reviewer_evidence: 'Документация Kubernetes описывает Pod, Deployment, ReplicaSet, Service, probes, ConfigMap, Secret и QoS. Проверенные разделы: Kubernetes: Workloads — Workloads — Pods, Deployments, StatefulSets, DaemonSets. Подтверждаемый тезис: Deployment обеспечивает нужное число реплик и обновления; голый Pod не восстанавливается автоматически.'
+- question_id: q-devops-kubernetes-workloads-and-services-junior-03
+  specialization_slug: devops
+  technology_slug: kubernetes
+  topic_slug: workloads-and-services
+  level: junior
+  version: 1
+  statement: Как Service находит Pod и зачем приложению стабильный адрес, если Pod-ы меняются?
+  reference_answer: Service выбирает Pod по labels и предоставляет стабильный виртуальный IP или DNS-имя. Pod-ы могут создаваться и удаляться, но клиент обращается к Service. Балансировка между готовыми endpoints выполняется средствами кластера.
+  accepted_alternatives:
+  - Service выбирает Pod по меткам и даёт постоянный адрес; клиенту не нужно знать конкретные Pod-ы.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Service выбирает Pod по меткам и даёт постоянный адрес; клиенту не нужно знать конкретные Pod-ы.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про адрес, но не про селектор. Не хватает: Service выбирает Pod по меткам и даёт постоянный адрес; клиенту не нужно знать конкретные Pod-ы.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Service выбирает Pod по меткам и даёт постоянный адрес; клиенту не нужно знать конкретные Pod-ы.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Service выбирает Pod по меткам и даёт постоянный адрес; клиенту не нужно знать конкретные Pod-ы.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про адрес, но не про селектор. Отсутствуют: Service выбирает Pod по меткам и даёт постоянный адрес; клиенту не нужно знать конкретные Pod-ы.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Service выбирает Pod по меткам и даёт постоянный адрес; клиенту не нужно знать конкретные Pod-ы.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: абстракция отделяет потребителя от изменчивого набора экземпляров; причина в том, что Service выбирает Pod по labels и предоставляет стабильный виртуальный IP или DNS-имя.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про адрес, но не про селектор. Не показано: абстракция отделяет потребителя от изменчивого набора экземпляров; причина в том, что Service выбирает Pod по labels и предоставляет стабильный виртуальный IP или DNS-имя.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: абстракция отделяет потребителя от изменчивого набора экземпляров; причина в том, что Service выбирает Pod по labels и предоставляет стабильный виртуальный IP или DNS-имя.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Service и label selector отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Service и label selector) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Service и label selector.
+  sources:
+  - title: 'Kubernetes: Service'
+    url: https://kubernetes.io/docs/concepts/services-networking/service/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Kubernetes: Service — Service — ClusterIP, NodePort, LoadBalancer, selectors. Подтверждено: Service выбирает Pod по меткам и даёт постоянный адрес; клиенту не нужно знать конкретные Pod-ы.'
+    note: ''
+  reviewer_evidence: 'Документация Kubernetes описывает Pod, Deployment, ReplicaSet, Service, probes, ConfigMap, Secret и QoS. Проверенные разделы: Kubernetes: Service — Service — ClusterIP, NodePort, LoadBalancer, selectors. Подтверждаемый тезис: Service выбирает Pod по меткам и даёт постоянный адрес; клиенту не нужно знать конкретные Pod-ы.'
+- question_id: q-devops-kubernetes-workloads-and-services-middle-01
+  specialization_slug: devops
+  technology_slug: kubernetes
+  topic_slug: workloads-and-services
+  level: middle
+  version: 1
+  statement: Чем ClusterIP, NodePort и LoadBalancer отличаются по доступности Service?
+  reference_answer: ClusterIP доступен только внутри кластера. NodePort открывает порт на каждом узле, а LoadBalancer создаёт внешний балансировщик через облачного провайдера. Выбор зависит от того, нужен ли доступ изнутри, с конкретного узла или извне.
+  accepted_alternatives:
+  - ClusterIP — внутренний, NodePort — порт на узлах, LoadBalancer — внешний балансировщик; доступность растёт вместе со сложностью.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: ClusterIP — внутренний, NodePort — порт на узлах, LoadBalancer — внешний балансировщик; доступность растёт вместе со сложностью.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про внутренний и внешний, но не NodePort. Не хватает: ClusterIP — внутренний, NodePort — порт на узлах, LoadBalancer — внешний балансировщик; доступность растёт вместе со сложностью.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: ClusterIP — внутренний, NodePort — порт на узлах, LoadBalancer — внешний балансировщик; доступность растёт вместе со сложностью.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: ClusterIP — внутренний, NodePort — порт на узлах, LoadBalancer — внешний балансировщик; доступность растёт вместе со сложностью.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про внутренний и внешний, но не NodePort. Отсутствуют: ClusterIP — внутренний, NodePort — порт на узлах, LoadBalancer — внешний балансировщик; доступность растёт вместе со сложностью.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: ClusterIP — внутренний, NodePort — порт на узлах, LoadBalancer — внешний балансировщик; доступность растёт вместе со сложностью.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: тип Service определяет, на каком сетевом уровне и для кого публикуется приложение; причина в том, что NodePort открывает порт на каждом узле, а LoadBalancer создаёт внешний балансировщик через облачного провайдера.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про внутренний и внешний, но не NodePort. Не показано: тип Service определяет, на каком сетевом уровне и для кого публикуется приложение; причина в том, что NodePort открывает порт на каждом узле, а LoadBalancer создаёт внешний балансировщик через облачного провайдера.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: тип Service определяет, на каком сетевом уровне и для кого публикуется приложение; причина в том, что NodePort открывает порт на каждом узле, а LoadBalancer создаёт внешний балансировщик через облачного провайдера.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины ClusterIP и NodePort отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (ClusterIP и NodePort) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины ClusterIP и NodePort.
+  sources:
+  - title: 'Kubernetes: Service'
+    url: https://kubernetes.io/docs/concepts/services-networking/service/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Kubernetes: Service — Service — ClusterIP, NodePort, LoadBalancer, selectors. Подтверждено: ClusterIP — внутренний, NodePort — порт на узлах, LoadBalancer — внешний балансировщик; доступность растёт вместе со сложностью.'
+    note: ''
+  reviewer_evidence: 'Документация Kubernetes описывает Pod, Deployment, ReplicaSet, Service, probes, ConfigMap, Secret и QoS. Проверенные разделы: Kubernetes: Service — Service — ClusterIP, NodePort, LoadBalancer, selectors. Подтверждаемый тезис: ClusterIP — внутренний, NodePort — порт на узлах, LoadBalancer — внешний балансировщик; доступность растёт вместе со сложностью.'
+- question_id: q-devops-kubernetes-workloads-and-services-middle-02
+  specialization_slug: devops
+  technology_slug: kubernetes
+  topic_slug: workloads-and-services
+  level: middle
+  version: 1
+  statement: Чем readiness probe отличается от liveness и как неправильная настройка ломает приложение?
+  reference_answer: Readiness показывает, готов ли Pod принимать трафик; при провале он исключается из endpoints, но не перезапускается. Liveness проверяет, жив ли процесс, и при провале kubelet перезапускает контейнер. Если liveness проверяет внешнюю зависимость, временный сбой может вызвать лавину перезапусков.
+  accepted_alternatives:
+  - Readiness убирает из балансировки, liveness перезапускает; liveness не должен зависеть от внешних сервисов.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Readiness убирает из балансировки, liveness перезапускает; liveness не должен зависеть от внешних сервисов.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про перезапуск, но не про endpoints. Не хватает: Readiness убирает из балансировки, liveness перезапускает; liveness не должен зависеть от внешних сервисов.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Readiness убирает из балансировки, liveness перезапускает; liveness не должен зависеть от внешних сервисов.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Readiness убирает из балансировки, liveness перезапускает; liveness не должен зависеть от внешних сервисов.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про перезапуск, но не про endpoints. Отсутствуют: Readiness убирает из балансировки, liveness перезапускает; liveness не должен зависеть от внешних сервисов.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Readiness убирает из балансировки, liveness перезапускает; liveness не должен зависеть от внешних сервисов.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: готовность и живость — разные состояния, поэтому реакции на них различны.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про перезапуск, но не про endpoints. Не показано: готовность и живость — разные состояния, поэтому реакции на них различны.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: готовность и живость — разные состояния, поэтому реакции на них различны.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины readiness probe и liveness probe отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (readiness probe и liveness probe) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины readiness probe и liveness probe.
+  sources:
+  - title: 'Kubernetes: Liveness, Readiness and Startup Probes'
+    url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Kubernetes: Liveness, Readiness and Startup Probes — Liveness, Readiness and Startup Probes. Подтверждено: Readiness убирает из балансировки, liveness перезапускает; liveness не должен зависеть от внешних сервисов.'
+    note: ''
+  reviewer_evidence: 'Документация Kubernetes описывает Pod, Deployment, ReplicaSet, Service, probes, ConfigMap, Secret и QoS. Проверенные разделы: Kubernetes: Liveness, Readiness and Startup Probes — Liveness, Readiness and Startup Probes. Подтверждаемый тезис: Readiness убирает из балансировки, liveness перезапускает; liveness не должен зависеть от внешних сервисов.'
+- question_id: q-devops-kubernetes-workloads-and-services-middle-03
+  specialization_slug: devops
+  technology_slug: kubernetes
+  topic_slug: workloads-and-services
+  level: middle
+  version: 1
+  statement: Чем ConfigMap отличается от Secret и почему Secret не является автоматически зашифрованным?
+  reference_answer: ConfigMap хранит несекретную конфигурацию, Secret — чувствительные данные, которые API-сервер отдаёт в base64. Base64 — кодирование, а не шифрование; без encryption at rest и RBAC данные могут быть прочитаны. Секреты также нужно ограничивать по namespace и доступу.
+  accepted_alternatives:
+  - ConfigMap для обычных настроек, Secret для чувствительных; base64 не шифрует, поэтому нужны RBAC и шифрование хранилища.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: ConfigMap для обычных настроек, Secret для чувствительных; base64 не шифрует, поэтому нужны RBAC и шифрование хранилища.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про base64, но не про RBAC/encryption. Не хватает: ConfigMap для обычных настроек, Secret для чувствительных; base64 не шифрует, поэтому нужны RBAC и шифрование хранилища.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: ConfigMap для обычных настроек, Secret для чувствительных; base64 не шифрует, поэтому нужны RBAC и шифрование хранилища.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: ConfigMap для обычных настроек, Secret для чувствительных; base64 не шифрует, поэтому нужны RBAC и шифрование хранилища.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про base64, но не про RBAC/encryption. Отсутствуют: ConfigMap для обычных настроек, Secret для чувствительных; base64 не шифрует, поэтому нужны RBAC и шифрование хранилища.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: ConfigMap для обычных настроек, Secret для чувствительных; base64 не шифрует, поэтому нужны RBAC и шифрование хранилища.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: кодирование не защищает данные, защита обеспечивается доступом и шифрованием.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про base64, но не про RBAC/encryption. Не показано: кодирование не защищает данные, защита обеспечивается доступом и шифрованием.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: кодирование не защищает данные, защита обеспечивается доступом и шифрованием.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины ConfigMap и Secret отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (ConfigMap и Secret) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины ConfigMap и Secret.
+  sources:
+  - title: 'Kubernetes: Secrets'
+    url: https://kubernetes.io/docs/concepts/configuration/secret/
+    accessed: '2026-12-05'
+  - title: 'Kubernetes: ConfigMaps'
+    url: https://kubernetes.io/docs/concepts/configuration/configmap/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Kubernetes: Secrets — Secrets — base64 encoding, RBAC, encryption at rest; Kubernetes: ConfigMaps — ConfigMaps — configuration data and consumption. Подтверждено: ConfigMap для обычных настроек, Secret для чувствительных; base64 не шифрует, поэтому нужны RBAC и шифрование хранилища.'
+    note: ''
+  reviewer_evidence: 'Документация Kubernetes описывает Pod, Deployment, ReplicaSet, Service, probes, ConfigMap, Secret и QoS. Проверенные разделы: Kubernetes: Secrets — Secrets — base64 encoding, RBAC, encryption at rest; Kubernetes: ConfigMaps — ConfigMaps — configuration data and consumption. Подтверждаемый тезис: ConfigMap для обычных настроек, Secret для чувствительных; base64 не шифрует, поэтому нужны RBAC и шифрование хранилища.'
+- question_id: q-devops-kubernetes-workloads-and-services-senior-01
+  specialization_slug: devops
+  technology_slug: kubernetes
+  topic_slug: workloads-and-services
+  level: senior
+  version: 1
+  statement: Как Deployment выполняет rolling update и какие параметры влияют на доступность во время обновления?
+  reference_answer: Deployment постепенно создаёт Pod-ы новой версии и удаляет старые, управляя ReplicaSet. `maxSurge` и `maxUnavailable` задают, сколько дополнительных или недоступных Pod допустимо. Readiness probe не пускает трафик в неготовые Pod, а история ревизий позволяет откатиться.
+  accepted_alternatives:
+  - Новый ReplicaSet постепенно заменяет старый; maxSurge/maxUnavailable и readiness определяют доступность, rollback возвращает предыдущую ревизию.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Новый ReplicaSet постепенно заменяет старый; maxSurge/maxUnavailable и readiness определяют доступность, rollback возвращает предыдущую ревизию.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про постепенную замену, но не про параметры. Не хватает: Новый ReplicaSet постепенно заменяет старый; maxSurge/maxUnavailable и readiness определяют доступность, rollback возвращает предыдущую ревизию.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Новый ReplicaSet постепенно заменяет старый; maxSurge/maxUnavailable и readiness определяют доступность, rollback возвращает предыдущую ревизию.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Новый ReplicaSet постепенно заменяет старый; maxSurge/maxUnavailable и readiness определяют доступность, rollback возвращает предыдущую ревизию.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про постепенную замену, но не про параметры. Отсутствуют: Новый ReplicaSet постепенно заменяет старый; maxSurge/maxUnavailable и readiness определяют доступность, rollback возвращает предыдущую ревизию.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Новый ReplicaSet постепенно заменяет старый; maxSurge/maxUnavailable и readiness определяют доступность, rollback возвращает предыдущую ревизию.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: обновление сохраняет доступность, если замена порциями и трафик идёт только в готовые экземпляры.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про постепенную замену, но не про параметры. Не показано: обновление сохраняет доступность, если замена порциями и трафик идёт только в готовые экземпляры.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: обновление сохраняет доступность, если замена порциями и трафик идёт только в готовые экземпляры.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины rolling update и maxUnavailable отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (rolling update и maxUnavailable) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины rolling update и maxUnavailable.
+  sources:
+  - title: 'Kubernetes: Workloads'
+    url: https://kubernetes.io/docs/concepts/workloads/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Kubernetes: Workloads — Workloads — Pods, Deployments, StatefulSets, DaemonSets. Подтверждено: Новый ReplicaSet постепенно заменяет старый; maxSurge/maxUnavailable и readiness определяют доступность, rollback возвращает предыдущую ревизию.'
+    note: ''
+  reviewer_evidence: 'Документация Kubernetes описывает Pod, Deployment, ReplicaSet, Service, probes, ConfigMap, Secret и QoS. Проверенные разделы: Kubernetes: Workloads — Workloads — Pods, Deployments, StatefulSets, DaemonSets. Подтверждаемый тезис: Новый ReplicaSet постепенно заменяет старый; maxSurge/maxUnavailable и readiness определяют доступность, rollback возвращает предыдущую ревизию.'
+- question_id: q-devops-kubernetes-workloads-and-services-senior-02
+  specialization_slug: devops
+  technology_slug: kubernetes
+  topic_slug: workloads-and-services
+  level: senior
+  version: 1
+  statement: Как Service DNS и endpoints связаны с готовностью Pod и что происходит при пустом списке endpoints?
+  reference_answer: Service получает DNS-имя и направляет трафик на endpoints, соответствующие селектору и прошедшие readiness. Если готовых Pod нет, endpoints пуст, и соединения могут завершаться ошибкой или таймаутом. Поэтому диагностика начинается с селектора, readiness и состояния endpoints.
+  accepted_alternatives:
+  - DNS ведёт на Service, но трафик идёт только в готовые endpoints; пустой список означает, что Pod не совпали или не готовы.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: DNS ведёт на Service, но трафик идёт только в готовые endpoints; пустой список означает, что Pod не совпали или не готовы.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про DNS, но не про readiness и endpoints. Не хватает: DNS ведёт на Service, но трафик идёт только в готовые endpoints; пустой список означает, что Pod не совпали или не готовы.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: DNS ведёт на Service, но трафик идёт только в готовые endpoints; пустой список означает, что Pod не совпали или не готовы.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: DNS ведёт на Service, но трафик идёт только в готовые endpoints; пустой список означает, что Pod не совпали или не готовы.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про DNS, но не про readiness и endpoints. Отсутствуют: DNS ведёт на Service, но трафик идёт только в готовые endpoints; пустой список означает, что Pod не совпали или не готовы.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: DNS ведёт на Service, но трафик идёт только в готовые endpoints; пустой список означает, что Pod не совпали или не готовы.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: Service — виртуальная точка входа, а фактическая доставка зависит от набора готовых backend-ов.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про DNS, но не про readiness и endpoints. Не показано: Service — виртуальная точка входа, а фактическая доставка зависит от набора готовых backend-ов.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: Service — виртуальная точка входа, а фактическая доставка зависит от набора готовых backend-ов.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины endpoints и readiness отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (endpoints и readiness) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины endpoints и readiness.
+  sources:
+  - title: 'Kubernetes: Service'
+    url: https://kubernetes.io/docs/concepts/services-networking/service/
+    accessed: '2026-12-05'
+  - title: 'Kubernetes: Liveness, Readiness and Startup Probes'
+    url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Kubernetes: Service — Service — ClusterIP, NodePort, LoadBalancer, selectors; Kubernetes: Liveness, Readiness and Startup Probes — Liveness, Readiness and Startup Probes. Подтверждено: DNS ведёт на Service, но трафик идёт только в готовые endpoints; пустой список означает, что Pod не совпали или не готовы.'
+    note: ''
+  reviewer_evidence: 'Документация Kubernetes описывает Pod, Deployment, ReplicaSet, Service, probes, ConfigMap, Secret и QoS. Проверенные разделы: Kubernetes: Service — Service — ClusterIP, NodePort, LoadBalancer, selectors; Kubernetes: Liveness, Readiness and Startup Probes — Liveness, Readiness and Startup Probes. Подтверждаемый тезис: DNS ведёт на Service, но трафик идёт только в готовые endpoints; пустой список означает, что Pod не совпали или не готовы.'
+- question_id: q-devops-kubernetes-workloads-and-services-senior-03
+  specialization_slug: devops
+  technology_slug: kubernetes
+  topic_slug: workloads-and-services
+  level: senior
+  version: 1
+  statement: Как requests и limits влияют на QoS и поведение Pod при нехватке ресурсов?
+  reference_answer: Requests резервируют ресурсы для планирования, limits задают верхнюю границу потребления. При равенстве requests и limits по всем контейнерам Pod получает Guaranteed, при частичных ограничениях — Burstable, без requests/limits — BestEffort. При давлении на память первыми вытесняются менее защищённые Pod.
+  accepted_alternatives:
+  - Requests влияют на планирование, limits — на потолок; Guaranteed/Burstable/BestEffort определяют порядок вытеснения.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Requests влияют на планирование, limits — на потолок; Guaranteed/Burstable/BestEffort определяют порядок вытеснения.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про лимиты, но не про QoS. Не хватает: Requests влияют на планирование, limits — на потолок; Guaranteed/Burstable/BestEffort определяют порядок вытеснения.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Requests влияют на планирование, limits — на потолок; Guaranteed/Burstable/BestEffort определяют порядок вытеснения.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Requests влияют на планирование, limits — на потолок; Guaranteed/Burstable/BestEffort определяют порядок вытеснения.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про лимиты, но не про QoS. Отсутствуют: Requests влияют на планирование, limits — на потолок; Guaranteed/Burstable/BestEffort определяют порядок вытеснения.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Requests влияют на планирование, limits — на потолок; Guaranteed/Burstable/BestEffort определяют порядок вытеснения.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: планировщик и kubelet используют заявки и лимиты, чтобы распределять дефицитные ресурсы предсказуемо; причина в том, что При равенстве requests и limits по всем контейнерам Pod получает Guaranteed, при частичных ограничениях — Burstable, без requests/limits — BestEffort.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про лимиты, но не про QoS. Не показано: планировщик и kubelet используют заявки и лимиты, чтобы распределять дефицитные ресурсы предсказуемо; причина в том, что При равенстве requests и limits по всем контейнерам Pod получает Guaranteed, при частичных ограничениях — Burstable, без requests/limits — BestEffort.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: планировщик и kubelet используют заявки и лимиты, чтобы распределять дефицитные ресурсы предсказуемо; причина в том, что При равенстве requests и limits по всем контейнерам Pod получает Guaranteed, при частичных ограничениях — Burstable, без requests/limits — BestEffort.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины requests и QoS class отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (requests и QoS class) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины requests и QoS class.
+  sources:
+  - title: 'Kubernetes: Pod Quality of Service Classes'
+    url: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
+    accessed: '2026-12-05'
+  - title: 'Kubernetes: Workloads'
+    url: https://kubernetes.io/docs/concepts/workloads/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Kubernetes: Pod Quality of Service Classes — Pod Quality of Service Classes — Guaranteed, Burstable, BestEffort; Kubernetes: Workloads — Workloads — Pods, Deployments, StatefulSets, DaemonSets. Подтверждено: Requests влияют на планирование, limits — на потолок; Guaranteed/Burstable/BestEffort определяют порядок вытеснения.'
+    note: ''
+  reviewer_evidence: 'Документация Kubernetes описывает Pod, Deployment, ReplicaSet, Service, probes, ConfigMap, Secret и QoS. Проверенные разделы: Kubernetes: Pod Quality of Service Classes — Pod Quality of Service Classes — Guaranteed, Burstable, BestEffort; Kubernetes: Workloads — Workloads — Pods, Deployments, StatefulSets, DaemonSets. Подтверждаемый тезис: Requests влияют на планирование, limits — на потолок; Guaranteed/Burstable/BestEffort определяют порядок вытеснения.'

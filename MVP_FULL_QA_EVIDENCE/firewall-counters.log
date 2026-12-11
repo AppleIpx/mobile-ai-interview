@@ -1,5 +1,0 @@
-Chain MVP_QA (1 references)
- pkts bytes target     prot opt in     out     source               destination         
-    0     0 RETURN     all  --  *      *       0.0.0.0/0            127.0.0.0/8         
-    0     0 RETURN     6    --  *      *       0.0.0.0/0            10.0.2.2             tcp dpt:30766
-    0     0 REJECT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            reject-with icmp-port-unreachable

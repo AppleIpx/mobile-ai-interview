@@ -1,0 +1,686 @@
+specialization_slug: devops
+technology_slug: git
+topic_slug: branching
+topic_name: 'Git: ветвление'
+questions:
+- question_id: q-devops-git-branching-junior-01
+  specialization_slug: devops
+  technology_slug: git
+  topic_slug: branching
+  level: junior
+  version: 1
+  statement: Как в Git устроена ветка и почему она не является копией каталога проекта?
+  reference_answer: Ветка — ссылка на коммит в общем графе истории. При переключении Git обновляет рабочее дерево под выбранный коммит, но объекты не копируются. Поэтому ветки дёшевы и могут ссылаться на общие предки.
+  accepted_alternatives:
+  - Это указатель на коммит; файлы берутся из общего хранилища объектов, а не из отдельной копии.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Это указатель на коммит; файлы берутся из общего хранилища объектов, а не из отдельной копии.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про указатель, но не про общий граф. Не хватает: Это указатель на коммит; файлы берутся из общего хранилища объектов, а не из отдельной копии.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Это указатель на коммит; файлы берутся из общего хранилища объектов, а не из отдельной копии.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Это указатель на коммит; файлы берутся из общего хранилища объектов, а не из отдельной копии.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про указатель, но не про общий граф. Отсутствуют: Это указатель на коммит; файлы берутся из общего хранилища объектов, а не из отдельной копии.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Это указатель на коммит; файлы берутся из общего хранилища объектов, а не из отдельной копии.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: история хранится один раз, а ветка выбирает точку, с которой работает разработчик; причина в том, что При переключении Git обновляет рабочее дерево под выбранный коммит, но объекты не копируются.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про указатель, но не про общий граф. Не показано: история хранится один раз, а ветка выбирает точку, с которой работает разработчик; причина в том, что При переключении Git обновляет рабочее дерево под выбранный коммит, но объекты не копируются.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: история хранится один раз, а ветка выбирает точку, с которой работает разработчик; причина в том, что При переключении Git обновляет рабочее дерево под выбранный коммит, но объекты не копируются.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины branch и commit graph отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (branch и commit graph) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины branch и commit graph.
+  sources:
+  - title: 'Pro Git: Branches in a Nutshell'
+    url: https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждено: Это указатель на коммит; файлы берутся из общего хранилища объектов, а не из отдельной копии.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают ветки, слияние, перебазирование, теги и восстановление истории. Проверенные разделы: Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждаемый тезис: Это указатель на коммит; файлы берутся из общего хранилища объектов, а не из отдельной копии.'
+- question_id: q-devops-git-branching-junior-02
+  specialization_slug: devops
+  technology_slug: git
+  topic_slug: branching
+  level: junior
+  version: 1
+  statement: Как слить ветку hotfix в main и как понять, был ли создан merge-коммит?
+  reference_answer: Находясь на main, выполняют `git merge hotfix`. Если main не уходил вперёд, произойдёт fast-forward без отдельного коммита; если истории разошлись, появится merge-коммит с двумя родителями. `git log --graph` показывает форму истории.
+  accepted_alternatives:
+  - merge hotfix на main; при расхождении создаётся коммит с двумя родителями, при перемотке — нет.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: merge hotfix на main; при расхождении создаётся коммит с двумя родителями, при перемотке — нет.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает команду, но не условие merge-коммита. Не хватает: merge hotfix на main; при расхождении создаётся коммит с двумя родителями, при перемотке — нет.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: merge hotfix на main; при расхождении создаётся коммит с двумя родителями, при перемотке — нет.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: merge hotfix на main; при расхождении создаётся коммит с двумя родителями, при перемотке — нет.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает команду, но не условие merge-коммита. Отсутствуют: merge hotfix на main; при расхождении создаётся коммит с двумя родителями, при перемотке — нет.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: merge hotfix на main; при расхождении создаётся коммит с двумя родителями, при перемотке — нет.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: форма истории зависит от того, является ли целевая ветка предком сливаемой; причина в том, что Если main не уходил вперёд, произойдёт fast-forward без отдельного коммита; если истории разошлись, появится merge-коммит с двумя родителями.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает команду, но не условие merge-коммита. Не показано: форма истории зависит от того, является ли целевая ветка предком сливаемой; причина в том, что Если main не уходил вперёд, произойдёт fast-forward без отдельного коммита; если истории разошлись, появится merge-коммит с двумя родителями.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: форма истории зависит от того, является ли целевая ветка предком сливаемой; причина в том, что Если main не уходил вперёд, произойдёт fast-forward без отдельного коммита; если истории разошлись, появится merge-коммит с двумя родителями.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины merge и fast-forward отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (merge и fast-forward) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины merge и fast-forward.
+  sources:
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-merge documentation — DESCRIPTION — merge and conflicts. Подтверждено: merge hotfix на main; при расхождении создаётся коммит с двумя родителями, при перемотке — нет.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают ветки, слияние, перебазирование, теги и восстановление истории. Проверенные разделы: git-merge documentation — DESCRIPTION — merge and conflicts. Подтверждаемый тезис: merge hotfix на main; при расхождении создаётся коммит с двумя родителями, при перемотке — нет.'
+- question_id: q-devops-git-branching-junior-03
+  specialization_slug: devops
+  technology_slug: git
+  topic_slug: branching
+  level: junior
+  version: 1
+  statement: Зачем в Git используют теги и чем аннотированный тег отличается от лёгкого?
+  reference_answer: Тег фиксирует конкретный коммит, обычно для релиза. Лёгкий тег — просто ссылка на коммит, а аннотированный хранит объект с сообщением, автором и датой. Для релизов чаще выбирают аннотированный тег, потому что он несёт метаданные.
+  accepted_alternatives:
+  - Тег помечает версию; annotated содержит сообщение и автора, lightweight — только ссылку.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Тег помечает версию; annotated содержит сообщение и автора, lightweight — только ссылку.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про метку, но не про разницу. Не хватает: Тег помечает версию; annotated содержит сообщение и автора, lightweight — только ссылку.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Тег помечает версию; annotated содержит сообщение и автора, lightweight — только ссылку.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Тег помечает версию; annotated содержит сообщение и автора, lightweight — только ссылку.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про метку, но не про разницу. Отсутствуют: Тег помечает версию; annotated содержит сообщение и автора, lightweight — только ссылку.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Тег помечает версию; annotated содержит сообщение и автора, lightweight — только ссылку.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: тег — неизменяемая ссылка на точку истории, а аннотация добавляет к ней контекст.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про метку, но не про разницу. Не показано: тег — неизменяемая ссылка на точку истории, а аннотация добавляет к ней контекст.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: тег — неизменяемая ссылка на точку истории, а аннотация добавляет к ней контекст.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины tag и release отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (tag и release) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины tag и release.
+  sources:
+  - title: git-tag documentation
+    url: https://git-scm.com/docs/git-tag
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-tag documentation — DESCRIPTION — lightweight and annotated tags. Подтверждено: Тег помечает версию; annotated содержит сообщение и автора, lightweight — только ссылку.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают ветки, слияние, перебазирование, теги и восстановление истории. Проверенные разделы: git-tag documentation — DESCRIPTION — lightweight and annotated tags. Подтверждаемый тезис: Тег помечает версию; annotated содержит сообщение и автора, lightweight — только ссылку.'
+- question_id: q-devops-git-branching-middle-01
+  specialization_slug: devops
+  technology_slug: git
+  topic_slug: branching
+  level: middle
+  version: 1
+  statement: Когда в инфраструктурном репозитории допустим rebase, а когда обязателен merge?
+  reference_answer: Rebase удобен для локальной ветки, чтобы обновить её относительно main и убрать лишние merge-коммиты. Если ветка опубликована и на неё опираются коллеги или автоматизация, переписывание ломает их историю. В таком случае безопаснее merge, а force-push требует явной координации.
+  accepted_alternatives:
+  - Локальную ветку можно rebase, опубликованную — merge; force-push после rebase может сломать чужие ссылки.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Локальную ветку можно rebase, опубликованную — merge; force-push после rebase может сломать чужие ссылки.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про линейность, но не про опубликованную ветку. Не хватает: Локальную ветку можно rebase, опубликованную — merge; force-push после rebase может сломать чужие ссылки.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Локальную ветку можно rebase, опубликованную — merge; force-push после rebase может сломать чужие ссылки.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Локальную ветку можно rebase, опубликованную — merge; force-push после rebase может сломать чужие ссылки.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про линейность, но не про опубликованную ветку. Отсутствуют: Локальную ветку можно rebase, опубликованную — merge; force-push после rebase может сломать чужие ссылки.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Локальную ветку можно rebase, опубликованную — merge; force-push после rebase может сломать чужие ссылки.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: переписывание истории безопасно только там, где никто не зависит от старых идентификаторов; причина в том, что Rebase удобен для локальной ветки, чтобы обновить её относительно main и убрать лишние merge-коммиты.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про линейность, но не про опубликованную ветку. Не показано: переписывание истории безопасно только там, где никто не зависит от старых идентификаторов; причина в том, что Rebase удобен для локальной ветки, чтобы обновить её относительно main и убрать лишние merge-коммиты.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: переписывание истории безопасно только там, где никто не зависит от старых идентификаторов; причина в том, что Rebase удобен для локальной ветки, чтобы обновить её относительно main и убрать лишние merge-коммиты.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины rebase и force push отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (rebase и force push) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины rebase и force push.
+  sources:
+  - title: git-rebase documentation
+    url: https://git-scm.com/docs/git-rebase
+    accessed: '2026-12-05'
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-rebase documentation — DESCRIPTION — replay commits; git-merge documentation — DESCRIPTION — merge and conflicts. Подтверждено: Локальную ветку можно rebase, опубликованную — merge; force-push после rebase может сломать чужие ссылки.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают ветки, слияние, перебазирование, теги и восстановление истории. Проверенные разделы: git-rebase documentation — DESCRIPTION — replay commits; git-merge documentation — DESCRIPTION — merge and conflicts. Подтверждаемый тезис: Локальную ветку можно rebase, опубликованную — merge; force-push после rebase может сломать чужие ссылки.'
+- question_id: q-devops-git-branching-middle-02
+  specialization_slug: devops
+  technology_slug: git
+  topic_slug: branching
+  level: middle
+  version: 1
+  statement: Как разрешать конфликт в файлах конфигурации инфраструктуры, чтобы не получить нерабочее окружение?
+  reference_answer: Конфликт разрешают по смыслу параметров, а не по принципу «взять свою сторону». После выбора проверяют синтаксис, план изменений и diff относительно обеих веток. Для Terraform или аналогичных инструментов полезно прогнать plan/validate до merge.
+  accepted_alternatives:
+  - Выбирают осмысленное значение, затем проверяют синтаксис и plan; механическое взятие одной стороны опасно.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Выбирают осмысленное значение, затем проверяют синтаксис и plan; механическое взятие одной стороны опасно.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про выбор стороны, но не про проверку. Не хватает: Выбирают осмысленное значение, затем проверяют синтаксис и plan; механическое взятие одной стороны опасно.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Выбирают осмысленное значение, затем проверяют синтаксис и plan; механическое взятие одной стороны опасно.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Выбирают осмысленное значение, затем проверяют синтаксис и plan; механическое взятие одной стороны опасно.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про выбор стороны, но не про проверку. Отсутствуют: Выбирают осмысленное значение, затем проверяют синтаксис и plan; механическое взятие одной стороны опасно.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Выбирают осмысленное значение, затем проверяют синтаксис и plan; механическое взятие одной стороны опасно.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: конфликт конфигурации — это конфликт намерений, поэтому итог нужно проверить инструментом.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про выбор стороны, но не про проверку. Не показано: конфликт конфигурации — это конфликт намерений, поэтому итог нужно проверить инструментом.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: конфликт конфигурации — это конфликт намерений, поэтому итог нужно проверить инструментом.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины merge conflict и plan отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (merge conflict и plan) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины merge conflict и plan.
+  sources:
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-merge documentation — DESCRIPTION — merge and conflicts. Подтверждено: Выбирают осмысленное значение, затем проверяют синтаксис и plan; механическое взятие одной стороны опасно.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают ветки, слияние, перебазирование, теги и восстановление истории. Проверенные разделы: git-merge documentation — DESCRIPTION — merge and conflicts. Подтверждаемый тезис: Выбирают осмысленное значение, затем проверяют синтаксис и plan; механическое взятие одной стороны опасно.'
+- question_id: q-devops-git-branching-middle-03
+  specialization_slug: devops
+  technology_slug: git
+  topic_slug: branching
+  level: middle
+  version: 1
+  statement: Зачем защищать основную ветку и какие правила обычно включают?
+  reference_answer: Защита не даёт напрямую пушить в main и требует прохождения проверок и ревью. Обычно включают обязательные CI-checks, запрет force-push, требование актуальной ветки и ограничение прав. Это снижает риск случайного разрушения и делает изменения воспроизводимыми.
+  accepted_alternatives:
+  - Защита main требует checks и ревью, запрещает force-push; так изменения проходят контролируемый путь.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Защита main требует checks и ревью, запрещает force-push; так изменения проходят контролируемый путь.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про запрет push, но не про checks. Не хватает: Защита main требует checks и ревью, запрещает force-push; так изменения проходят контролируемый путь.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Защита main требует checks и ревью, запрещает force-push; так изменения проходят контролируемый путь.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Защита main требует checks и ревью, запрещает force-push; так изменения проходят контролируемый путь.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про запрет push, но не про checks. Отсутствуют: Защита main требует checks и ревью, запрещает force-push; так изменения проходят контролируемый путь.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Защита main требует checks и ревью, запрещает force-push; так изменения проходят контролируемый путь.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: правила ветки превращают процесс изменения в проверяемый контракт.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про запрет push, но не про checks. Не показано: правила ветки превращают процесс изменения в проверяемый контракт.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: правила ветки превращают процесс изменения в проверяемый контракт.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины protected branch и required check отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (protected branch и required check) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины protected branch и required check.
+  sources:
+  - title: 'GitHub Docs: About protected branches'
+    url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+    accessed: '2026-12-05'
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Docs: About protected branches — About protected branches — required checks and reviews; git-merge documentation — DESCRIPTION — merge and conflicts. Подтверждено: Защита main требует checks и ревью, запрещает force-push; так изменения проходят контролируемый путь.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают ветки, слияние, перебазирование, теги и восстановление истории. Проверенные разделы: GitHub Docs: About protected branches — About protected branches — required checks and reviews; git-merge documentation — DESCRIPTION — merge and conflicts. Подтверждаемый тезис: Защита main требует checks и ревью, запрещает force-push; так изменения проходят контролируемый путь.'
+- question_id: q-devops-git-branching-senior-01
+  specialization_slug: devops
+  technology_slug: git
+  topic_slug: branching
+  level: senior
+  version: 1
+  statement: Как trunk-based development влияет на релизы и какие практики нужны, чтобы не ломать main?
+  reference_answer: При trunk-based разработке изменения часто и небольшими порциями попадают в main, а релиз отделяется тегом или feature flag. Это уменьшает долгоживущие ветки и конфликты, но требует сильного CI, быстрых проверок и возможности отката. Без автоматизации частая интеграция повышает риск нестабильного main.
+  accepted_alternatives:
+  - Trunk-based сливает часто в main и релизит тегом/flags; нужны сильный CI и откат, иначе main нестабилен.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Trunk-based сливает часто в main и релизит тегом/flags; нужны сильный CI и откат, иначе main нестабилен.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про частые слияния, но не про требования. Не хватает: Trunk-based сливает часто в main и релизит тегом/flags; нужны сильный CI и откат, иначе main нестабилен.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Trunk-based сливает часто в main и релизит тегом/flags; нужны сильный CI и откат, иначе main нестабилен.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Trunk-based сливает часто в main и релизит тегом/flags; нужны сильный CI и откат, иначе main нестабилен.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про частые слияния, но не про требования. Отсутствуют: Trunk-based сливает часто в main и релизит тегом/flags; нужны сильный CI и откат, иначе main нестабилен.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Trunk-based сливает часто в main и релизит тегом/flags; нужны сильный CI и откат, иначе main нестабилен.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: частота интеграции повышает требования к автоматической проверке и обратимости изменений.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про частые слияния, но не про требования. Не показано: частота интеграции повышает требования к автоматической проверке и обратимости изменений.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: частота интеграции повышает требования к автоматической проверке и обратимости изменений.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины trunk-based и feature flag отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (trunk-based и feature flag) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины trunk-based и feature flag.
+  sources:
+  - title: Trunk Based Development
+    url: https://trunkbaseddevelopment.com/
+    accessed: '2026-12-05'
+  - title: 'Martin Fowler: Patterns for Managing Source Code Branches'
+    url: https://martinfowler.com/articles/branching-patterns.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Trunk Based Development — Introduction, Short-Lived Feature Branches, Branch for release; Martin Fowler: Patterns for Managing Source Code Branches — Integration Frequency, Release Branch, Trunk-Based Development. Подтверждено: Trunk-based сливает часто в main и релизит тегом/flags; нужны сильный CI и откат, иначе main нестабилен.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают ветки, слияние, перебазирование, теги и восстановление истории. Проверенные разделы: Trunk Based Development — Introduction, Short-Lived Feature Branches, Branch for release; Martin Fowler: Patterns for Managing Source Code Branches — Integration Frequency, Release Branch, Trunk-Based Development. Подтверждаемый тезис: Trunk-based сливает часто в main и релизит тегом/flags; нужны сильный CI и откат, иначе main нестабилен.'
+- question_id: q-devops-git-branching-senior-02
+  specialization_slug: devops
+  technology_slug: git
+  topic_slug: branching
+  level: senior
+  version: 1
+  statement: Какие ссылки и объекты позволяют найти коммит после удаления ветки и когда восстановление уже невозможно?
+  reference_answer: Reflog показывает недавние перемещения HEAD и ссылок, поэтому по нему можно найти коммит удалённой ветки. Найденный hash используют для создания новой ветки. Восстановление возможно, пока запись не истекла и объект не удалён сборщиком мусора.
+  accepted_alternatives:
+  - По reflog находят hash удалённой ветки и создают её заново; старые записи и объекты могут исчезнуть.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: По reflog находят hash удалённой ветки и создают её заново; старые записи и объекты могут исчезнуть.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про reflog, но не про сроки. Не хватает: По reflog находят hash удалённой ветки и создают её заново; старые записи и объекты могут исчезнуть.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: По reflog находят hash удалённой ветки и создают её заново; старые записи и объекты могут исчезнуть.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: По reflog находят hash удалённой ветки и создают её заново; старые записи и объекты могут исчезнуть.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про reflog, но не про сроки. Отсутствуют: По reflog находят hash удалённой ветки и создают её заново; старые записи и объекты могут исчезнуть.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: По reflog находят hash удалённой ветки и создают её заново; старые записи и объекты могут исчезнуть.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: ссылка исчезает, но объект живёт, пока на него есть запись или другая ссылка.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про reflog, но не про сроки. Не показано: ссылка исчезает, но объект живёт, пока на него есть запись или другая ссылка.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: ссылка исчезает, но объект живёт, пока на него есть запись или другая ссылка.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины reflog и dangling commit отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (reflog и dangling commit) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины reflog и dangling commit.
+  sources:
+  - title: git-reflog documentation
+    url: https://git-scm.com/docs/git-reflog
+    accessed: '2026-12-05'
+  - title: 'Pro Git: Branches in a Nutshell'
+    url: https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-reflog documentation — DESCRIPTION — recovery; Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждено: По reflog находят hash удалённой ветки и создают её заново; старые записи и объекты могут исчезнуть.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают ветки, слияние, перебазирование, теги и восстановление истории. Проверенные разделы: git-reflog documentation — DESCRIPTION — recovery; Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждаемый тезис: По reflog находят hash удалённой ветки и создают её заново; старые записи и объекты могут исчезнуть.'
+- question_id: q-devops-git-branching-senior-03
+  specialization_slug: devops
+  technology_slug: git
+  topic_slug: branching
+  level: senior
+  version: 1
+  statement: Как автоматизировать выпуск из монорепозитория, чтобы теги и версии соответствовали изменённым пакетам?
+  reference_answer: Строят граф зависимостей пакетов и через affected-анализ определяют, какие проекты и задачи затронуты изменениями. Версии и теги создают только для затронутых пакетов, публикацию запускают после успешных проверок, а транзитивные зависимости учитывают при определении затронутости. В монорепозитории единица релиза — пакет, а не весь репозиторий.
+  accepted_alternatives:
+  - Определяют затронутые пакеты по графу, тегируют и публикуют только их; транзитивные зависимости тоже учитывают.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: предлагает тегировать весь монорепозиторий одной версией, не определяя затронутые пакеты и транзитивные зависимости. Полный ответ должен содержать: Определяют затронутые пакеты по графу, тегируют и публикуют только их; транзитивные зависимости тоже учитывают.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про теги, но не про граф зависимостей. Не хватает: Определяют затронутые пакеты по графу, тегируют и публикуют только их; транзитивные зависимости тоже учитывают.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Определяют затронутые пакеты по графу, тегируют и публикуют только их; транзитивные зависимости тоже учитывают.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Определяют затронутые пакеты по графу, тегируют и публикуют только их; транзитивные зависимости тоже учитывают.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про теги, но не про граф зависимостей. Отсутствуют: Определяют затронутые пакеты по графу, тегируют и публикуют только их; транзитивные зависимости тоже учитывают.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Определяют затронутые пакеты по графу, тегируют и публикуют только их; транзитивные зависимости тоже учитывают.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: в монорепозитории единица релиза — пакет, а не весь репозиторий.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про теги, но не про граф зависимостей. Не показано: в монорепозитории единица релиза — пакет, а не весь репозиторий.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: в монорепозитории единица релиза — пакет, а не весь репозиторий.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины monorepo и release automation отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (monorepo и release automation) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины monorepo и release automation.
+  sources:
+  - title: 'Nx: Manage Releases'
+    url: https://nx.dev/features/manage-releases
+    accessed: '2026-12-05'
+  - title: 'Nx: Run Only Tasks Affected by a PR'
+    url: https://nx.dev/ci/features/affected
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Nx: Manage Releases — What makes up a release, Version Projects Independently; Nx: Run Only Tasks Affected by a PR — How Nx selects affected tasks, affected base/head. Подтверждено: Определяют затронутые пакеты по графу, тегируют и публикуют только их; транзитивные зависимости тоже учитывают.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog описывают ветки, слияние, перебазирование, теги и восстановление истории. Проверенные разделы: Nx: Manage Releases — What makes up a release, Version Projects Independently; Nx: Run Only Tasks Affected by a PR — How Nx selects affected tasks, affected base/head. Подтверждаемый тезис: Определяют затронутые пакеты по графу, тегируют и публикуют только их; транзитивные зависимости тоже учитывают.'

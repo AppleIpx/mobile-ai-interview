@@ -1,0 +1,677 @@
+specialization_slug: devops
+technology_slug: linux
+topic_slug: processes-and-permissions
+topic_name: 'Linux: процессы и права'
+questions:
+- question_id: q-devops-linux-processes-and-permissions-junior-01
+  specialization_slug: devops
+  technology_slug: linux
+  topic_slug: processes-and-permissions
+  level: junior
+  version: 1
+  statement: Чем процесс отличается от потока в Linux и что общего у потоков одного процесса?
+  reference_answer: Процесс имеет собственное адресное пространство и ресурсы, а поток — единица выполнения внутри процесса. Потоки одного процесса разделяют память, открытые файлы и другие ресурсы, но имеют собственный стек и регистры. Поэтому падение одного потока может затронуть весь процесс.
+  accepted_alternatives:
+  - Процесс изолирован своим адресным пространством, потоки делят память и файлы внутри процесса; у каждого потока свой стек.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Процесс изолирован своим адресным пространством, потоки делят память и файлы внутри процесса; у каждого потока свой стек.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про потоки, но не про общие ресурсы. Не хватает: Процесс изолирован своим адресным пространством, потоки делят память и файлы внутри процесса; у каждого потока свой стек.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Процесс изолирован своим адресным пространством, потоки делят память и файлы внутри процесса; у каждого потока свой стек.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Процесс изолирован своим адресным пространством, потоки делят память и файлы внутри процесса; у каждого потока свой стек.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про потоки, но не про общие ресурсы. Отсутствуют: Процесс изолирован своим адресным пространством, потоки делят память и файлы внутри процесса; у каждого потока свой стек.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Процесс изолирован своим адресным пространством, потоки делят память и файлы внутри процесса; у каждого потока свой стек.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: ядро планирует потоки, но граница памяти и файлового состояния определяется процессом.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про потоки, но не про общие ресурсы. Не показано: ядро планирует потоки, но граница памяти и файлового состояния определяется процессом.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: ядро планирует потоки, но граница памяти и файлового состояния определяется процессом.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины process и thread отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (process и thread) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины process и thread.
+  sources:
+  - title: 'Linux man-pages: pthreads(7)'
+    url: https://man7.org/linux/man-pages/man7/pthreads.7.html
+    accessed: '2026-12-05'
+  - title: 'Linux man-pages: proc(5)'
+    url: https://man7.org/linux/man-pages/man5/proc.5.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Linux man-pages: pthreads(7) — DESCRIPTION — threads, shared memory and per-thread state; Linux man-pages: proc(5) — proc(5) — process information, limits, namespaces. Подтверждено: Процесс изолирован своим адресным пространством, потоки делят память и файлы внутри процесса; у каждого потока свой стек.'
+    note: ''
+  reviewer_evidence: 'man-pages описывают учётные данные процессов, /proc, сигналы и cgroups; эти механизмы лежат в основе прав и изоляции. Проверенные разделы: Linux man-pages: pthreads(7) — DESCRIPTION — threads, shared memory and per-thread state; Linux man-pages: proc(5) — proc(5) — process information, limits, namespaces. Подтверждаемый тезис: Процесс изолирован своим адресным пространством, потоки делят память и файлы внутри процесса; у каждого потока свой стек.'
+- question_id: q-devops-linux-processes-and-permissions-junior-02
+  specialization_slug: devops
+  technology_slug: linux
+  topic_slug: processes-and-permissions
+  level: junior
+  version: 1
+  statement: Что означают права `rwx` для владельца, группы и остальных и как их прочитать в `ls -l`?
+  reference_answer: Три набора по три бита задают чтение, запись и выполнение для владельца, группы и остальных. В `ls -l` первый символ обозначает тип файла, затем идут права владельца, группы и остальных. Для каталога `x` означает право прохода и доступа к содержимому, а `r` — чтение списка имён.
+  accepted_alternatives:
+  - rwx повторяются для user/group/other; у каталога x нужен для входа, r — для чтения списка.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: rwx повторяются для user/group/other; у каталога x нужен для входа, r — для чтения списка.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про три группы, но не про значение x у каталога. Не хватает: rwx повторяются для user/group/other; у каталога x нужен для входа, r — для чтения списка.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: rwx повторяются для user/group/other; у каталога x нужен для входа, r — для чтения списка.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: rwx повторяются для user/group/other; у каталога x нужен для входа, r — для чтения списка.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про три группы, но не про значение x у каталога. Отсутствуют: rwx повторяются для user/group/other; у каталога x нужен для входа, r — для чтения списка.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: rwx повторяются для user/group/other; у каталога x нужен для входа, r — для чтения списка.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: права проверяются по типу объекта и категории пользователя, а не только по наличию бита.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про три группы, но не про значение x у каталога. Не показано: права проверяются по типу объекта и категории пользователя, а не только по наличию бита.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: права проверяются по типу объекта и категории пользователя, а не только по наличию бита.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины rwx и permission bits отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (rwx и permission bits) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины rwx и permission bits.
+  sources:
+  - title: 'Linux man-pages: credentials(7)'
+    url: https://man7.org/linux/man-pages/man7/credentials.7.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Linux man-pages: credentials(7) — User and group IDs, capabilities, permission checks. Подтверждено: rwx повторяются для user/group/other; у каталога x нужен для входа, r — для чтения списка.'
+    note: ''
+  reviewer_evidence: 'man-pages описывают учётные данные процессов, /proc, сигналы и cgroups; эти механизмы лежат в основе прав и изоляции. Проверенные разделы: Linux man-pages: credentials(7) — User and group IDs, capabilities, permission checks. Подтверждаемый тезис: rwx повторяются для user/group/other; у каталога x нужен для входа, r — для чтения списка.'
+- question_id: q-devops-linux-processes-and-permissions-junior-03
+  specialization_slug: devops
+  technology_slug: linux
+  topic_slug: processes-and-permissions
+  level: junior
+  version: 1
+  statement: Чем SIGTERM отличается от SIGKILL и почему сначала принято отправлять SIGTERM?
+  reference_answer: 'SIGTERM сообщает процессу о необходимости завершиться и может быть обработан для корректной очистки. SIGKILL нельзя перехватить или проигнорировать: ядро немедленно завершает процесс. Поэтому сначала дают возможность graceful shutdown, а SIGKILL применяют как крайнюю меру.'
+  accepted_alternatives:
+  - SIGTERM можно обработать и закрыть ресурсы, SIGKILL убивает сразу без обработки; сначала отправляют TERM.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: SIGTERM можно обработать и закрыть ресурсы, SIGKILL убивает сразу без обработки; сначала отправляют TERM.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про жёсткое завершение, но не про очистку. Не хватает: SIGTERM можно обработать и закрыть ресурсы, SIGKILL убивает сразу без обработки; сначала отправляют TERM.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: SIGTERM можно обработать и закрыть ресурсы, SIGKILL убивает сразу без обработки; сначала отправляют TERM.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: SIGTERM можно обработать и закрыть ресурсы, SIGKILL убивает сразу без обработки; сначала отправляют TERM.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про жёсткое завершение, но не про очистку. Отсутствуют: SIGTERM можно обработать и закрыть ресурсы, SIGKILL убивает сразу без обработки; сначала отправляют TERM.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: SIGTERM можно обработать и закрыть ресурсы, SIGKILL убивает сразу без обработки; сначала отправляют TERM.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: управляемое завершение сохраняет инварианты, а принудительное — нет; причина в том, что SIGTERM сообщает процессу о необходимости завершиться и может быть обработан для корректной очистки.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про жёсткое завершение, но не про очистку. Не показано: управляемое завершение сохраняет инварианты, а принудительное — нет; причина в том, что SIGTERM сообщает процессу о необходимости завершиться и может быть обработан для корректной очистки.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: управляемое завершение сохраняет инварианты, а принудительное — нет; причина в том, что SIGTERM сообщает процессу о необходимости завершиться и может быть обработан для корректной очистки.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины SIGTERM и SIGKILL отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (SIGTERM и SIGKILL) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины SIGTERM и SIGKILL.
+  sources:
+  - title: 'Linux man-pages: signal(7)'
+    url: https://man7.org/linux/man-pages/man7/signal.7.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Linux man-pages: signal(7) — Signal dispositions, delivery and handlers. Подтверждено: SIGTERM можно обработать и закрыть ресурсы, SIGKILL убивает сразу без обработки; сначала отправляют TERM.'
+    note: ''
+  reviewer_evidence: 'man-pages описывают учётные данные процессов, /proc, сигналы и cgroups; эти механизмы лежат в основе прав и изоляции. Проверенные разделы: Linux man-pages: signal(7) — Signal dispositions, delivery and handlers. Подтверждаемый тезис: SIGTERM можно обработать и закрыть ресурсы, SIGKILL убивает сразу без обработки; сначала отправляют TERM.'
+- question_id: q-devops-linux-processes-and-permissions-middle-01
+  specialization_slug: devops
+  technology_slug: linux
+  topic_slug: processes-and-permissions
+  level: middle
+  version: 1
+  statement: Что такое zombie-процесс и почему он остаётся в таблице процессов, даже если уже завершился?
+  reference_answer: Zombie — завершившийся процесс, чей код выхода ещё не забрал родитель через `wait`. Ядро хранит минимальную запись, чтобы родитель мог узнать статус. Если родитель не вызывает wait, зомби накапливаются и занимают записи таблицы процессов.
+  accepted_alternatives:
+  - Процесс завершился, но родитель не прочитал статус; ядро держит запись, пока не будет wait.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Процесс завершился, но родитель не прочитал статус; ядро держит запись, пока не будет wait.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про завершение, но не про wait и статус. Не хватает: Процесс завершился, но родитель не прочитал статус; ядро держит запись, пока не будет wait.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Процесс завершился, но родитель не прочитал статус; ядро держит запись, пока не будет wait.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Процесс завершился, но родитель не прочитал статус; ядро держит запись, пока не будет wait.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про завершение, но не про wait и статус. Отсутствуют: Процесс завершился, но родитель не прочитал статус; ядро держит запись, пока не будет wait.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Процесс завершился, но родитель не прочитал статус; ядро держит запись, пока не будет wait.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: ядро хранит результат завершения, пока ответственная сторона его не заберёт.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про завершение, но не про wait и статус. Не показано: ядро хранит результат завершения, пока ответственная сторона его не заберёт.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: ядро хранит результат завершения, пока ответственная сторона его не заберёт.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины zombie и wait() отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (zombie и wait()) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины zombie и wait().
+  sources:
+  - title: 'Linux man-pages: proc(5)'
+    url: https://man7.org/linux/man-pages/man5/proc.5.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Linux man-pages: proc(5) — proc(5) — process information, limits, namespaces. Подтверждено: Процесс завершился, но родитель не прочитал статус; ядро держит запись, пока не будет wait.'
+    note: ''
+  reviewer_evidence: 'man-pages описывают учётные данные процессов, /proc, сигналы и cgroups; эти механизмы лежат в основе прав и изоляции. Проверенные разделы: Linux man-pages: proc(5) — proc(5) — process information, limits, namespaces. Подтверждаемый тезис: Процесс завершился, но родитель не прочитал статус; ядро держит запись, пока не будет wait.'
+- question_id: q-devops-linux-processes-and-permissions-middle-02
+  specialization_slug: devops
+  technology_slug: linux
+  topic_slug: processes-and-permissions
+  level: middle
+  version: 1
+  statement: Как umask влияет на права создаваемых файлов и каталогов?
+  reference_answer: umask — маска, которая вычитает биты из запрошенных прав при создании. Например, при запросе 666 для файла и umask 022 итог будет 644; для каталога базовые права обычно 777, итог 755. Значение действует на процесс и наследуется потомками, поэтому влияет на все создаваемые ими файлы.
+  accepted_alternatives:
+  - umask снимает биты с базовых прав создания; 022 убирает запись у группы и остальных.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: umask снимает биты с базовых прав создания; 022 убирает запись у группы и остальных.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про маску, но не про базовые права. Не хватает: umask снимает биты с базовых прав создания; 022 убирает запись у группы и остальных.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: umask снимает биты с базовых прав создания; 022 убирает запись у группы и остальных.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: umask снимает биты с базовых прав создания; 022 убирает запись у группы и остальных.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про маску, но не про базовые права. Отсутствуют: umask снимает биты с базовых прав создания; 022 убирает запись у группы и остальных.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: umask снимает биты с базовых прав создания; 022 убирает запись у группы и остальных.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: итоговые права — это запрос минус маска, поэтому настройка процесса определяет безопасные значения по умолчанию.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про маску, но не про базовые права. Не показано: итоговые права — это запрос минус маска, поэтому настройка процесса определяет безопасные значения по умолчанию.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: итоговые права — это запрос минус маска, поэтому настройка процесса определяет безопасные значения по умолчанию.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины umask и file mode отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (umask и file mode) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины umask и file mode.
+  sources:
+  - title: 'Linux man-pages: credentials(7)'
+    url: https://man7.org/linux/man-pages/man7/credentials.7.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Linux man-pages: credentials(7) — User and group IDs, capabilities, permission checks. Подтверждено: umask снимает биты с базовых прав создания; 022 убирает запись у группы и остальных.'
+    note: ''
+  reviewer_evidence: 'man-pages описывают учётные данные процессов, /proc, сигналы и cgroups; эти механизмы лежат в основе прав и изоляции. Проверенные разделы: Linux man-pages: credentials(7) — User and group IDs, capabilities, permission checks. Подтверждаемый тезис: umask снимает биты с базовых прав создания; 022 убирает запись у группы и остальных.'
+- question_id: q-devops-linux-processes-and-permissions-middle-03
+  specialization_slug: devops
+  technology_slug: linux
+  topic_slug: processes-and-permissions
+  level: middle
+  version: 1
+  statement: Как с помощью `ps`, `top` и `/proc` понять, какой процесс нагружает систему и чем он занят?
+  reference_answer: '`ps` даёт снимок процессов и их состояние, `top`/`htop` — динамику CPU и памяти. `/proc/<pid>` содержит командную строку, статус, открытые дескрипторы и лимиты. По сочетанию состояния, потребления и стека/логов можно отличить CPU-нагрузку от ожидания ввода-вывода.'
+  accepted_alternatives:
+  - ps показывает снимок, top — динамику, /proc — детали процесса; вместе видно, ест ли он CPU или ждёт.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: ps показывает снимок, top — динамику, /proc — детали процесса; вместе видно, ест ли он CPU или ждёт.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про top, но не про /proc и состояние. Не хватает: ps показывает снимок, top — динамику, /proc — детали процесса; вместе видно, ест ли он CPU или ждёт.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: ps показывает снимок, top — динамику, /proc — детали процесса; вместе видно, ест ли он CPU или ждёт.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: ps показывает снимок, top — динамику, /proc — детали процесса; вместе видно, ест ли он CPU или ждёт.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про top, но не про /proc и состояние. Отсутствуют: ps показывает снимок, top — динамику, /proc — детали процесса; вместе видно, ест ли он CPU или ждёт.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: ps показывает снимок, top — динамику, /proc — детали процесса; вместе видно, ест ли он CPU или ждёт.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: нагрузка процесса проявляется в разных подсистемах, поэтому одного CPU-показателя недостаточно.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про top, но не про /proc и состояние. Не показано: нагрузка процесса проявляется в разных подсистемах, поэтому одного CPU-показателя недостаточно.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: нагрузка процесса проявляется в разных подсистемах, поэтому одного CPU-показателя недостаточно.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины ps и /proc отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (ps и /proc) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины ps и /proc.
+  sources:
+  - title: 'Linux man-pages: proc(5)'
+    url: https://man7.org/linux/man-pages/man5/proc.5.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Linux man-pages: proc(5) — proc(5) — process information, limits, namespaces. Подтверждено: ps показывает снимок, top — динамику, /proc — детали процесса; вместе видно, ест ли он CPU или ждёт.'
+    note: ''
+  reviewer_evidence: 'man-pages описывают учётные данные процессов, /proc, сигналы и cgroups; эти механизмы лежат в основе прав и изоляции. Проверенные разделы: Linux man-pages: proc(5) — proc(5) — process information, limits, namespaces. Подтверждаемый тезис: ps показывает снимок, top — динамику, /proc — детали процесса; вместе видно, ест ли он CPU или ждёт.'
+- question_id: q-devops-linux-processes-and-permissions-senior-01
+  specialization_slug: devops
+  technology_slug: linux
+  topic_slug: processes-and-permissions
+  level: senior
+  version: 1
+  statement: Как namespaces и cgroups ограничивают процесс и чем изоляция отличается от лимитирования?
+  reference_answer: 'Namespaces меняют видимость ресурсов: PID, сеть, монтирования, пользователи. Cgroups учитывают и ограничивают потребление CPU, памяти и ввода-вывода. Первое создаёт иллюзию отдельной системы, второе не даёт выйти за квоты; для контейнера обычно нужны оба.'
+  accepted_alternatives:
+  - Namespaces изолируют представление, cgroups задают лимиты ресурсов; это разные механизмы.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Namespaces изолируют представление, cgroups задают лимиты ресурсов; это разные механизмы.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про изоляцию, но путает механизмы. Не хватает: Namespaces изолируют представление, cgroups задают лимиты ресурсов; это разные механизмы.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Namespaces изолируют представление, cgroups задают лимиты ресурсов; это разные механизмы.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Namespaces изолируют представление, cgroups задают лимиты ресурсов; это разные механизмы.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про изоляцию, но путает механизмы. Отсутствуют: Namespaces изолируют представление, cgroups задают лимиты ресурсов; это разные механизмы.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Namespaces изолируют представление, cgroups задают лимиты ресурсов; это разные механизмы.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: изоляция не ограничивает потребление, а лимит не скрывает ресурсы от процесса.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про изоляцию, но путает механизмы. Не показано: изоляция не ограничивает потребление, а лимит не скрывает ресурсы от процесса.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: изоляция не ограничивает потребление, а лимит не скрывает ресурсы от процесса.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины namespace и cgroup отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (namespace и cgroup) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины namespace и cgroup.
+  sources:
+  - title: 'Linux man-pages: namespaces(7)'
+    url: https://man7.org/linux/man-pages/man7/namespaces.7.html
+    accessed: '2026-12-05'
+  - title: 'Linux man-pages: cgroups(7)'
+    url: https://man7.org/linux/man-pages/man7/cgroups.7.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Linux man-pages: namespaces(7) — DESCRIPTION — namespace types and isolation; Linux man-pages: cgroups(7) — Control groups — hierarchy, resource limiting and accounting. Подтверждено: Namespaces изолируют представление, cgroups задают лимиты ресурсов; это разные механизмы.'
+    note: ''
+  reviewer_evidence: 'man-pages описывают учётные данные процессов, /proc, сигналы и cgroups; эти механизмы лежат в основе прав и изоляции. Проверенные разделы: Linux man-pages: namespaces(7) — DESCRIPTION — namespace types and isolation; Linux man-pages: cgroups(7) — Control groups — hierarchy, resource limiting and accounting. Подтверждаемый тезис: Namespaces изолируют представление, cgroups задают лимиты ресурсов; это разные механизмы.'
+- question_id: q-devops-linux-processes-and-permissions-senior-02
+  specialization_slug: devops
+  technology_slug: linux
+  topic_slug: processes-and-permissions
+  level: senior
+  version: 1
+  statement: Почему запуск от root опасен и как capabilities помогают выдать только необходимые привилегии?
+  reference_answer: Root обходит большинство проверок прав, поэтому компрометация процесса даёт широкий контроль над системой. Capabilities делят привилегии на отдельные возможности, например привязку к низкому порту или изменение владельца файла. Процессу выдают минимальный набор, а root внутри контейнера всё равно требует осторожности.
+  accepted_alternatives:
+  - Root имеет слишком много прав; capabilities позволяют выдать конкретную возможность без полного root.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Root имеет слишком много прав; capabilities позволяют выдать конкретную возможность без полного root.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про root, но не про granular capabilities. Не хватает: Root имеет слишком много прав; capabilities позволяют выдать конкретную возможность без полного root.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Root имеет слишком много прав; capabilities позволяют выдать конкретную возможность без полного root.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Root имеет слишком много прав; capabilities позволяют выдать конкретную возможность без полного root.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про root, но не про granular capabilities. Отсутствуют: Root имеет слишком много прав; capabilities позволяют выдать конкретную возможность без полного root.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Root имеет слишком много прав; capabilities позволяют выдать конкретную возможность без полного root.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: привилегия должна быть минимально достаточной для задачи, а не глобальной; причина в том, что Root обходит большинство проверок прав, поэтому компрометация процесса даёт широкий контроль над системой.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про root, но не про granular capabilities. Не показано: привилегия должна быть минимально достаточной для задачи, а не глобальной; причина в том, что Root обходит большинство проверок прав, поэтому компрометация процесса даёт широкий контроль над системой.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: привилегия должна быть минимально достаточной для задачи, а не глобальной; причина в том, что Root обходит большинство проверок прав, поэтому компрометация процесса даёт широкий контроль над системой.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины root и capability отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (root и capability) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины root и capability.
+  sources:
+  - title: 'Linux man-pages: credentials(7)'
+    url: https://man7.org/linux/man-pages/man7/credentials.7.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Linux man-pages: credentials(7) — User and group IDs, capabilities, permission checks. Подтверждено: Root имеет слишком много прав; capabilities позволяют выдать конкретную возможность без полного root.'
+    note: ''
+  reviewer_evidence: 'man-pages описывают учётные данные процессов, /proc, сигналы и cgroups; эти механизмы лежат в основе прав и изоляции. Проверенные разделы: Linux man-pages: credentials(7) — User and group IDs, capabilities, permission checks. Подтверждаемый тезис: Root имеет слишком много прав; capabilities позволяют выдать конкретную возможность без полного root.'
+- question_id: q-devops-linux-processes-and-permissions-senior-03
+  specialization_slug: devops
+  technology_slug: linux
+  topic_slug: processes-and-permissions
+  level: senior
+  version: 1
+  statement: Что означает высокий load average и как отличить нехватку CPU от процессов в непрерываемом ожидании?
+  reference_answer: Load average учитывает процессы в состоянии выполнения и в непрерываемом сне, например ожидающие диск. Поэтому высокий load может означать не только перегрузку CPU, но и медленный ввод-вывод. Нужно смотреть на число runnable, `%iowait`, очереди и состояние процессов, а не только на одно число.
+  accepted_alternatives:
+  - Load включает runnable и uninterruptible; высокий load при низком CPU часто указывает на I/O.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Load включает runnable и uninterruptible; высокий load при низком CPU часто указывает на I/O.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про очередь, но не про непрерываемое ожидание. Не хватает: Load включает runnable и uninterruptible; высокий load при низком CPU часто указывает на I/O.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Load включает runnable и uninterruptible; высокий load при низком CPU часто указывает на I/O.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Load включает runnable и uninterruptible; высокий load при низком CPU часто указывает на I/O.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про очередь, но не про непрерываемое ожидание. Отсутствуют: Load включает runnable и uninterruptible; высокий load при низком CPU часто указывает на I/O.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Load включает runnable и uninterruptible; высокий load при низком CPU часто указывает на I/O.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: load — сумма разных состояний, поэтому интерпретация требует разложения по причинам.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про очередь, но не про непрерываемое ожидание. Не показано: load — сумма разных состояний, поэтому интерпретация требует разложения по причинам.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: load — сумма разных состояний, поэтому интерпретация требует разложения по причинам.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины load average и iowait отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (load average и iowait) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины load average и iowait.
+  sources:
+  - title: 'Linux man-pages: proc(5)'
+    url: https://man7.org/linux/man-pages/man5/proc.5.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Linux man-pages: proc(5) — proc(5) — process information, limits, namespaces. Подтверждено: Load включает runnable и uninterruptible; высокий load при низком CPU часто указывает на I/O.'
+    note: ''
+  reviewer_evidence: 'man-pages описывают учётные данные процессов, /proc, сигналы и cgroups; эти механизмы лежат в основе прав и изоляции. Проверенные разделы: Linux man-pages: proc(5) — proc(5) — process information, limits, namespaces. Подтверждаемый тезис: Load включает runnable и uninterruptible; высокий load при низком CPU часто указывает на I/O.'

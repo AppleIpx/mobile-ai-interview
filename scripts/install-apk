@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Установка продуктового APK только на проектный AVD aiinterview-p0.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/common.sh
+. "$SCRIPT_DIR/lib/common.sh"
+
+P0_DIR="$ROOT_DIR/experiments/p0"
+ANDROID_HOME="${ANDROID_HOME:-$P0_DIR/android-sdk}"
+ADB_BIN="${ADB_BIN:-$ANDROID_HOME/platform-tools/adb}"
+SERIAL="${AIINTERVIEW_EMULATOR_SERIAL:-emulator-5556}"
+AVD_NAME="${AIINTERVIEW_AVD_NAME:-aiinterview-p0}"
+BUNDLE_ID="dev.redcollar.aiinterview"
+ARTIFACT_DIR="$ROOT_DIR/experiments/p6/artifacts/apk"
+LOG_DIR="$ROOT_DIR/experiments/p6/artifacts/logs"
+SCREEN_DIR="$ROOT_DIR/experiments/p6/artifacts/screenshots"
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+LOG_FILE="$LOG_DIR/install-apk-$STAMP.log"
+
+APK="${1:-}"
+if [ -z "$APK" ]; then
+    APK="$(find "$ARTIFACT_DIR" -maxdepth 1 -name "*.apk" -print 2>/dev/null | sort | tail -1 || true)"
+fi
+[ -n "$APK" ] && [ -f "$APK" ] || die "APK не найден; сначала выполните ./scripts/build-apk"
+[ -x "$ADB_BIN" ] || die "не найден adb: $ADB_BIN"
+
+mkdir -p "$LOG_DIR" "$SCREEN_DIR"
+exec > >(tee -a "$LOG_FILE") 2>&1
+log "install-apk: $APK serial=$SERIAL"
+
+"$SCRIPT_DIR/preflight" --light
+
+if ! "$ADB_BIN" devices | awk 'NR>1 {print $1, $2}' | grep -q "^$SERIAL device$"; then
+    die "устройство $SERIAL не готово; запустите ./scripts/emulator start"
+fi
+
+QEMU_FLAG="$("$ADB_BIN" -s "$SERIAL" shell getprop ro.kernel.qemu 2>/dev/null | tr -d '\r' | head -1 || true)"
+ACTUAL_AVD="$("$ADB_BIN" -s "$SERIAL" shell getprop ro.boot.qemu.avd_name 2>/dev/null | tr -d '\r' | head -1 || true)"
+if [ -z "$ACTUAL_AVD" ]; then
+    ACTUAL_AVD="$("$ADB_BIN" -s "$SERIAL" emu avd name 2>/dev/null | tr -d '\r' | head -1 || true)"
+fi
+if [ "$QEMU_FLAG" != "1" ] || [ "$ACTUAL_AVD" != "$AVD_NAME" ]; then
+    die "serial $SERIAL не является проектным AVD $AVD_NAME (qemu=${QEMU_FLAG:-?}, avd=${ACTUAL_AVD:-unknown}); чужие устройства не трогаем"
+fi
+log "подтверждён проектный AVD: $ACTUAL_AVD"
+
+"$ADB_BIN" -s "$SERIAL" install -r "$APK"
+
+PACKAGE_PATH="$("$ADB_BIN" -s "$SERIAL" shell pm path "$BUNDLE_ID" 2>/dev/null | tr -d '\r' || true)"
+[ -n "$PACKAGE_PATH" ] || die "пакет $BUNDLE_ID не установлен"
+
+"$ADB_BIN" -s "$SERIAL" shell dumpsys package "$BUNDLE_ID" >"$ARTIFACT_DIR/package-dumpsys.txt" 2>&1 || true
+"$ADB_BIN" -s "$SERIAL" shell cmd package resolve-activity --brief "$BUNDLE_ID" \
+    >"$ARTIFACT_DIR/resolve-activity.txt" 2>&1 || true
+"$ADB_BIN" -s "$SERIAL" shell dumpsys package "$BUNDLE_ID" | grep -E "RECORD_AUDIO|MODIFY_AUDIO_SETTINGS|INTERNET" \
+    >"$ARTIFACT_DIR/permissions.txt" 2>&1 || true
+
+ACTIVITY="$("$ADB_BIN" -s "$SERIAL" shell cmd package resolve-activity --brief "$BUNDLE_ID" 2>/dev/null | tr -d '\r' | tail -1)"
+[ -n "$ACTIVITY" ] || die "не удалось определить activity"
+log "activity=$ACTIVITY"
+"$ADB_BIN" -s "$SERIAL" shell am start -W -n "$ACTIVITY"
+
+sleep 5
+SCREENSHOT="$SCREEN_DIR/launch-${BUNDLE_ID}-${STAMP}.png"
+"$ADB_BIN" -s "$SERIAL" exec-out screencap -p >"$SCREENSHOT" || true
+log "screenshot=$SCREENSHOT"
+
+log "package=$PACKAGE_PATH"
+log "permissions:"
+cat "$ARTIFACT_DIR/permissions.txt" || true
+log "RESULT: PASS"

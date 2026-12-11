@@ -1,0 +1,698 @@
+specialization_slug: frontend
+technology_slug: build
+topic_slug: modules-and-bundlers
+topic_name: 'Сборка: модули и бандлеры'
+questions:
+- question_id: q-frontend-build-modules-and-bundlers-junior-01
+  specialization_slug: frontend
+  technology_slug: build
+  topic_slug: modules-and-bundlers
+  level: junior
+  version: 1
+  statement: Чем ES-модуль отличается от обычного скрипта и что делают `import` и `export`?
+  reference_answer: ES-модуль имеет собственную область видимости и явно экспортирует значения через `export`. Другой модуль импортирует их через `import`, и зависимости разрешаются до выполнения. Обычный script без модуля делит глобальную область, поэтому имена могут конфликтовать.
+  accepted_alternatives:
+  - Модуль изолирует переменные и связывает файлы через import/export; обычный скрипт работает в общей глобальной области.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Модуль изолирует переменные и связывает файлы через import/export; обычный скрипт работает в общей глобальной области.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про импорт, но не про изоляцию области видимости. Не хватает: Модуль изолирует переменные и связывает файлы через import/export; обычный скрипт работает в общей глобальной области.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Модуль изолирует переменные и связывает файлы через import/export; обычный скрипт работает в общей глобальной области.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Модуль изолирует переменные и связывает файлы через import/export; обычный скрипт работает в общей глобальной области.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про импорт, но не про изоляцию области видимости. Отсутствуют: Модуль изолирует переменные и связывает файлы через import/export; обычный скрипт работает в общей глобальной области.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Модуль изолирует переменные и связывает файлы через import/export; обычный скрипт работает в общей глобальной области.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: модуль — единица с явным интерфейсом, поэтому зависимости видны до выполнения.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про импорт, но не про изоляцию области видимости. Не показано: модуль — единица с явным интерфейсом, поэтому зависимости видны до выполнения.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: модуль — единица с явным интерфейсом, поэтому зависимости видны до выполнения.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины ES module и import отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (ES module и import) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины ES module и import.
+  sources:
+  - title: 'webpack: Modules'
+    url: https://webpack.js.org/concepts/modules/
+    accessed: '2026-12-05'
+  - title: 'Vite: Features'
+    url: https://vite.dev/guide/features
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждено: Модуль изолирует переменные и связывает файлы через import/export; обычный скрипт работает в общей глобальной области.'
+    note: ''
+  reviewer_evidence: 'webpack и Vite описывают модули, граф зависимостей, code splitting, tree shaking, source maps, HMR и production-сборку. Проверенные разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждаемый тезис: Модуль изолирует переменные и связывает файлы через import/export; обычный скрипт работает в общей глобальной области.'
+- question_id: q-frontend-build-modules-and-bundlers-junior-02
+  specialization_slug: frontend
+  technology_slug: build
+  topic_slug: modules-and-bundlers
+  level: junior
+  version: 1
+  statement: Зачем нужен бандлер, если браузер умеет загружать JavaScript-файлы сам?
+  reference_answer: 'Бандлер разрешает граф зависимостей, преобразует модули и собирает их в файлы, удобные для браузера. Он также применяет оптимизации: минификацию, замену переменных окружения и разбиение на чанки. Без сборки пришлось бы вручную управлять порядком загрузки и поддерживать совместимость.'
+  accepted_alternatives:
+  - Бандлер собирает модули по зависимостям и оптимизирует результат; браузерная загрузка сама по себе не решает порядок и размер.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Бандлер собирает модули по зависимостям и оптимизирует результат; браузерная загрузка сама по себе не решает порядок и размер.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про объединение файлов, но не про граф и оптимизации. Не хватает: Бандлер собирает модули по зависимостям и оптимизирует результат; браузерная загрузка сама по себе не решает порядок и размер.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Бандлер собирает модули по зависимостям и оптимизирует результат; браузерная загрузка сама по себе не решает порядок и размер.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Бандлер собирает модули по зависимостям и оптимизирует результат; браузерная загрузка сама по себе не решает порядок и размер.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про объединение файлов, но не про граф и оптимизации. Отсутствуют: Бандлер собирает модули по зависимостям и оптимизирует результат; браузерная загрузка сама по себе не решает порядок и размер.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Бандлер собирает модули по зависимостям и оптимизирует результат; браузерная загрузка сама по себе не решает порядок и размер.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: исходные модули описывают граф, а бандлер преобразует его в артефакты под ограничения браузера.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про объединение файлов, но не про граф и оптимизации. Не показано: исходные модули описывают граф, а бандлер преобразует его в артефакты под ограничения браузера.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: исходные модули описывают граф, а бандлер преобразует его в артефакты под ограничения браузера.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины bundle и dependency graph отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (bundle и dependency graph) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины bundle и dependency graph.
+  sources:
+  - title: 'webpack: Modules'
+    url: https://webpack.js.org/concepts/modules/
+    accessed: '2026-12-05'
+  - title: 'Vite: Features'
+    url: https://vite.dev/guide/features
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждено: Бандлер собирает модули по зависимостям и оптимизирует результат; браузерная загрузка сама по себе не решает порядок и размер.'
+    note: ''
+  reviewer_evidence: 'webpack и Vite описывают модули, граф зависимостей, code splitting, tree shaking, source maps, HMR и production-сборку. Проверенные разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждаемый тезис: Бандлер собирает модули по зависимостям и оптимизирует результат; браузерная загрузка сама по себе не решает порядок и размер.'
+- question_id: q-frontend-build-modules-and-bundlers-junior-03
+  specialization_slug: frontend
+  technology_slug: build
+  topic_slug: modules-and-bundlers
+  level: junior
+  version: 1
+  statement: Чем development-сборка отличается от production-сборки и почему их нельзя путать?
+  reference_answer: 'Development-сборка оптимизирована для скорости и отладки: сохраняет читаемый код, source maps и быстрый перезапуск. Production-сборка минифицирует код, удаляет отладочные ветки и оптимизирует размер. Если отдать пользователю development-сборку, страница будет больше и медленнее, а отладочные детали могут раскрыть лишнее.'
+  accepted_alternatives:
+  - Dev-режим удобен для разработки и source maps, production минифицирует и оптимизирует; перепутывание ухудшает скорость и может раскрыть внутренности.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Dev-режим удобен для разработки и source maps, production минифицирует и оптимизирует; перепутывание ухудшает скорость и может раскрыть внутренности.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про минификацию, но не про отладочные ветки. Не хватает: Dev-режим удобен для разработки и source maps, production минифицирует и оптимизирует; перепутывание ухудшает скорость и может раскрыть внутренности.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Dev-режим удобен для разработки и source maps, production минифицирует и оптимизирует; перепутывание ухудшает скорость и может раскрыть внутренности.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Dev-режим удобен для разработки и source maps, production минифицирует и оптимизирует; перепутывание ухудшает скорость и может раскрыть внутренности.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про минификацию, но не про отладочные ветки. Отсутствуют: Dev-режим удобен для разработки и source maps, production минифицирует и оптимизирует; перепутывание ухудшает скорость и может раскрыть внутренности.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Dev-режим удобен для разработки и source maps, production минифицирует и оптимизирует; перепутывание ухудшает скорость и может раскрыть внутренности.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: режим сборки меняет компромисс между скоростью разработки и стоимостью доставки пользователю.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про минификацию, но не про отладочные ветки. Не показано: режим сборки меняет компромисс между скоростью разработки и стоимостью доставки пользователю.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: режим сборки меняет компромисс между скоростью разработки и стоимостью доставки пользователю.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины development build и production build отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (development build и production build) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины development build и production build.
+  sources:
+  - title: 'Vite: Features'
+    url: https://vite.dev/guide/features
+    accessed: '2026-12-05'
+  - title: 'webpack: Modules'
+    url: https://webpack.js.org/concepts/modules/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Vite: Features — Features — dev server, HMR, production build; webpack: Modules — Modules — dependency graph, loaders, resolution. Подтверждено: Dev-режим удобен для разработки и source maps, production минифицирует и оптимизирует; перепутывание ухудшает скорость и может раскрыть внутренности.'
+    note: ''
+  reviewer_evidence: 'webpack и Vite описывают модули, граф зависимостей, code splitting, tree shaking, source maps, HMR и production-сборку. Проверенные разделы: Vite: Features — Features — dev server, HMR, production build; webpack: Modules — Modules — dependency graph, loaders, resolution. Подтверждаемый тезис: Dev-режим удобен для разработки и source maps, production минифицирует и оптимизирует; перепутывание ухудшает скорость и может раскрыть внутренности.'
+- question_id: q-frontend-build-modules-and-bundlers-middle-01
+  specialization_slug: frontend
+  technology_slug: build
+  topic_slug: modules-and-bundlers
+  level: middle
+  version: 1
+  statement: Как работает code splitting через динамический `import()` и что он даёт пользователю?
+  reference_answer: Динамический `import()` создаёт отдельный чанк, который загружается по требованию, а не вместе с основным бандлом. Это уменьшает начальный размер и ускоряет первую загрузку, но добавляет сетевой запрос при переходе. Поэтому тяжёлые экраны и редко используемые функции выносят в отдельные чанки, а критичный путь оставляют в основном.
+  accepted_alternatives:
+  - Динамический import выделяет ленивый чанк; начальная загрузка меньше, но появляется дополнительная задержка при открытии.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Динамический import выделяет ленивый чанк; начальная загрузка меньше, но появляется дополнительная задержка при открытии.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про уменьшение бандла, но не про цену запроса. Не хватает: Динамический import выделяет ленивый чанк; начальная загрузка меньше, но появляется дополнительная задержка при открытии.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Динамический import выделяет ленивый чанк; начальная загрузка меньше, но появляется дополнительная задержка при открытии.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Динамический import выделяет ленивый чанк; начальная загрузка меньше, но появляется дополнительная задержка при открытии.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про уменьшение бандла, но не про цену запроса. Отсутствуют: Динамический import выделяет ленивый чанк; начальная загрузка меньше, но появляется дополнительная задержка при открытии.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Динамический import выделяет ленивый чанк; начальная загрузка меньше, но появляется дополнительная задержка при открытии.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: разбиение переносит стоимость загрузки с первого экрана на момент фактического использования; причина в том, что Поэтому тяжёлые экраны и редко используемые функции выносят в отдельные чанки, а критичный путь оставляют в основном.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про уменьшение бандла, но не про цену запроса. Не показано: разбиение переносит стоимость загрузки с первого экрана на момент фактического использования; причина в том, что Поэтому тяжёлые экраны и редко используемые функции выносят в отдельные чанки, а критичный путь оставляют в основном.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: разбиение переносит стоимость загрузки с первого экрана на момент фактического использования; причина в том, что Поэтому тяжёлые экраны и редко используемые функции выносят в отдельные чанки, а критичный путь оставляют в основном.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины code splitting и dynamic import отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (code splitting и dynamic import) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины code splitting и dynamic import.
+  sources:
+  - title: 'webpack: Modules'
+    url: https://webpack.js.org/concepts/modules/
+    accessed: '2026-12-05'
+  - title: 'Vite: Features'
+    url: https://vite.dev/guide/features
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждено: Динамический import выделяет ленивый чанк; начальная загрузка меньше, но появляется дополнительная задержка при открытии.'
+    note: ''
+  reviewer_evidence: 'webpack и Vite описывают модули, граф зависимостей, code splitting, tree shaking, source maps, HMR и production-сборку. Проверенные разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждаемый тезис: Динамический import выделяет ленивый чанк; начальная загрузка меньше, но появляется дополнительная задержка при открытии.'
+- question_id: q-frontend-build-modules-and-bundlers-middle-02
+  specialization_slug: frontend
+  technology_slug: build
+  topic_slug: modules-and-bundlers
+  level: middle
+  version: 1
+  statement: Что такое tree shaking и какие условия нужны, чтобы неиспользуемый код действительно удалялся?
+  reference_answer: Tree shaking удаляет экспорты, которые никто не импортирует, опираясь на статическую структуру ES-модулей. Нужны модульный формат, отсутствие побочных эффектов у модуля или корректная пометка `sideEffects`, а также production-режим. Динамические обращения и общие побочные эффекты мешают доказать безопасность удаления.
+  accepted_alternatives:
+  - Удаление неиспользуемых экспортов работает на ESM и при корректной информации о side effects; динамика и побочные эффекты ограничивают анализ.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Удаление неиспользуемых экспортов работает на ESM и при корректной информации о side effects; динамика и побочные эффекты ограничивают анализ.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про удаление, но не про side effects. Не хватает: Удаление неиспользуемых экспортов работает на ESM и при корректной информации о side effects; динамика и побочные эффекты ограничивают анализ.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Удаление неиспользуемых экспортов работает на ESM и при корректной информации о side effects; динамика и побочные эффекты ограничивают анализ.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Удаление неиспользуемых экспортов работает на ESM и при корректной информации о side effects; динамика и побочные эффекты ограничивают анализ.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про удаление, но не про side effects. Отсутствуют: Удаление неиспользуемых экспортов работает на ESM и при корректной информации о side effects; динамика и побочные эффекты ограничивают анализ.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Удаление неиспользуемых экспортов работает на ESM и при корректной информации о side effects; динамика и побочные эффекты ограничивают анализ.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: сборщик может удалить код, только если докажет, что его выполнение не наблюдается; причина в том, что Нужны модульный формат, отсутствие побочных эффектов у модуля или корректная пометка `sideEffects`, а также production-режим.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про удаление, но не про side effects. Не показано: сборщик может удалить код, только если докажет, что его выполнение не наблюдается; причина в том, что Нужны модульный формат, отсутствие побочных эффектов у модуля или корректная пометка `sideEffects`, а также production-режим.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: сборщик может удалить код, только если докажет, что его выполнение не наблюдается; причина в том, что Нужны модульный формат, отсутствие побочных эффектов у модуля или корректная пометка `sideEffects`, а также production-режим.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины tree shaking и side effects отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (tree shaking и side effects) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины tree shaking и side effects.
+  sources:
+  - title: 'webpack: Modules'
+    url: https://webpack.js.org/concepts/modules/
+    accessed: '2026-12-05'
+  - title: 'Vite: Features'
+    url: https://vite.dev/guide/features
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждено: Удаление неиспользуемых экспортов работает на ESM и при корректной информации о side effects; динамика и побочные эффекты ограничивают анализ.'
+    note: ''
+  reviewer_evidence: 'webpack и Vite описывают модули, граф зависимостей, code splitting, tree shaking, source maps, HMR и production-сборку. Проверенные разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждаемый тезис: Удаление неиспользуемых экспортов работает на ESM и при корректной информации о side effects; динамика и побочные эффекты ограничивают анализ.'
+- question_id: q-frontend-build-modules-and-bundlers-middle-03
+  specialization_slug: frontend
+  technology_slug: build
+  topic_slug: modules-and-bundlers
+  level: middle
+  version: 1
+  statement: Зачем нужны source maps и почему их публикация в production требует решения?
+  reference_answer: Source map связывает минифицированный код с исходными файлами, упрощая отладку и разбор стектрейсов. В production карта может раскрывать исходный код и структуру проекта, поэтому её либо не публикуют, либо ограничивают доступ и загружают отдельно. Отсутствие карт усложняет диагностику, а бесконтрольная публикация — риск.
+  accepted_alternatives:
+  - Source maps восстанавливают исходные имена и строки для отладки; в production их скрывают или защищают, иначе раскрывается код.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Source maps восстанавливают исходные имена и строки для отладки; в production их скрывают или защищают, иначе раскрывается код.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про отладку, но не про риск раскрытия. Не хватает: Source maps восстанавливают исходные имена и строки для отладки; в production их скрывают или защищают, иначе раскрывается код.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Source maps восстанавливают исходные имена и строки для отладки; в production их скрывают или защищают, иначе раскрывается код.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Source maps восстанавливают исходные имена и строки для отладки; в production их скрывают или защищают, иначе раскрывается код.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про отладку, но не про риск раскрытия. Отсутствуют: Source maps восстанавливают исходные имена и строки для отладки; в production их скрывают или защищают, иначе раскрывается код.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Source maps восстанавливают исходные имена и строки для отладки; в production их скрывают или защищают, иначе раскрывается код.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: карта содержит соответствие с исходником, поэтому её доступность равна раскрытию исходного кода.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про отладку, но не про риск раскрытия. Не показано: карта содержит соответствие с исходником, поэтому её доступность равна раскрытию исходного кода.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: карта содержит соответствие с исходником, поэтому её доступность равна раскрытию исходного кода.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины source map и stack trace отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (source map и stack trace) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины source map и stack trace.
+  sources:
+  - title: 'webpack: Modules'
+    url: https://webpack.js.org/concepts/modules/
+    accessed: '2026-12-05'
+  - title: 'Vite: Features'
+    url: https://vite.dev/guide/features
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждено: Source maps восстанавливают исходные имена и строки для отладки; в production их скрывают или защищают, иначе раскрывается код.'
+    note: ''
+  reviewer_evidence: 'webpack и Vite описывают модули, граф зависимостей, code splitting, tree shaking, source maps, HMR и production-сборку. Проверенные разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждаемый тезис: Source maps восстанавливают исходные имена и строки для отладки; в production их скрывают или защищают, иначе раскрывается код.'
+- question_id: q-frontend-build-modules-and-bundlers-senior-01
+  specialization_slug: frontend
+  technology_slug: build
+  topic_slug: modules-and-bundlers
+  level: senior
+  version: 1
+  statement: Как ESM и CommonJS взаимодействуют в сборке и почему `require` внутри ESM требует особого подхода?
+  reference_answer: ESM использует статические `import`/`export`, а CommonJS — динамический `require` и `module.exports`. Сборщик может преобразовать CJS в совместимый вид, но нативный ESM не поддерживает `require` как обычную функцию. Для динамической загрузки в ESM используют `import()`, а совместимость проверяют на целевом окружении.
+  accepted_alternatives:
+  - ESM статичен, CJS динамичен; бандлер умеет смешивать, но в нативном ESM require недоступен, поэтому применяют import() или interop.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: ESM статичен, CJS динамичен; бандлер умеет смешивать, но в нативном ESM require недоступен, поэтому применяют import() или interop.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про форматы, но не про ограничение require. Не хватает: ESM статичен, CJS динамичен; бандлер умеет смешивать, но в нативном ESM require недоступен, поэтому применяют import() или interop.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: ESM статичен, CJS динамичен; бандлер умеет смешивать, но в нативном ESM require недоступен, поэтому применяют import() или interop.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: ESM статичен, CJS динамичен; бандлер умеет смешивать, но в нативном ESM require недоступен, поэтому применяют import() или interop.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про форматы, но не про ограничение require. Отсутствуют: ESM статичен, CJS динамичен; бандлер умеет смешивать, но в нативном ESM require недоступен, поэтому применяют import() или interop.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: ESM статичен, CJS динамичен; бандлер умеет смешивать, но в нативном ESM require недоступен, поэтому применяют import() или interop.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: формат модуля определяет, когда и как разрешаются зависимости, поэтому межформатный импорт требует преобразования.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про форматы, но не про ограничение require. Не показано: формат модуля определяет, когда и как разрешаются зависимости, поэтому межформатный импорт требует преобразования.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: формат модуля определяет, когда и как разрешаются зависимости, поэтому межформатный импорт требует преобразования.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины ESM и CommonJS отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (ESM и CommonJS) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины ESM и CommonJS.
+  sources:
+  - title: 'webpack: Modules'
+    url: https://webpack.js.org/concepts/modules/
+    accessed: '2026-12-05'
+  - title: 'Vite: Features'
+    url: https://vite.dev/guide/features
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждено: ESM статичен, CJS динамичен; бандлер умеет смешивать, но в нативном ESM require недоступен, поэтому применяют import() или interop.'
+    note: ''
+  reviewer_evidence: 'webpack и Vite описывают модули, граф зависимостей, code splitting, tree shaking, source maps, HMR и production-сборку. Проверенные разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждаемый тезис: ESM статичен, CJS динамичен; бандлер умеет смешивать, но в нативном ESM require недоступен, поэтому применяют import() или interop.'
+- question_id: q-frontend-build-modules-and-bundlers-senior-02
+  specialization_slug: frontend
+  technology_slug: build
+  topic_slug: modules-and-bundlers
+  level: senior
+  version: 1
+  statement: Как content hash в именах файлов обеспечивает долговременное кеширование и почему нельзя хешировать по имени файла?
+  reference_answer: Content hash вычисляется из содержимого артефакта, поэтому при изменении кода имя меняется и браузер загружает новый файл. Пока содержимое не изменилось, имя стабильно и файл можно кешировать надолго. Хеш по имени исходного файла не отражает изменения зависимостей и может оставить у клиента старую версию.
+  accepted_alternatives:
+  - Хеш от содержимого меняет URL при изменении; стабильный URL кешируется надолго, а хеш от имени не гарантирует свежесть.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Хеш от содержимого меняет URL при изменении; стабильный URL кешируется надолго, а хеш от имени не гарантирует свежесть.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про кеш, но не про зависимость от содержимого. Не хватает: Хеш от содержимого меняет URL при изменении; стабильный URL кешируется надолго, а хеш от имени не гарантирует свежесть.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Хеш от содержимого меняет URL при изменении; стабильный URL кешируется надолго, а хеш от имени не гарантирует свежесть.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Хеш от содержимого меняет URL при изменении; стабильный URL кешируется надолго, а хеш от имени не гарантирует свежесть.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про кеш, но не про зависимость от содержимого. Отсутствуют: Хеш от содержимого меняет URL при изменении; стабильный URL кешируется надолго, а хеш от имени не гарантирует свежесть.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Хеш от содержимого меняет URL при изменении; стабильный URL кешируется надолго, а хеш от имени не гарантирует свежесть.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: URL — ключ кеша, поэтому для инвалидации нужно менять URL при изменении байтов.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про кеш, но не про зависимость от содержимого. Не показано: URL — ключ кеша, поэтому для инвалидации нужно менять URL при изменении байтов.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: URL — ключ кеша, поэтому для инвалидации нужно менять URL при изменении байтов.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины content hash и cache invalidation отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (content hash и cache invalidation) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины content hash и cache invalidation.
+  sources:
+  - title: 'webpack: Modules'
+    url: https://webpack.js.org/concepts/modules/
+    accessed: '2026-12-05'
+  - title: 'Vite: Features'
+    url: https://vite.dev/guide/features
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждено: Хеш от содержимого меняет URL при изменении; стабильный URL кешируется надолго, а хеш от имени не гарантирует свежесть.'
+    note: ''
+  reviewer_evidence: 'webpack и Vite описывают модули, граф зависимостей, code splitting, tree shaking, source maps, HMR и production-сборку. Проверенные разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждаемый тезис: Хеш от содержимого меняет URL при изменении; стабильный URL кешируется надолго, а хеш от имени не гарантирует свежесть.'
+- question_id: q-frontend-build-modules-and-bundlers-senior-03
+  specialization_slug: frontend
+  technology_slug: build
+  topic_slug: modules-and-bundlers
+  level: senior
+  version: 1
+  statement: Как размер и количество чанков влияют на загрузку и какие компромиссы приходится выбирать при разбиении?
+  reference_answer: Много мелких чанков уменьшает начальный объём, но увеличивает число запросов и накладные расходы на соединение. Один большой бандл проще доставить, но заставляет загружать неиспользуемый код и ухудшает кеширование частей. Разбиение выбирают по критичности, частоте изменений и общим зависимостям, измеряя реальные метрики.
+  accepted_alternatives:
+  - Мелкие чанки экономят начальную загрузку, но добавляют запросы; крупные проще, но хуже кешируются и тянут лишнее — нужен баланс.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Мелкие чанки экономят начальную загрузку, но добавляют запросы; крупные проще, но хуже кешируются и тянут лишнее — нужен баланс.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про размер, но не про число запросов и кеш. Не хватает: Мелкие чанки экономят начальную загрузку, но добавляют запросы; крупные проще, но хуже кешируются и тянут лишнее — нужен баланс.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Мелкие чанки экономят начальную загрузку, но добавляют запросы; крупные проще, но хуже кешируются и тянут лишнее — нужен баланс.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Мелкие чанки экономят начальную загрузку, но добавляют запросы; крупные проще, но хуже кешируются и тянут лишнее — нужен баланс.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про размер, но не про число запросов и кеш. Отсутствуют: Мелкие чанки экономят начальную загрузку, но добавляют запросы; крупные проще, но хуже кешируются и тянут лишнее — нужен баланс.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Мелкие чанки экономят начальную загрузку, но добавляют запросы; крупные проще, но хуже кешируются и тянут лишнее — нужен баланс.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: разбиение меняет соотношение между объёмом первой загрузки, числом запросов и переиспользованием кеша.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про размер, но не про число запросов и кеш. Не показано: разбиение меняет соотношение между объёмом первой загрузки, числом запросов и переиспользованием кеша.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: разбиение меняет соотношение между объёмом первой загрузки, числом запросов и переиспользованием кеша.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины chunk и bundle size отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (chunk и bundle size) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины chunk и bundle size.
+  sources:
+  - title: 'webpack: Modules'
+    url: https://webpack.js.org/concepts/modules/
+    accessed: '2026-12-05'
+  - title: 'Vite: Features'
+    url: https://vite.dev/guide/features
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждено: Мелкие чанки экономят начальную загрузку, но добавляют запросы; крупные проще, но хуже кешируются и тянут лишнее — нужен баланс.'
+    note: ''
+  reviewer_evidence: 'webpack и Vite описывают модули, граф зависимостей, code splitting, tree shaking, source maps, HMR и production-сборку. Проверенные разделы: webpack: Modules — Modules — dependency graph, loaders, resolution; Vite: Features — Features — dev server, HMR, production build. Подтверждаемый тезис: Мелкие чанки экономят начальную загрузку, но добавляют запросы; крупные проще, но хуже кешируются и тянут лишнее — нужен баланс.'

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$SCRIPT_DIR/lib/common.sh"
+
+"$SCRIPT_DIR/setup"
+require_project_env
+check_port_available "$AIINTERVIEW_API_PORT" "HTTP health" AIINTERVIEW_API_PORT
+check_port_available "$AIINTERVIEW_TLS_PORT" HTTPS AIINTERVIEW_TLS_PORT
+
+"$SCRIPT_DIR/stt-start"
+compose up -d --wait postgres redis
+compose run --rm --no-deps backend sh -ec '
+    python manage.py migrate --noinput
+    python manage.py seed_catalog --if-empty
+'
+compose up -d --wait --remove-orphans
+
+origin="https://$AIINTERVIEW_LAN_IP:$AIINTERVIEW_TLS_PORT"
+if ! curl -fsS --noproxy '*' --cacert "$TLS_DIR/ca.crt" --max-time 10 "$origin/health/ready"; then
+    # nginx loads certificates at startup. Reload only if the live check failed.
+    compose exec -T proxy nginx -s reload
+    for attempt in {1..10}; do
+        curl -fsS --noproxy '*' --cacert "$TLS_DIR/ca.crt" --max-time 3 "$origin/health/ready" && break
+        [ "$attempt" -lt 10 ] || die "HTTPS readiness не подтверждена: $origin/health/ready"
+        sleep 1
+    done
+fi
+printf '\n'
+compose exec -T worker python -c '
+from urllib.request import urlopen
+from config import settings
+
+with urlopen(f"http://{settings.STT_HOST}:{settings.STT_PORT}/health", timeout=5) as response:
+    print("Faster Whisper: готов, доступен из worker")
+'
+compose ps
+log "Адрес для телефона: $origin"

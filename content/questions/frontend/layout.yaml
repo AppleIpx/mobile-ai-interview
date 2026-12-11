@@ -1,0 +1,689 @@
+specialization_slug: frontend
+technology_slug: css
+topic_slug: layout
+topic_name: 'CSS: layout'
+questions:
+- question_id: q-frontend-css-layout-junior-01
+  specialization_slug: frontend
+  technology_slug: css
+  topic_slug: layout
+  level: junior
+  version: 1
+  statement: 'Из каких частей состоит CSS box model и что меняет `box-sizing: border-box`?'
+  reference_answer: Блочная модель включает content, padding, border и margin. По умолчанию `content-box` задаёт ширину только содержимого, поэтому padding и border увеличивают итоговый размер. `border-box` включает padding и border в заданную ширину, что упрощает расчёты и часто используется как глобальный сброс.
+  accepted_alternatives:
+  - В content-box width относится только к контенту, в border-box — вместе с padding и border; margin в обоих случаях снаружи.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: В content-box width относится только к контенту, в border-box — вместе с padding и border; margin в обоих случаях снаружи.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: перечисляет части, но не объясняет разницу режимов. Не хватает: В content-box width относится только к контенту, в border-box — вместе с padding и border; margin в обоих случаях снаружи.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: В content-box width относится только к контенту, в border-box — вместе с padding и border; margin в обоих случаях снаружи.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: В content-box width относится только к контенту, в border-box — вместе с padding и border; margin в обоих случаях снаружи.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: перечисляет части, но не объясняет разницу режимов. Отсутствуют: В content-box width относится только к контенту, в border-box — вместе с padding и border; margin в обоих случаях снаружи.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: В content-box width относится только к контенту, в border-box — вместе с padding и border; margin в обоих случаях снаружи.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: box-sizing меняет точку отсчёта ширины, поэтому одинаковое значение width даёт разный внешний размер.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: перечисляет части, но не объясняет разницу режимов. Не показано: box-sizing меняет точку отсчёта ширины, поэтому одинаковое значение width даёт разный внешний размер.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: box-sizing меняет точку отсчёта ширины, поэтому одинаковое значение width даёт разный внешний размер.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины content-box и border-box отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (content-box и border-box) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины content-box и border-box.
+  sources:
+  - title: 'MDN: CSS box model'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: CSS box model — Box model — content, padding, border, margin, box-sizing. Подтверждено: В content-box width относится только к контенту, в border-box — вместе с padding и border; margin в обоих случаях снаружи.'
+    note: ''
+  reviewer_evidence: 'MDN описывает блочную модель, flexbox, grid и содержащие блоки; web.dev — влияние layout на rendering path. Проверенные разделы: MDN: CSS box model — Box model — content, padding, border, margin, box-sizing. Подтверждаемый тезис: В content-box width относится только к контенту, в border-box — вместе с padding и border; margin в обоих случаях снаружи.'
+- question_id: q-frontend-css-layout-junior-02
+  specialization_slug: frontend
+  technology_slug: css
+  topic_slug: layout
+  level: junior
+  version: 1
+  statement: Чем блочные элементы отличаются от строчных в normal flow и какие свойства на них не действуют?
+  reference_answer: 'Блочные элементы занимают доступную ширину и начинаются с новой строки, а строчные текут внутри строки и занимают ширину содержимого. Для строчных элементов `width` и `height` в обычном потоке не применяются, а вертикальные margin ведут себя иначе. `display: inline-block` сочетает строчное размещение с блочными размерами.'
+  accepted_alternatives:
+  - Блок занимает строку целиком, inline идёт в строке; width/height у inline не работают, поэтому используют inline-block или flex.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Блок занимает строку целиком, inline идёт в строке; width/height у inline не работают, поэтому используют inline-block или flex.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про перенос строки, но не про ограничения размеров. Не хватает: Блок занимает строку целиком, inline идёт в строке; width/height у inline не работают, поэтому используют inline-block или flex.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Блок занимает строку целиком, inline идёт в строке; width/height у inline не работают, поэтому используют inline-block или flex.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Блок занимает строку целиком, inline идёт в строке; width/height у inline не работают, поэтому используют inline-block или flex.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про перенос строки, но не про ограничения размеров. Отсутствуют: Блок занимает строку целиком, inline идёт в строке; width/height у inline не работают, поэтому используют inline-block или flex.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Блок занимает строку целиком, inline идёт в строке; width/height у inline не работают, поэтому используют inline-block или flex.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: тип внешнего участия в потоке определяет, как элемент взаимодействует с соседями и какие размеры применяются.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про перенос строки, но не про ограничения размеров. Не показано: тип внешнего участия в потоке определяет, как элемент взаимодействует с соседями и какие размеры применяются.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: тип внешнего участия в потоке определяет, как элемент взаимодействует с соседями и какие размеры применяются.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины block и inline отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (block и inline) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины block и inline.
+  sources:
+  - title: 'MDN: display'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/display
+    accessed: '2026-12-05'
+  - title: 'MDN: CSS box model'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: display — display — block, inline, inline-block, flow-root; MDN: CSS box model — Box model — content, padding, border, margin, box-sizing. Подтверждено: Блок занимает строку целиком, inline идёт в строке; width/height у inline не работают, поэтому используют inline-block или flex.'
+    note: ''
+  reviewer_evidence: 'MDN описывает блочную модель, flexbox, grid и содержащие блоки; web.dev — влияние layout на rendering path. Проверенные разделы: MDN: display — display — block, inline, inline-block, flow-root; MDN: CSS box model — Box model — content, padding, border, margin, box-sizing. Подтверждаемый тезис: Блок занимает строку целиком, inline идёт в строке; width/height у inline не работают, поэтому используют inline-block или flex.'
+- question_id: q-frontend-css-layout-junior-03
+  specialization_slug: frontend
+  technology_slug: css
+  topic_slug: layout
+  level: junior
+  version: 1
+  statement: Как в flexbox соотносятся главная и поперечная оси и какие свойства управляют выравниванием?
+  reference_answer: Главная ось задаётся `flex-direction`, а поперечная перпендикулярна ей. `justify-content` распределяет элементы вдоль главной оси, `align-items` выравнивает вдоль поперечной. При смене направления оси роли свойств сохраняются, поэтому не стоит привязывать понимание к горизонтали.
+  accepted_alternatives:
+  - justify-content работает по main axis, align-items — по cross axis; при column они меняются местами по визуальным направлениям.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: justify-content работает по main axis, align-items — по cross axis; при column они меняются местами по визуальным направлениям.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про выравнивание, но путает оси. Не хватает: justify-content работает по main axis, align-items — по cross axis; при column они меняются местами по визуальным направлениям.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: justify-content работает по main axis, align-items — по cross axis; при column они меняются местами по визуальным направлениям.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: justify-content работает по main axis, align-items — по cross axis; при column они меняются местами по визуальным направлениям.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про выравнивание, но путает оси. Отсутствуют: justify-content работает по main axis, align-items — по cross axis; при column они меняются местами по визуальным направлениям.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: justify-content работает по main axis, align-items — по cross axis; при column они меняются местами по визуальным направлениям.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: flex-раскладка описывает распределение вдоль направления, поэтому оси задаются контейнером, а не элементами.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про выравнивание, но путает оси. Не показано: flex-раскладка описывает распределение вдоль направления, поэтому оси задаются контейнером, а не элементами.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: flex-раскладка описывает распределение вдоль направления, поэтому оси задаются контейнером, а не элементами.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины main axis и cross axis отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (main axis и cross axis) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины main axis и cross axis.
+  sources:
+  - title: 'MDN: CSS flexible box layout'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: CSS flexible box layout — Flexbox — main/cross axis, justify-content, align-items. Подтверждено: justify-content работает по main axis, align-items — по cross axis; при column они меняются местами по визуальным направлениям.'
+    note: ''
+  reviewer_evidence: 'MDN описывает блочную модель, flexbox, grid и содержащие блоки; web.dev — влияние layout на rendering path. Проверенные разделы: MDN: CSS flexible box layout — Flexbox — main/cross axis, justify-content, align-items. Подтверждаемый тезис: justify-content работает по main axis, align-items — по cross axis; при column они меняются местами по визуальным направлениям.'
+- question_id: q-frontend-css-layout-middle-01
+  specialization_slug: frontend
+  technology_slug: css
+  topic_slug: layout
+  level: middle
+  version: 1
+  statement: Когда выбрать CSS Grid, а когда Flexbox, и почему их часто комбинируют?
+  reference_answer: 'Grid удобен для двумерной раскладки, где важны строки и колонки одновременно, например для страницы или сетки карточек. Flexbox лучше подходит для одномерного распределения элементов вдоль одной оси. Их комбинируют: Grid задаёт крупные области, а внутри каждой области Flexbox выравнивает содержимое.'
+  accepted_alternatives:
+  - Grid — для строк и колонок, flex — для одной оси; на практике grid строит каркас, а flex выравнивает элементы внутри.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Grid — для строк и колонок, flex — для одной оси; на практике grid строит каркас, а flex выравнивает элементы внутри.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про двумерность, но не приводит сценарии комбинирования. Не хватает: Grid — для строк и колонок, flex — для одной оси; на практике grid строит каркас, а flex выравнивает элементы внутри.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Grid — для строк и колонок, flex — для одной оси; на практике grid строит каркас, а flex выравнивает элементы внутри.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Grid — для строк и колонок, flex — для одной оси; на практике grid строит каркас, а flex выравнивает элементы внутри.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про двумерность, но не приводит сценарии комбинирования. Отсутствуют: Grid — для строк и колонок, flex — для одной оси; на практике grid строит каркас, а flex выравнивает элементы внутри.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Grid — для строк и колонок, flex — для одной оси; на практике grid строит каркас, а flex выравнивает элементы внутри.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: выбор модели определяется тем, нужно ли управлять двумя осями одновременно или распределением вдоль одной.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про двумерность, но не приводит сценарии комбинирования. Не показано: выбор модели определяется тем, нужно ли управлять двумя осями одновременно или распределением вдоль одной.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: выбор модели определяется тем, нужно ли управлять двумя осями одновременно или распределением вдоль одной.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины CSS Grid и Flexbox отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (CSS Grid и Flexbox) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины CSS Grid и Flexbox.
+  sources:
+  - title: 'MDN: CSS grid layout'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
+    accessed: '2026-12-05'
+  - title: 'MDN: CSS flexible box layout'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: CSS grid layout — Grid layout — tracks, minmax, auto-fit, fr; MDN: CSS flexible box layout — Flexbox — main/cross axis, justify-content, align-items. Подтверждено: Grid — для строк и колонок, flex — для одной оси; на практике grid строит каркас, а flex выравнивает элементы внутри.'
+    note: ''
+  reviewer_evidence: 'MDN описывает блочную модель, flexbox, grid и содержащие блоки; web.dev — влияние layout на rendering path. Проверенные разделы: MDN: CSS grid layout — Grid layout — tracks, minmax, auto-fit, fr; MDN: CSS flexible box layout — Flexbox — main/cross axis, justify-content, align-items. Подтверждаемый тезис: Grid — для строк и колонок, flex — для одной оси; на практике grid строит каркас, а flex выравнивает элементы внутри.'
+- question_id: q-frontend-css-layout-middle-02
+  specialization_slug: frontend
+  technology_slug: css
+  topic_slug: layout
+  level: middle
+  version: 1
+  statement: 'От чего зависит содержащий блок для `position: absolute` и как z-index связан с контекстом наложения?'
+  reference_answer: Для абсолютно позиционированного элемента содержащий блок — ближайший предок с `position`, отличным от static, либо initial containing block. `z-index` сравнивает элементы внутри одного контекста наложения; новый контекст создают, например, позиционированный элемент с z-index, transform или opacity. Поэтому большой z-index не поможет выйти поверх элемента из другого контекста.
+  accepted_alternatives:
+  - absolute отсчитывается от ближайшего позиционированного предка; z-index работает только внутри stacking context, а не глобально.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: absolute отсчитывается от ближайшего позиционированного предка; z-index работает только внутри stacking context, а не глобально.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про предка, но не про контекст наложения. Не хватает: absolute отсчитывается от ближайшего позиционированного предка; z-index работает только внутри stacking context, а не глобально.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: absolute отсчитывается от ближайшего позиционированного предка; z-index работает только внутри stacking context, а не глобально.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: absolute отсчитывается от ближайшего позиционированного предка; z-index работает только внутри stacking context, а не глобально.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про предка, но не про контекст наложения. Отсутствуют: absolute отсчитывается от ближайшего позиционированного предка; z-index работает только внутри stacking context, а не глобально.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: absolute отсчитывается от ближайшего позиционированного предка; z-index работает только внутри stacking context, а не глобально.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: z-index упорядочивает слои внутри группы, а группа целиком участвует в порядке родительского контекста.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про предка, но не про контекст наложения. Не показано: z-index упорядочивает слои внутри группы, а группа целиком участвует в порядке родительского контекста.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: z-index упорядочивает слои внутри группы, а группа целиком участвует в порядке родительского контекста.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины containing block и stacking context отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (containing block и stacking context) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины containing block и stacking context.
+  sources:
+  - title: 'MDN: Layout and the containing block'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_display/Containing_block
+    accessed: '2026-12-05'
+  - title: 'MDN: Stacking context'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Layout and the containing block — Layout and the containing block; MDN: Stacking context — Stacking context — z-index and layer groups. Подтверждено: absolute отсчитывается от ближайшего позиционированного предка; z-index работает только внутри stacking context, а не глобально.'
+    note: ''
+  reviewer_evidence: 'MDN описывает блочную модель, flexbox, grid и содержащие блоки; web.dev — влияние layout на rendering path. Проверенные разделы: MDN: Layout and the containing block — Layout and the containing block; MDN: Stacking context — Stacking context — z-index and layer groups. Подтверждаемый тезис: absolute отсчитывается от ближайшего позиционированного предка; z-index работает только внутри stacking context, а не глобально.'
+- question_id: q-frontend-css-layout-middle-03
+  specialization_slug: frontend
+  technology_slug: css
+  topic_slug: layout
+  level: middle
+  version: 1
+  statement: Как строить адаптивную раскладку без фиксированных ширин и какие единицы помогают?
+  reference_answer: Адаптивность строят на относительных единицах, гибких сетках и точках изменения, а не на жёстких пиксельных ширинах. `minmax`, `auto-fit` и `fr` позволяют колонкам растягиваться, `clamp` ограничивает размеры, а media queries меняют раскладку на разных экранах. Важно проверять промежуточные ширины, а не только крайние.
+  accepted_alternatives:
+  - Используют fr/minmax/auto-fit и media queries, а clamp ограничивает шрифт или отступы; фиксированные ширины ломают промежуточные экраны.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Используют fr/minmax/auto-fit и media queries, а clamp ограничивает шрифт или отступы; фиксированные ширины ломают промежуточные экраны.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про media queries, но не про гибкие единицы. Не хватает: Используют fr/minmax/auto-fit и media queries, а clamp ограничивает шрифт или отступы; фиксированные ширины ломают промежуточные экраны.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Используют fr/minmax/auto-fit и media queries, а clamp ограничивает шрифт или отступы; фиксированные ширины ломают промежуточные экраны.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Используют fr/minmax/auto-fit и media queries, а clamp ограничивает шрифт или отступы; фиксированные ширины ломают промежуточные экраны.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про media queries, но не про гибкие единицы. Отсутствуют: Используют fr/minmax/auto-fit и media queries, а clamp ограничивает шрифт или отступы; фиксированные ширины ломают промежуточные экраны.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Используют fr/minmax/auto-fit и media queries, а clamp ограничивает шрифт или отступы; фиксированные ширины ломают промежуточные экраны.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: адаптивная раскладка задаёт правила изменения, а не набор фиксированных макетов под отдельные устройства.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про media queries, но не про гибкие единицы. Не показано: адаптивная раскладка задаёт правила изменения, а не набор фиксированных макетов под отдельные устройства.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: адаптивная раскладка задаёт правила изменения, а не набор фиксированных макетов под отдельные устройства.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины media query и minmax отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (media query и minmax) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины media query и minmax.
+  sources:
+  - title: 'MDN: CSS grid layout'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
+    accessed: '2026-12-05'
+  - title: 'MDN: CSS flexible box layout'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: CSS grid layout — Grid layout — tracks, minmax, auto-fit, fr; MDN: CSS flexible box layout — Flexbox — main/cross axis, justify-content, align-items. Подтверждено: Используют fr/minmax/auto-fit и media queries, а clamp ограничивает шрифт или отступы; фиксированные ширины ломают промежуточные экраны.'
+    note: ''
+  reviewer_evidence: 'MDN описывает блочную модель, flexbox, grid и содержащие блоки; web.dev — влияние layout на rendering path. Проверенные разделы: MDN: CSS grid layout — Grid layout — tracks, minmax, auto-fit, fr; MDN: CSS flexible box layout — Flexbox — main/cross axis, justify-content, align-items. Подтверждаемый тезис: Используют fr/minmax/auto-fit и media queries, а clamp ограничивает шрифт или отступы; фиксированные ширины ломают промежуточные экраны.'
+- question_id: q-frontend-css-layout-senior-01
+  specialization_slug: frontend
+  technology_slug: css
+  topic_slug: layout
+  level: senior
+  version: 1
+  statement: Почему margin схлопываются в normal flow и как формирование нового formatting context это меняет?
+  reference_answer: 'Соседние вертикальные margin в обычном потоке могут схлопываться: итоговый отступ равен большему из них, а не сумме. Схлопывание также происходит между родителем и первым/последним потомком при отсутствии padding, border или нового formatting context. Элемент с `overflow`, flex/grid-контейнер или `display: flow-root` создаёт новый context и предотвращает нежелательное схлопывание.'
+  accepted_alternatives:
+  - Вертикальные margin объединяются по правилам normal flow; создание BFC через overflow или flow-root изолирует отступы.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: думает, что margin складываются, а overflow/flow-root не влияют на схлопывание. Полный ответ должен содержать: вертикальные margin схлопываются по большему из значений; margin родителя схлопывается с первым/последним потомком без padding, border или нового formatting context; overflow, display: flow-root, flex и grid создают BFC и предотвращают схлопывание.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про объединение, но не про условия и способы изоляции. Не хватает: вертикальные margin схлопываются по большему из значений; margin родителя схлопывается с первым/последним потомком без padding, border или нового formatting context; overflow, display: flow-root, flex и grid создают BFC и предотвращают схлопывание.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: вертикальные margin схлопываются по большему из значений; margin родителя схлопывается с первым/последним потомком без padding, border или нового formatting context; overflow, display: flow-root, flex и grid создают BFC и предотвращают схлопывание.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: вертикальные margin схлопываются по большему из значений; margin родителя схлопывается с первым/последним потомком без padding, border или нового formatting context; overflow, display: flow-root, flex и grid создают BFC и предотвращают схлопывание.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про объединение, но не про условия и способы изоляции. Отсутствуют: вертикальные margin схлопываются по большему из значений; margin родителя схлопывается с первым/последним потомком без padding, border или нового formatting context; overflow, display: flow-root, flex и grid создают BFC и предотвращают схлопывание.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: вертикальные margin схлопываются по большему из значений; margin родителя схлопывается с первым/последним потомком без padding, border или нового formatting context; overflow, display: flow-root, flex и grid создают BFC и предотвращают схлопывание.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: margin — внешний отступ, и в одном formatting context соседние внешние отступы могут считаться общим пространством.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про объединение, но не про условия и способы изоляции. Не показано: margin — внешний отступ, и в одном formatting context соседние внешние отступы могут считаться общим пространством.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: margin — внешний отступ, и в одном formatting context соседние внешние отступы могут считаться общим пространством.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины margin collapsing и formatting context отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (margin collapsing и formatting context) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины margin collapsing и formatting context.
+  sources:
+  - title: 'MDN: Mastering margin collapsing'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing
+    accessed: '2026-12-05'
+  - title: 'MDN: Block formatting context'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Block_formatting_context
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Mastering margin collapsing — Adjacent siblings, parent/descendant, empty blocks, BFC; MDN: Block formatting context — Block formatting context — creation and margin collapsing suppression. Подтверждено: вертикальные margin схлопываются по большему из значений; margin родителя схлопывается с первым/последним потомком без padding, border или нового formatting context; overflow, display: flow-root, flex и grid создают BFC и предотвращают схлопывание.'
+    note: ''
+  reviewer_evidence: 'MDN описывает блочную модель, flexbox, grid и содержащие блоки; web.dev — влияние layout на rendering path. Проверенные разделы: MDN: Mastering margin collapsing — Adjacent siblings, parent/descendant, empty blocks, BFC; MDN: Block formatting context — Block formatting context — creation and margin collapsing suppression. Подтверждаемый тезис: вертикальные margin схлопываются по большему из значений; margin родителя схлопывается с первым/последним потомком без padding, border или нового formatting context; overflow, display: flow-root, flex и grid создают BFC и предотвращают схлопывание.'
+- question_id: q-frontend-css-layout-senior-02
+  specialization_slug: frontend
+  technology_slug: css
+  topic_slug: layout
+  level: senior
+  version: 1
+  statement: Что такое intrinsic sizing и как `min-content`, `max-content` и `minmax()` влияют на grid-треки?
+  reference_answer: 'Intrinsic sizing основан на содержимом: `min-content` — минимальная ширина без переполнения, `max-content` — ширина без переносов. В Grid `minmax(min, max)` задаёт допустимый диапазон трека, а `auto` и `fr` распределяют свободное место. Понимание intrinsic-размеров помогает избежать неожиданного переполнения и скачков раскладки.'
+  accepted_alternatives:
+  - min-content — самый узкий вариант, max-content — самый широкий; minmax ограничивает трек, а fr делит оставшееся место.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: min-content — самый узкий вариант, max-content — самый широкий; minmax ограничивает трек, а fr делит оставшееся место.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает термины, но не связывает с grid-треками. Не хватает: min-content — самый узкий вариант, max-content — самый широкий; minmax ограничивает трек, а fr делит оставшееся место.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: min-content — самый узкий вариант, max-content — самый широкий; minmax ограничивает трек, а fr делит оставшееся место.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: min-content — самый узкий вариант, max-content — самый широкий; minmax ограничивает трек, а fr делит оставшееся место.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает термины, но не связывает с grid-треками. Отсутствуют: min-content — самый узкий вариант, max-content — самый широкий; minmax ограничивает трек, а fr делит оставшееся место.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: min-content — самый узкий вариант, max-content — самый широкий; minmax ограничивает трек, а fr делит оставшееся место.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: intrinsic size зависит от переносов: min-content — минимальная ширина без переполнения, max-content — ширина без переносов, поэтому размер не равен простому проценту.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает термины, но не связывает с grid-треками. Не показано: intrinsic size зависит от переносов: min-content — минимальная ширина без переполнения, max-content — ширина без переносов, поэтому размер не равен простому проценту.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: intrinsic size зависит от переносов: min-content — минимальная ширина без переполнения, max-content — ширина без переносов, поэтому размер не равен простому проценту.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины intrinsic size и min-content отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (intrinsic size и min-content) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины intrinsic size и min-content.
+  sources:
+  - title: 'MDN: CSS grid layout'
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: CSS grid layout — Grid layout — tracks, minmax, auto-fit, fr. Подтверждено: min-content — самый узкий вариант, max-content — самый широкий; minmax ограничивает трек, а fr делит оставшееся место.'
+    note: ''
+  reviewer_evidence: 'MDN описывает блочную модель, flexbox, grid и содержащие блоки; web.dev — влияние layout на rendering path. Проверенные разделы: MDN: CSS grid layout — Grid layout — tracks, minmax, auto-fit, fr. Подтверждаемый тезис: min-content — самый узкий вариант, max-content — самый широкий; minmax ограничивает трек, а fr делит оставшееся место.'
+- question_id: q-frontend-css-layout-senior-03
+  specialization_slug: frontend
+  technology_slug: css
+  topic_slug: layout
+  level: senior
+  version: 1
+  statement: Как раскладка влияет на производительность рендеринга и что означает layout thrashing?
+  reference_answer: Изменение геометрии заставляет браузер пересчитывать layout, а чтение размеров после записи может вызвать принудительный синхронный пересчёт. Если в цикле чередовать запись стилей и чтение `offsetWidth`, получается layout thrashing и падение FPS. Помогают пакетная запись, чтение до записи, `transform`/`opacity` для анимаций и `content-visibility` для больших участков.
+  accepted_alternatives:
+  - Чередование чтения геометрии и изменения стилей вызывает повторный layout; помогает группировать операции и анимировать transform.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Чередование чтения геометрии и изменения стилей вызывает повторный layout; помогает группировать операции и анимировать transform.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про пересчёт, но не про принудительный синхронный layout. Не хватает: Чередование чтения геометрии и изменения стилей вызывает повторный layout; помогает группировать операции и анимировать transform.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Чередование чтения геометрии и изменения стилей вызывает повторный layout; помогает группировать операции и анимировать transform.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Чередование чтения геометрии и изменения стилей вызывает повторный layout; помогает группировать операции и анимировать transform.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про пересчёт, но не про принудительный синхронный layout. Отсутствуют: Чередование чтения геометрии и изменения стилей вызывает повторный layout; помогает группировать операции и анимировать transform.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Чередование чтения геометрии и изменения стилей вызывает повторный layout; помогает группировать операции и анимировать transform.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: браузер оптимизирует пакет изменений, но синхронное чтение геометрии вынуждает немедленно применить накопленные стили.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про пересчёт, но не про принудительный синхронный layout. Не показано: браузер оптимизирует пакет изменений, но синхронное чтение геометрии вынуждает немедленно применить накопленные стили.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: браузер оптимизирует пакет изменений, но синхронное чтение геометрии вынуждает немедленно применить накопленные стили.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины layout thrashing и reflow отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (layout thrashing и reflow) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины layout thrashing и reflow.
+  sources:
+  - title: 'web.dev: Critical rendering path'
+    url: https://web.dev/articles/critical-rendering-path
+    accessed: '2026-12-05'
+  - title: 'web.dev: High-performance CSS animations'
+    url: https://web.dev/articles/animations-guide
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: web.dev: Critical rendering path — Critical rendering path — layout and reflow; web.dev: High-performance CSS animations — High-performance CSS animations — transform and opacity. Подтверждено: Чередование чтения геометрии и изменения стилей вызывает повторный layout; помогает группировать операции и анимировать transform.'
+    note: ''
+  reviewer_evidence: 'MDN описывает блочную модель, flexbox, grid и содержащие блоки; web.dev — влияние layout на rendering path. Проверенные разделы: web.dev: Critical rendering path — Critical rendering path — layout and reflow; web.dev: High-performance CSS animations — High-performance CSS animations — transform and opacity. Подтверждаемый тезис: Чередование чтения геометрии и изменения стилей вызывает повторный layout; помогает группировать операции и анимировать transform.'

@@ -1,3 +1,0 @@
-retry_connection coroutine: False
-_retry_connection_async coroutine: True
-original handler: TypeError handler must be a coroutine function

@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Тесты мобильного клиента. По умолчанию — unit/API без устройства.
+# --ui дополнительно запускает flet.testing на provisioned Flutter test host.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/common.sh
+. "$SCRIPT_DIR/lib/common.sh"
+
+MOBILE_DIR="$ROOT_DIR/mobile"
+P0_DIR="$ROOT_DIR/experiments/p0"
+LOG_DIR="$ROOT_DIR/experiments/p6/artifacts/logs"
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+LOG_FILE="$LOG_DIR/test-mobile-$STAMP.log"
+RUN_UI=0
+PLATFORM="macos"
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --ui) RUN_UI=1 ;;
+        --platform)
+            shift
+            PLATFORM="${1:-macos}"
+            ;;
+        -h | --help)
+            echo "usage: $0 [--ui] [--platform macos|android]"
+            exit 0
+            ;;
+        *) die "неизвестный аргумент: $1" ;;
+    esac
+    shift
+done
+
+mkdir -p "$LOG_DIR"
+exec > >(tee -a "$LOG_FILE") 2>&1
+log "test-mobile: ui=$RUN_UI platform=$PLATFORM"
+
+"$SCRIPT_DIR/preflight" --light
+unset VIRTUAL_ENV
+require_cmd uv
+[ -d "$MOBILE_DIR" ] || die "нет $MOBILE_DIR"
+
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$P0_DIR/uv-cache}"
+uv lock --project "$MOBILE_DIR" >/dev/null
+uv sync --project "$MOBILE_DIR" --frozen >/dev/null
+
+log "unit/API tests"
+PYTHONPATH="$MOBILE_DIR" "$MOBILE_DIR/.venv/bin/python" -m pytest "$MOBILE_DIR/tests" -q
+
+if [ "$RUN_UI" -eq 0 ]; then
+    log "RESULT: PASS (unit/API; UI не запрашивались)"
+    exit 0
+fi
+
+export HOME="${P0_HOME:-$P0_DIR/home}"
+export ANDROID_HOME="${ANDROID_HOME:-$P0_DIR/android-sdk}"
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+export ANDROID_AVD_HOME="${ANDROID_AVD_HOME:-$P0_DIR/avd}"
+export JAVA_HOME="${JAVA_HOME:-$(find "$P0_DIR/jdk" -maxdepth 3 -name Home -type d | head -1)}"
+export GRADLE_USER_HOME="${GRADLE_USER_HOME:-$P0_DIR/gradle}"
+export FLET_CACHE_DIR="${FLET_CACHE_DIR:-$P0_DIR/flet-build-cache}"
+export PUB_CACHE="${PUB_CACHE:-$P0_DIR/pub-cache}"
+export FLET_TEST_DISABLE_FVM=1
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/platform-tools:$HOME/flutter/3.47.9/bin:$PATH"
+
+HOST_DIR="$MOBILE_DIR/build/flutter"
+if [ ! -d "$HOST_DIR/integration_test" ]; then
+    log "provision Flutter test host ($PLATFORM)"
+    "$MOBILE_DIR/.venv/bin/python" - "$MOBILE_DIR" "$PLATFORM" <<'PY'
+import sys
+from flet_cli.commands.test_host import provision_test_host
+print(provision_test_host(project_dir=sys.argv[1], platform_name=sys.argv[2]))
+PY
+fi
+
+export FLET_TEST_DEVICE_MODE=0
+export FLET_TEST_FLUTTER_APP_DIR="$HOST_DIR"
+export FLET_TEST_PLATFORM="$PLATFORM"
+if [ "$PLATFORM" = "android" ]; then
+    export FLET_TEST_DEVICE="${AIINTERVIEW_EMULATOR_SERIAL:-emulator-5556}"
+else
+    export FLET_TEST_DEVICE="$PLATFORM"
+fi
+
+log "UI tests (host mode)"
+set +e
+PYTHONPATH="$MOBILE_DIR" "$MOBILE_DIR/.venv/bin/python" -m pytest "$MOBILE_DIR/tests/test_ui.py" -m ui -q -s
+UI_EXIT=$?
+set -e
+if [ "$UI_EXIT" -ne 0 ]; then
+    log "RESULT: FAIL (UI exit=$UI_EXIT; см. лог и окружение Flutter/Xcode)"
+    exit "$UI_EXIT"
+fi
+log "RESULT: PASS"

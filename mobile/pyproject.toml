@@ -1,0 +1,56 @@
+[project]
+name = "aiinterview-mobile"
+version = "0.1.0"
+description = "AI Interview mobile client (Flet, Android)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "flet==1.1.4",
+    "flet-audio==1.1.4",
+    "flet-audio-recorder==1.1.4",
+    "flet-secure-storage==1.1.4",
+    "flet-permission-handler==1.1.4",
+    "requests>=2.32",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    # numpy/pillow/scikit-image нужны flet.testing для UI-тестов.
+    "flet[test]==1.1.4",
+    # CLI нужен для flet build/flet test.
+    "flet[cli]==1.1.4",
+]
+
+[tool.flet]
+org = "dev.redcollar"
+product = "AI Interview"
+company = "Red Collar"
+copyright = "AI Interview mobile client"
+
+[tool.flet.app]
+module = "main"
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+"android.permission.RECORD_AUDIO" = true
+"android.permission.MODIFY_AUDIO_SETTINGS" = true
+
+# Android backup отключён: токены находятся в Keystore-backed secure storage,
+# а данные приложения не должны восстанавливаться на другом устройстве.
+[tool.flet.android.manifest_application]
+allowBackup = false
+fullBackupContent = false
+usesCleartextTraffic = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = [
+    "ui: integration UI tests driven through flet.testing (run with `flet test`)",
+    "live_ui: on-device UI E2E against the real backend (run with `flet test android`)",
+    "live_ui_success: on-device successful UI E2E with live GigaChat",
+]
+# Обычный pytest запускает только unit-тесты; UI-тесты требуют Flutter test host.
+addopts = "-m 'not ui'"

@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+# Полный backend-набор в изолированном Compose project: отдельные env, БД,
+# Redis, volumes и сеть. Development volumes не используются. docs/ монтируется
+# read-only, чтобы контрактные тесты читали docs/openapi.json.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/common.sh
+. "$SCRIPT_DIR/lib/common.sh"
+
+TEST_PROJECT="aiinterview-test"
+TEST_ENV_FILE="$ROOT_DIR/.env.test"
+TEST_COMPOSE_FILE="$ROOT_DIR/infra/compose.test.yaml"
+TEST_TLS_DIR="$LOCAL_DIR/tls-test"
+
+require_docker_context
+require_cmd openssl
+
+compose_test() {
+    docker --context "$DOCKER_CONTEXT" compose \
+        --env-file "$TEST_ENV_FILE" \
+        -p "$TEST_PROJECT" \
+        -f "$TEST_COMPOSE_FILE" \
+        "$@"
+}
+
+env_value_test() {
+    sed -n "s/^$1=//p" "$TEST_ENV_FILE" | head -1
+}
+
+set_env_value_test() {
+    local key="$1" value="$2" tmp
+    tmp="$(mktemp "$LOCAL_DIR/.env.test.XXXXXX")"
+    awk -v key="$key" -v value="$value" '
+        BEGIN { FS = OFS = "=" }
+        $1 == key { print key "=" value; found = 1; next }
+        { print }
+        END { if (!found) print key "=" value }
+    ' "$TEST_ENV_FILE" >"$tmp"
+    chmod 600 "$tmp"
+    mv "$tmp" "$TEST_ENV_FILE"
+}
+
+ensure_test_env() {
+    mkdir -p "$LOCAL_DIR"
+    chmod 700 "$LOCAL_DIR"
+    if [ ! -f "$TEST_ENV_FILE" ]; then
+        cp "$ROOT_DIR/.env.test.example" "$TEST_ENV_FILE"
+        chmod 600 "$TEST_ENV_FILE"
+    fi
+    for name in DJANGO_SECRET_KEY POSTGRES_PASSWORD REDIS_PASSWORD; do
+        if [ -z "$(env_value_test "$name")" ]; then
+            set_env_value_test "$name" "$(openssl rand -hex 32)"
+        fi
+    done
+}
+
+ensure_test_tls() {
+    mkdir -p "$TEST_TLS_DIR"
+    chmod 700 "$TEST_TLS_DIR"
+    if [ ! -s "$TEST_TLS_DIR/server.key" ] ||
+       ! openssl x509 -in "$TEST_TLS_DIR/server.crt" -noout -checkend 3600 >/dev/null 2>&1 ||
+       ! openssl verify -CAfile "$TEST_TLS_DIR/server.crt" -verify_hostname proxy "$TEST_TLS_DIR/server.crt" >/dev/null 2>&1; then
+        openssl req -x509 -newkey rsa:2048 -nodes -days 2 \
+            -subj "/CN=proxy" \
+            -addext "subjectAltName=DNS:proxy,DNS:localhost,IP:127.0.0.1" \
+            -keyout "$TEST_TLS_DIR/server.key" \
+            -out "$TEST_TLS_DIR/server.crt" >/dev/null 2>&1
+        chmod 600 "$TEST_TLS_DIR/server.key"
+        chmod 644 "$TEST_TLS_DIR/server.crt"
+    fi
+}
+
+cleanup() {
+    compose_test down --remove-orphans --timeout 10 >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+ensure_test_env
+ensure_test_tls
+
+log "изолированный Compose project $TEST_PROJECT: проверка config"
+compose_test config --quiet
+
+log "запуск test postgres/redis/backend/proxy"
+compose_test up -d --build postgres redis backend proxy
+log "Django system checks"
+compose_test run --rm backend python manage.py check </dev/null
+
+log "проверка отсутствия несозданных миграций"
+compose_test run --rm backend \
+    python manage.py makemigrations --check --dry-run </dev/null
+
+log "миграции тестовой БД для gunicorn-сервиса за proxy"
+compose_test run --rm backend python manage.py migrate --noinput </dev/null
+
+log "Django test runner (separate database and Redis)"
+compose_test run --rm \
+    -e RATE_LIMIT_ENABLED=0 \
+    -e OPENAPI_SPEC_PATH=/docs/openapi.json \
+    -v "$ROOT_DIR/docs:/docs:ro" \
+    backend python manage.py test --verbosity 2 --noinput </dev/null
+
+OPENAPI_PY="$ROOT_DIR/.venv/bin/python"
+[ -x "$OPENAPI_PY" ] \
+    || die "OpenAPI-валидатор обязателен: нет $OPENAPI_PY; подготовьте .venv по tools/requirements-openapi-validation.txt"
+"$OPENAPI_PY" -c "import openapi_spec_validator, jsonschema" >/dev/null 2>&1 \
+    || die "OpenAPI-валидатор обязателен: в .venv нет openapi-spec-validator/jsonschema"
+
+log "OpenAPI 3.1 validation"
+"$OPENAPI_PY" "$ROOT_DIR/scripts/validate_openapi.py" "$ROOT_DIR/docs/openapi.json"
+
+log "OpenAPI regression: валидатор обязан отклонить повреждённый контракт"
+BROKEN_SPEC="$(mktemp "$LOCAL_DIR/openapi-broken.XXXXXX")"
+"$OPENAPI_PY" - "$ROOT_DIR/docs/openapi.json" "$BROKEN_SPEC" <<'PY'
+import json
+import sys
+source, target = sys.argv[1], sys.argv[2]
+with open(source, encoding="utf-8") as handle:
+    spec = json.load(handle)
+spec.pop("openapi", None)
+with open(target, "w", encoding="utf-8") as handle:
+    json.dump(spec, handle, ensure_ascii=False)
+PY
+if "$OPENAPI_PY" "$ROOT_DIR/scripts/validate_openapi.py" "$BROKEN_SPEC" >/dev/null 2>&1; then
+    rm -f "$BROKEN_SPEC"
+    die "OpenAPI-валидатор принял повреждённый контракт; проверка недействительна"
+fi
+rm -f "$BROKEN_SPEC"
+
+log "test: PASS"

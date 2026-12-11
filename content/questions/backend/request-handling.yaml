@@ -1,0 +1,674 @@
+specialization_slug: backend
+technology_slug: fastapi
+topic_slug: request-handling
+topic_name: 'FastAPI: обработка запросов'
+questions:
+- question_id: q-backend-fastapi-request-handling-junior-01
+  specialization_slug: backend
+  technology_slug: fastapi
+  topic_slug: request-handling
+  level: junior
+  version: 1
+  statement: Как FastAPI определяет, откуда взять path- и query-параметры обработчика, и что даёт аннотация типа?
+  reference_answer: 'Параметр, имя которого есть в шаблоне пути, становится path-параметром, а остальные скалярные параметры по умолчанию читаются из query string. Аннотация типа задаёт преобразование и валидацию: например, `int` превращает строку в число и возвращает 422 при неверном значении. Значение по умолчанию делает параметр необязательным.'
+  accepted_alternatives:
+  - FastAPI сопоставляет имя параметра с шаблоном URL и остальные простые параметры берёт из query; тип выполняет конвертацию и проверку.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: FastAPI сопоставляет имя параметра с шаблоном URL и остальные простые параметры берёт из query; тип выполняет конвертацию и проверку.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про path и query, но не объясняет роль аннотации типа. Не хватает: FastAPI сопоставляет имя параметра с шаблоном URL и остальные простые параметры берёт из query; тип выполняет конвертацию и проверку.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: FastAPI сопоставляет имя параметра с шаблоном URL и остальные простые параметры берёт из query; тип выполняет конвертацию и проверку.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: FastAPI сопоставляет имя параметра с шаблоном URL и остальные простые параметры берёт из query; тип выполняет конвертацию и проверку.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про path и query, но не объясняет роль аннотации типа. Отсутствуют: FastAPI сопоставляет имя параметра с шаблоном URL и остальные простые параметры берёт из query; тип выполняет конвертацию и проверку.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: FastAPI сопоставляет имя параметра с шаблоном URL и остальные простые параметры берёт из query; тип выполняет конвертацию и проверку.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: FastAPI строит схему параметров из сигнатуры функции и на её основе разбирает и проверяет входящий запрос.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про path и query, но не объясняет роль аннотации типа. Не показано: FastAPI строит схему параметров из сигнатуры функции и на её основе разбирает и проверяет входящий запрос.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: FastAPI строит схему параметров из сигнатуры функции и на её основе разбирает и проверяет входящий запрос.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины path parameter и query parameter отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (path parameter и query parameter) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины path parameter и query parameter.
+  sources:
+  - title: FastAPI Tutorial
+    url: https://fastapi.tiangolo.com/tutorial/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: FastAPI Tutorial — Tutorial — path operations, parameters, response models. Подтверждено: FastAPI сопоставляет имя параметра с шаблоном URL и остальные простые параметры берёт из query; тип выполняет конвертацию и проверку.'
+    note: ''
+  reviewer_evidence: 'Документация FastAPI описывает параметры запроса, Pydantic-модели, зависимости, sync/async endpoints, middleware, lifespan и background tasks. Проверенные разделы: FastAPI Tutorial — Tutorial — path operations, parameters, response models. Подтверждаемый тезис: FastAPI сопоставляет имя параметра с шаблоном URL и остальные простые параметры берёт из query; тип выполняет конвертацию и проверку.'
+- question_id: q-backend-fastapi-request-handling-junior-02
+  specialization_slug: backend
+  technology_slug: fastapi
+  topic_slug: request-handling
+  level: junior
+  version: 1
+  statement: Как описать тело POST-запроса через Pydantic-модель и что произойдёт при невалидном JSON?
+  reference_answer: Тело описывается классом Pydantic и указывается в аннотации параметра обработчика. FastAPI разбирает JSON, приводит поля к объявленным типам и проверяет обязательность. При отсутствии обязательного поля или неверном типе возвращается ответ 422 с описанием ошибок, а обработчик не вызывается.
+  accepted_alternatives:
+  - Модель в аннотации тела валидирует JSON; если структура не соответствует, клиент получает 422 и список проблемных полей.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Модель в аннотации тела валидирует JSON; если структура не соответствует, клиент получает 422 и список проблемных полей.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про модель, но не говорит про 422 и блокировку обработчика. Не хватает: Модель в аннотации тела валидирует JSON; если структура не соответствует, клиент получает 422 и список проблемных полей.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Модель в аннотации тела валидирует JSON; если структура не соответствует, клиент получает 422 и список проблемных полей.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Модель в аннотации тела валидирует JSON; если структура не соответствует, клиент получает 422 и список проблемных полей.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про модель, но не говорит про 422 и блокировку обработчика. Отсутствуют: Модель в аннотации тела валидирует JSON; если структура не соответствует, клиент получает 422 и список проблемных полей.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Модель в аннотации тела валидирует JSON; если структура не соответствует, клиент получает 422 и список проблемных полей.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: Pydantic проверяет данные до вызова обработчика, поэтому внутри функции уже находится валидный объект.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про модель, но не говорит про 422 и блокировку обработчика. Не показано: Pydantic проверяет данные до вызова обработчика, поэтому внутри функции уже находится валидный объект.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: Pydantic проверяет данные до вызова обработчика, поэтому внутри функции уже находится валидный объект.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Pydantic и request body отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Pydantic и request body) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Pydantic и request body.
+  sources:
+  - title: 'FastAPI: Request Body'
+    url: https://fastapi.tiangolo.com/tutorial/body/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: FastAPI: Request Body — Request Body — Pydantic models. Подтверждено: Модель в аннотации тела валидирует JSON; если структура не соответствует, клиент получает 422 и список проблемных полей.'
+    note: ''
+  reviewer_evidence: 'Документация FastAPI описывает параметры запроса, Pydantic-модели, зависимости, sync/async endpoints, middleware, lifespan и background tasks. Проверенные разделы: FastAPI: Request Body — Request Body — Pydantic models. Подтверждаемый тезис: Модель в аннотации тела валидирует JSON; если структура не соответствует, клиент получает 422 и список проблемных полей.'
+- question_id: q-backend-fastapi-request-handling-junior-03
+  specialization_slug: backend
+  technology_slug: fastapi
+  topic_slug: request-handling
+  level: junior
+  version: 1
+  statement: Зачем в FastAPI нужен `Depends` и что происходит с зависимостью при нескольких использованиях в одном запросе?
+  reference_answer: '`Depends` описывает зависимость, которую FastAPI вычисляет перед вызовом обработчика: это может быть общая проверка, доступ к базе или разбор параметров. В пределах одного запроса FastAPI кеширует результат зависимости с одинаковыми параметрами, поэтому повторное объявление не создаёт её заново. Зависимости можно комбинировать и переиспользовать между обработчиками.'
+  accepted_alternatives:
+  - Depends подставляет результат функции-зависимости; в рамках запроса одинаковые зависимости вычисляются один раз и кешируются.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Depends подставляет результат функции-зависимости; в рамках запроса одинаковые зависимости вычисляются один раз и кешируются.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: объясняет назначение, но не упоминает кеширование в рамках запроса. Не хватает: Depends подставляет результат функции-зависимости; в рамках запроса одинаковые зависимости вычисляются один раз и кешируются.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Depends подставляет результат функции-зависимости; в рамках запроса одинаковые зависимости вычисляются один раз и кешируются.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Depends подставляет результат функции-зависимости; в рамках запроса одинаковые зависимости вычисляются один раз и кешируются.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: объясняет назначение, но не упоминает кеширование в рамках запроса. Отсутствуют: Depends подставляет результат функции-зависимости; в рамках запроса одинаковые зависимости вычисляются один раз и кешируются.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Depends подставляет результат функции-зависимости; в рамках запроса одинаковые зависимости вычисляются один раз и кешируются.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: FastAPI разрешает граф зависимостей перед обработчиком и сохраняет результаты на время одного запроса.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: объясняет назначение, но не упоминает кеширование в рамках запроса. Не показано: FastAPI разрешает граф зависимостей перед обработчиком и сохраняет результаты на время одного запроса.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: FastAPI разрешает граф зависимостей перед обработчиком и сохраняет результаты на время одного запроса.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Depends и dependency injection отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Depends и dependency injection) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Depends и dependency injection.
+  sources:
+  - title: 'FastAPI: Dependencies'
+    url: https://fastapi.tiangolo.com/tutorial/dependencies/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: FastAPI: Dependencies — Dependencies — Depends and yield. Подтверждено: Depends подставляет результат функции-зависимости; в рамках запроса одинаковые зависимости вычисляются один раз и кешируются.'
+    note: ''
+  reviewer_evidence: 'Документация FastAPI описывает параметры запроса, Pydantic-модели, зависимости, sync/async endpoints, middleware, lifespan и background tasks. Проверенные разделы: FastAPI: Dependencies — Dependencies — Depends and yield. Подтверждаемый тезис: Depends подставляет результат функции-зависимости; в рамках запроса одинаковые зависимости вычисляются один раз и кешируются.'
+- question_id: q-backend-fastapi-request-handling-middle-01
+  specialization_slug: backend
+  technology_slug: fastapi
+  topic_slug: request-handling
+  level: middle
+  version: 1
+  statement: Чем `def`-обработчик отличается от `async def` в FastAPI и почему блокирующий вызов внутри `async def` опасен?
+  reference_answer: '`async def` выполняется в event loop, поэтому внутри нельзя делать длительные блокирующие операции: они остановят обработку других запросов. `def`-обработчик FastAPI выполняет в threadpool, что подходит для синхронных библиотек, но расходует потоки. Блокирующий код в async-функции нужно выносить в executor или использовать асинхронную библиотеку.'
+  accepted_alternatives:
+  - async def работает в event loop и не терпит блокировок; обычный def уходит в threadpool, поэтому синхронный драйвер базы лучше использовать там.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: async def работает в event loop и не терпит блокировок; обычный def уходит в threadpool, поэтому синхронный драйвер базы лучше использовать там.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про разницу сред выполнения, но не объясняет последствия блокировки. Не хватает: async def работает в event loop и не терпит блокировок; обычный def уходит в threadpool, поэтому синхронный драйвер базы лучше использовать там.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: async def работает в event loop и не терпит блокировок; обычный def уходит в threadpool, поэтому синхронный драйвер базы лучше использовать там.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: async def работает в event loop и не терпит блокировок; обычный def уходит в threadpool, поэтому синхронный драйвер базы лучше использовать там.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про разницу сред выполнения, но не объясняет последствия блокировки. Отсутствуют: async def работает в event loop и не терпит блокировок; обычный def уходит в threadpool, поэтому синхронный драйвер базы лучше использовать там.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: async def работает в event loop и не терпит блокировок; обычный def уходит в threadpool, поэтому синхронный драйвер базы лучше использовать там.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: event loop обрабатывает задачи кооперативно, поэтому синхронное ожидание в нём блокирует все корутины.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про разницу сред выполнения, но не объясняет последствия блокировки. Не показано: event loop обрабатывает задачи кооперативно, поэтому синхронное ожидание в нём блокирует все корутины.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: event loop обрабатывает задачи кооперативно, поэтому синхронное ожидание в нём блокирует все корутины.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины event loop и threadpool отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (event loop и threadpool) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины event loop и threadpool.
+  sources:
+  - title: 'FastAPI: Concurrency and async / await'
+    url: https://fastapi.tiangolo.com/async/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: FastAPI: Concurrency and async / await — Concurrency and async / await. Подтверждено: async def работает в event loop и не терпит блокировок; обычный def уходит в threadpool, поэтому синхронный драйвер базы лучше использовать там.'
+    note: ''
+  reviewer_evidence: 'Документация FastAPI описывает параметры запроса, Pydantic-модели, зависимости, sync/async endpoints, middleware, lifespan и background tasks. Проверенные разделы: FastAPI: Concurrency and async / await — Concurrency and async / await. Подтверждаемый тезис: async def работает в event loop и не терпит блокировок; обычный def уходит в threadpool, поэтому синхронный драйвер базы лучше использовать там.'
+- question_id: q-backend-fastapi-request-handling-middle-02
+  specialization_slug: backend
+  technology_slug: fastapi
+  topic_slug: request-handling
+  level: middle
+  version: 1
+  statement: Зачем нужен `response_model` и как он влияет на данные, которые возвращает обработчик?
+  reference_answer: '`response_model` описывает схему ответа и фильтрует возвращаемые данные: поля, которых нет в модели, не попадают клиенту. Он также участвует в генерации OpenAPI и валидации результата. Это защищает от случайной утечки внутренних полей, но требует явно включать всё, что действительно нужно отдать.'
+  accepted_alternatives:
+  - Модель ответа ограничивает и валидирует выходные поля, поэтому лишние ключи из словаря не уйдут клиенту.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Модель ответа ограничивает и валидирует выходные поля, поэтому лишние ключи из словаря не уйдут клиенту.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про схему ответа, но не говорит про фильтрацию лишних полей. Не хватает: Модель ответа ограничивает и валидирует выходные поля, поэтому лишние ключи из словаря не уйдут клиенту.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Модель ответа ограничивает и валидирует выходные поля, поэтому лишние ключи из словаря не уйдут клиенту.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Модель ответа ограничивает и валидирует выходные поля, поэтому лишние ключи из словаря не уйдут клиенту.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про схему ответа, но не говорит про фильтрацию лишних полей. Отсутствуют: Модель ответа ограничивает и валидирует выходные поля, поэтому лишние ключи из словаря не уйдут клиенту.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Модель ответа ограничивает и валидирует выходные поля, поэтому лишние ключи из словаря не уйдут клиенту.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: FastAPI сериализует результат через объявленную модель, а не отдаёт исходный объект целиком; причина в том, что `response_model` описывает схему ответа и фильтрует возвращаемые данные: поля, которых нет в модели, не попадают клиенту.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про схему ответа, но не говорит про фильтрацию лишних полей. Не показано: FastAPI сериализует результат через объявленную модель, а не отдаёт исходный объект целиком; причина в том, что `response_model` описывает схему ответа и фильтрует возвращаемые данные: поля, которых нет в модели, не попадают клиенту.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: FastAPI сериализует результат через объявленную модель, а не отдаёт исходный объект целиком; причина в том, что `response_model` описывает схему ответа и фильтрует возвращаемые данные: поля, которых нет в модели, не попадают клиенту.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины response_model и сериализация отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (response_model и сериализация) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины response_model и сериализация.
+  sources:
+  - title: 'FastAPI: Response Model'
+    url: https://fastapi.tiangolo.com/tutorial/response-model/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: FastAPI: Response Model — Response Model — filtering and validation. Подтверждено: Модель ответа ограничивает и валидирует выходные поля, поэтому лишние ключи из словаря не уйдут клиенту.'
+    note: ''
+  reviewer_evidence: 'Документация FastAPI описывает параметры запроса, Pydantic-модели, зависимости, sync/async endpoints, middleware, lifespan и background tasks. Проверенные разделы: FastAPI: Response Model — Response Model — filtering and validation. Подтверждаемый тезис: Модель ответа ограничивает и валидирует выходные поля, поэтому лишние ключи из словаря не уйдут клиенту.'
+- question_id: q-backend-fastapi-request-handling-middle-03
+  specialization_slug: backend
+  technology_slug: fastapi
+  topic_slug: request-handling
+  level: middle
+  version: 1
+  statement: Как в FastAPI соотносятся middleware и зависимости, и почему порядок middleware имеет значение?
+  reference_answer: Middleware оборачивает весь HTTP-запрос и выполняется до маршрутизации и после формирования ответа, поэтому подходит для логирования, заголовков и общих ограничений. Зависимости выполняются в контексте конкретного маршрута и могут использовать его параметры. Порядок middleware влияет на то, кто первым увидит запрос и последним — ответ, поэтому его нужно проверять и тестировать.
+  accepted_alternatives:
+  - Middleware работает на уровне приложения вокруг запроса, а Depends — на уровне маршрута; вложение middleware определяет порядок обработки.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Middleware работает на уровне приложения вокруг запроса, а Depends — на уровне маршрута; вложение middleware определяет порядок обработки.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: различает уровни, но не объясняет влияние порядка. Не хватает: Middleware работает на уровне приложения вокруг запроса, а Depends — на уровне маршрута; вложение middleware определяет порядок обработки.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Middleware работает на уровне приложения вокруг запроса, а Depends — на уровне маршрута; вложение middleware определяет порядок обработки.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Middleware работает на уровне приложения вокруг запроса, а Depends — на уровне маршрута; вложение middleware определяет порядок обработки.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: различает уровни, но не объясняет влияние порядка. Отсутствуют: Middleware работает на уровне приложения вокруг запроса, а Depends — на уровне маршрута; вложение middleware определяет порядок обработки.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Middleware работает на уровне приложения вокруг запроса, а Depends — на уровне маршрута; вложение middleware определяет порядок обработки.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: middleware образуют стек вокруг приложения, поэтому внешний слой видит запрос раньше, а ответ позже.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: различает уровни, но не объясняет влияние порядка. Не показано: middleware образуют стек вокруг приложения, поэтому внешний слой видит запрос раньше, а ответ позже.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: middleware образуют стек вокруг приложения, поэтому внешний слой видит запрос раньше, а ответ позже.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины middleware и маршрут отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (middleware и маршрут) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины middleware и маршрут.
+  sources:
+  - title: 'FastAPI: Middleware'
+    url: https://fastapi.tiangolo.com/advanced/middleware/
+    accessed: '2026-12-05'
+  - title: 'FastAPI: Dependencies'
+    url: https://fastapi.tiangolo.com/tutorial/dependencies/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: FastAPI: Middleware — Middleware; FastAPI: Dependencies — Dependencies — Depends and yield. Подтверждено: Middleware работает на уровне приложения вокруг запроса, а Depends — на уровне маршрута; вложение middleware определяет порядок обработки.'
+    note: ''
+  reviewer_evidence: 'Документация FastAPI описывает параметры запроса, Pydantic-модели, зависимости, sync/async endpoints, middleware, lifespan и background tasks. Проверенные разделы: FastAPI: Middleware — Middleware; FastAPI: Dependencies — Dependencies — Depends and yield. Подтверждаемый тезис: Middleware работает на уровне приложения вокруг запроса, а Depends — на уровне маршрута; вложение middleware определяет порядок обработки.'
+- question_id: q-backend-fastapi-request-handling-senior-01
+  specialization_slug: backend
+  technology_slug: fastapi
+  topic_slug: request-handling
+  level: senior
+  version: 1
+  statement: Как организовать общие ресурсы приложения через lifespan и почему нельзя создавать их на каждый запрос?
+  reference_answer: '`lifespan` — асинхронный контекстный менеджер, который выполняет код при старте и корректно освобождает ресурсы при остановке приложения. В нём удобно создавать пул соединений, клиентов и кеши, а затем получать их через зависимости. Создание дорогого клиента на каждый запрос увеличивает задержку и расход ресурсов, а глобальные изменяемые объекты без управления временем жизни усложняют остановку.'
+  accepted_alternatives:
+  - Общие клиенты и пулы поднимают в lifespan и раздают через зависимости; на каждый запрос их создавать расточительно и рискованно.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Общие клиенты и пулы поднимают в lifespan и раздают через зависимости; на каждый запрос их создавать расточительно и рискованно.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про старт и остановку, но не связывает с зависимостями и стоимостью ресурсов. Не хватает: Общие клиенты и пулы поднимают в lifespan и раздают через зависимости; на каждый запрос их создавать расточительно и рискованно.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Общие клиенты и пулы поднимают в lifespan и раздают через зависимости; на каждый запрос их создавать расточительно и рискованно.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Общие клиенты и пулы поднимают в lifespan и раздают через зависимости; на каждый запрос их создавать расточительно и рискованно.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про старт и остановку, но не связывает с зависимостями и стоимостью ресурсов. Отсутствуют: Общие клиенты и пулы поднимают в lifespan и раздают через зависимости; на каждый запрос их создавать расточительно и рискованно.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Общие клиенты и пулы поднимают в lifespan и раздают через зависимости; на каждый запрос их создавать расточительно и рискованно.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: lifespan привязывает ресурс к жизненному циклу приложения, а не к отдельному HTTP-запросу.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про старт и остановку, но не связывает с зависимостями и стоимостью ресурсов. Не показано: lifespan привязывает ресурс к жизненному циклу приложения, а не к отдельному HTTP-запросу.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: lifespan привязывает ресурс к жизненному циклу приложения, а не к отдельному HTTP-запросу.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины lifespan и пул соединений отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (lifespan и пул соединений) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины lifespan и пул соединений.
+  sources:
+  - title: 'FastAPI: Lifespan Events'
+    url: https://fastapi.tiangolo.com/advanced/events/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: FastAPI: Lifespan Events — Lifespan Events. Подтверждено: Общие клиенты и пулы поднимают в lifespan и раздают через зависимости; на каждый запрос их создавать расточительно и рискованно.'
+    note: ''
+  reviewer_evidence: 'Документация FastAPI описывает параметры запроса, Pydantic-модели, зависимости, sync/async endpoints, middleware, lifespan и background tasks. Проверенные разделы: FastAPI: Lifespan Events — Lifespan Events. Подтверждаемый тезис: Общие клиенты и пулы поднимают в lifespan и раздают через зависимости; на каждый запрос их создавать расточительно и рискованно.'
+- question_id: q-backend-fastapi-request-handling-senior-02
+  specialization_slug: backend
+  technology_slug: fastapi
+  topic_slug: request-handling
+  level: senior
+  version: 1
+  statement: Как обрабатывать ошибки валидации и прикладные исключения в FastAPI, не смешивая их с успешным ответом?
+  reference_answer: Для прикладных ошибок используют `HTTPException` или собственные исключения с зарегистрированным обработчиком, который возвращает единый формат тела и корректный статус. Ошибки валидации приходят как `RequestValidationError` и по умолчанию дают 422; их можно переопределить, сохранив машиночитаемые детали. Важно не возвращать 200 с полем error, иначе клиенты и мониторинг не смогут отличить сбой от успеха.
+  accepted_alternatives:
+  - Прикладные исключения ловят handler-ом и отдают 4xx/5xx с одинаковой схемой; ошибки Pydantic обрабатывают отдельно через RequestValidationError.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Прикладные исключения ловят handler-ом и отдают 4xx/5xx с одинаковой схемой; ошибки Pydantic обрабатывают отдельно через RequestValidationError.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про HTTPException, но не различает валидацию и прикладные ошибки. Не хватает: Прикладные исключения ловят handler-ом и отдают 4xx/5xx с одинаковой схемой; ошибки Pydantic обрабатывают отдельно через RequestValidationError.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Прикладные исключения ловят handler-ом и отдают 4xx/5xx с одинаковой схемой; ошибки Pydantic обрабатывают отдельно через RequestValidationError.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Прикладные исключения ловят handler-ом и отдают 4xx/5xx с одинаковой схемой; ошибки Pydantic обрабатывают отдельно через RequestValidationError.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про HTTPException, но не различает валидацию и прикладные ошибки. Отсутствуют: Прикладные исключения ловят handler-ом и отдают 4xx/5xx с одинаковой схемой; ошибки Pydantic обрабатывают отдельно через RequestValidationError.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Прикладные исключения ловят handler-ом и отдают 4xx/5xx с одинаковой схемой; ошибки Pydantic обрабатывают отдельно через RequestValidationError.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: FastAPI маршрутизирует исключения через зарегистрированные handlers до сериализации ответа, поэтому формат можно централизовать.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про HTTPException, но не различает валидацию и прикладные ошибки. Не показано: FastAPI маршрутизирует исключения через зарегистрированные handlers до сериализации ответа, поэтому формат можно централизовать.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: FastAPI маршрутизирует исключения через зарегистрированные handlers до сериализации ответа, поэтому формат можно централизовать.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины HTTPException и RequestValidationError отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (HTTPException и RequestValidationError) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины HTTPException и RequestValidationError.
+  sources:
+  - title: 'FastAPI: Handling Errors'
+    url: https://fastapi.tiangolo.com/tutorial/handling-errors/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: FastAPI: Handling Errors — Handling Errors — HTTPException and RequestValidationError. Подтверждено: Прикладные исключения ловят handler-ом и отдают 4xx/5xx с одинаковой схемой; ошибки Pydantic обрабатывают отдельно через RequestValidationError.'
+    note: ''
+  reviewer_evidence: 'Документация FastAPI описывает параметры запроса, Pydantic-модели, зависимости, sync/async endpoints, middleware, lifespan и background tasks. Проверенные разделы: FastAPI: Handling Errors — Handling Errors — HTTPException and RequestValidationError. Подтверждаемый тезис: Прикладные исключения ловят handler-ом и отдают 4xx/5xx с одинаковой схемой; ошибки Pydantic обрабатывают отдельно через RequestValidationError.'
+- question_id: q-backend-fastapi-request-handling-senior-03
+  specialization_slug: backend
+  technology_slug: fastapi
+  topic_slug: request-handling
+  level: senior
+  version: 1
+  statement: Для каких задач подходят `BackgroundTasks` в FastAPI и где проходит граница их надёжности?
+  reference_answer: '`BackgroundTasks` выполняет функцию после отправки ответа в том же процессе приложения. Это подходит для коротких необязательных действий, например отправки уведомления, но не для гарантированной или долгой обработки. При падении процесса задача теряется, повторов и распределения между воркерами нет, поэтому критичные задания выносят в очередь с собственным хранилищем и ретраями.'
+  accepted_alternatives:
+  - BackgroundTasks — это выполнение после ответа внутри процесса; для гарантий, ретраев и масштабирования нужна внешняя очередь.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: BackgroundTasks — это выполнение после ответа внутри процесса; для гарантий, ретраев и масштабирования нужна внешняя очередь.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про выполнение после ответа, но не говорит о потере задач и ретраях. Не хватает: BackgroundTasks — это выполнение после ответа внутри процесса; для гарантий, ретраев и масштабирования нужна внешняя очередь.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: BackgroundTasks — это выполнение после ответа внутри процесса; для гарантий, ретраев и масштабирования нужна внешняя очередь.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: BackgroundTasks — это выполнение после ответа внутри процесса; для гарантий, ретраев и масштабирования нужна внешняя очередь.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про выполнение после ответа, но не говорит о потере задач и ретраях. Отсутствуют: BackgroundTasks — это выполнение после ответа внутри процесса; для гарантий, ретраев и масштабирования нужна внешняя очередь.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: BackgroundTasks — это выполнение после ответа внутри процесса; для гарантий, ретраев и масштабирования нужна внешняя очередь.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: задача живёт в памяти процесса, поэтому её судьба неотделима от судьбы процесса и не сохраняется между рестартами.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про выполнение после ответа, но не говорит о потере задач и ретраях. Не показано: задача живёт в памяти процесса, поэтому её судьба неотделима от судьбы процесса и не сохраняется между рестартами.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: задача живёт в памяти процесса, поэтому её судьба неотделима от судьбы процесса и не сохраняется между рестартами.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины BackgroundTasks и очередь задач отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (BackgroundTasks и очередь задач) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины BackgroundTasks и очередь задач.
+  sources:
+  - title: 'FastAPI: Background Tasks'
+    url: https://fastapi.tiangolo.com/tutorial/background-tasks/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: FastAPI: Background Tasks — Background Tasks. Подтверждено: BackgroundTasks — это выполнение после ответа внутри процесса; для гарантий, ретраев и масштабирования нужна внешняя очередь.'
+    note: ''
+  reviewer_evidence: 'Документация FastAPI описывает параметры запроса, Pydantic-модели, зависимости, sync/async endpoints, middleware, lifespan и background tasks. Проверенные разделы: FastAPI: Background Tasks — Background Tasks. Подтверждаемый тезис: BackgroundTasks — это выполнение после ответа внутри процесса; для гарантий, ретраев и масштабирования нужна внешняя очередь.'

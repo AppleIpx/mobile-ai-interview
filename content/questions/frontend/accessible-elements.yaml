@@ -1,0 +1,689 @@
+specialization_slug: frontend
+technology_slug: accessibility
+topic_slug: accessible-elements
+topic_name: 'Accessibility: доступные элементы'
+questions:
+- question_id: q-frontend-accessibility-accessible-elements-junior-01
+  specialization_slug: frontend
+  technology_slug: accessibility
+  topic_slug: accessible-elements
+  level: junior
+  version: 1
+  statement: Как правильно задать альтернативный текст изображения и когда допустим пустой `alt`?
+  reference_answer: '`alt` должен передавать смысл изображения в контексте страницы, а не описывать каждый пиксель. Для декоративного изображения, которое не добавляет информации, используют пустой `alt=""`, чтобы вспомогательные технологии его пропустили. Если изображение является ссылкой или кнопкой, alt должен описывать действие.'
+  accepted_alternatives:
+  - Содержательный alt описывает смысл, декоративный — пустой alt; для изображения-кнопки текст должен называть действие.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Содержательный alt описывает смысл, декоративный — пустой alt; для изображения-кнопки текст должен называть действие.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про описание, но не про декоративные изображения. Не хватает: Содержательный alt описывает смысл, декоративный — пустой alt; для изображения-кнопки текст должен называть действие.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Содержательный alt описывает смысл, декоративный — пустой alt; для изображения-кнопки текст должен называть действие.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Содержательный alt описывает смысл, декоративный — пустой alt; для изображения-кнопки текст должен называть действие.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про описание, но не про декоративные изображения. Отсутствуют: Содержательный alt описывает смысл, декоративный — пустой alt; для изображения-кнопки текст должен называть действие.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Содержательный alt описывает смысл, декоративный — пустой alt; для изображения-кнопки текст должен называть действие.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: альтернативный текст заменяет изображение в невизуальном представлении, поэтому он должен нести ту же функцию.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про описание, но не про декоративные изображения. Не показано: альтернативный текст заменяет изображение в невизуальном представлении, поэтому он должен нести ту же функцию.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: альтернативный текст заменяет изображение в невизуальном представлении, поэтому он должен нести ту же функцию.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины alt и decorative image отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (alt и decorative image) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины alt и decorative image.
+  sources:
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Accessibility — HTML accessibility — semantics and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждено: Содержательный alt описывает смысл, декоративный — пустой alt; для изображения-кнопки текст должен называть действие.'
+    note: ''
+  reviewer_evidence: 'WCAG 2.2 Quick Reference, MDN Accessibility и ARIA Authoring Practices описывают alt, подписи, фокус, роли, контраст, live regions и паттерны виджетов. Проверенные разделы: MDN: Accessibility — HTML accessibility — semantics and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждаемый тезис: Содержательный alt описывает смысл, декоративный — пустой alt; для изображения-кнопки текст должен называть действие.'
+- question_id: q-frontend-accessibility-accessible-elements-junior-02
+  specialization_slug: frontend
+  technology_slug: accessibility
+  topic_slug: accessible-elements
+  level: junior
+  version: 1
+  statement: Почему поле ввода должно иметь доступное имя и как его связать с видимой подписью?
+  reference_answer: 'Доступное имя сообщает вспомогательным технологиям назначение поля. Его задают через `label for` и `id` поля или через `aria-label`, если визуальная подпись недоступна. Placeholder не заменяет label: он исчезает при вводе и часто имеет низкий контраст.'
+  accepted_alternatives:
+  - Имя нужно для озвучивания; связывают через label for/id, а placeholder не считается полноценной подписью.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Имя нужно для озвучивания; связывают через label for/id, а placeholder не считается полноценной подписью.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про label, но не про доступное имя и placeholder. Не хватает: Имя нужно для озвучивания; связывают через label for/id, а placeholder не считается полноценной подписью.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Имя нужно для озвучивания; связывают через label for/id, а placeholder не считается полноценной подписью.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Имя нужно для озвучивания; связывают через label for/id, а placeholder не считается полноценной подписью.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про label, но не про доступное имя и placeholder. Отсутствуют: Имя нужно для озвучивания; связывают через label for/id, а placeholder не считается полноценной подписью.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Имя нужно для озвучивания; связывают через label for/id, а placeholder не считается полноценной подписью.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: доступное имя вычисляется из связанной подписи или атрибута, а не из визуального соседства.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про label, но не про доступное имя и placeholder. Не показано: доступное имя вычисляется из связанной подписи или атрибута, а не из визуального соседства.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: доступное имя вычисляется из связанной подписи или атрибута, а не из визуального соседства.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины accessible name и label отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (accessible name и label) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины accessible name и label.
+  sources:
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Accessibility — HTML accessibility — semantics and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждено: Имя нужно для озвучивания; связывают через label for/id, а placeholder не считается полноценной подписью.'
+    note: ''
+  reviewer_evidence: 'WCAG 2.2 Quick Reference, MDN Accessibility и ARIA Authoring Practices описывают alt, подписи, фокус, роли, контраст, live regions и паттерны виджетов. Проверенные разделы: MDN: Accessibility — HTML accessibility — semantics and ARIA; W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждаемый тезис: Имя нужно для озвучивания; связывают через label for/id, а placeholder не считается полноценной подписью.'
+- question_id: q-frontend-accessibility-accessible-elements-junior-03
+  specialization_slug: frontend
+  technology_slug: accessibility
+  topic_slug: accessible-elements
+  level: junior
+  version: 1
+  statement: Что такое логичный порядок фокуса и почему `tabindex` с положительным значением считается проблемным?
+  reference_answer: Порядок фокуса должен соответствовать визуальному и смысловому порядку страницы, чтобы клавиатурный пользователь не терялся. Положительный `tabindex` вырывает элемент из естественного порядка и создаёт непредсказуемую последовательность. Обычно достаточно нативных интерактивных элементов, а `tabindex="-1"` используют для программного фокуса.
+  accepted_alternatives:
+  - Фокус должен идти по смыслу страницы; tabindex больше нуля переопределяет порядок и путает, поэтому лучше нативные элементы.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Фокус должен идти по смыслу страницы; tabindex больше нуля переопределяет порядок и путает, поэтому лучше нативные элементы.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про tabindex, но не про естественный порядок. Не хватает: Фокус должен идти по смыслу страницы; tabindex больше нуля переопределяет порядок и путает, поэтому лучше нативные элементы.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Фокус должен идти по смыслу страницы; tabindex больше нуля переопределяет порядок и путает, поэтому лучше нативные элементы.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Фокус должен идти по смыслу страницы; tabindex больше нуля переопределяет порядок и путает, поэтому лучше нативные элементы.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про tabindex, но не про естественный порядок. Отсутствуют: Фокус должен идти по смыслу страницы; tabindex больше нуля переопределяет порядок и путает, поэтому лучше нативные элементы.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Фокус должен идти по смыслу страницы; tabindex больше нуля переопределяет порядок и путает, поэтому лучше нативные элементы.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: браузер строит порядок обхода из DOM и нативных элементов, а ручное число нарушает эту модель.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про tabindex, но не про естественный порядок. Не показано: браузер строит порядок обхода из DOM и нативных элементов, а ручное число нарушает эту модель.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: браузер строит порядок обхода из DOM и нативных элементов, а ручное число нарушает эту модель.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины focus order и tabindex отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (focus order и tabindex) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины focus order и tabindex.
+  sources:
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust; MDN: Accessibility — HTML accessibility — semantics and ARIA. Подтверждено: Фокус должен идти по смыслу страницы; tabindex больше нуля переопределяет порядок и путает, поэтому лучше нативные элементы.'
+    note: ''
+  reviewer_evidence: 'WCAG 2.2 Quick Reference, MDN Accessibility и ARIA Authoring Practices описывают alt, подписи, фокус, роли, контраст, live regions и паттерны виджетов. Проверенные разделы: W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust; MDN: Accessibility — HTML accessibility — semantics and ARIA. Подтверждаемый тезис: Фокус должен идти по смыслу страницы; tabindex больше нуля переопределяет порядок и путает, поэтому лучше нативные элементы.'
+- question_id: q-frontend-accessibility-accessible-elements-middle-01
+  specialization_slug: frontend
+  technology_slug: accessibility
+  topic_slug: accessible-elements
+  level: middle
+  version: 1
+  statement: Зачем нужны ARIA-роли, состояния и свойства и почему их недостаточно для интерактивного виджета?
+  reference_answer: ARIA-роль сообщает тип элемента, состояния вроде `aria-expanded` и свойства вроде `aria-controls` передают вспомогательным технологиям текущее поведение. Однако ARIA не добавляет клавиатурную обработку, управление фокусом и логику. Поэтому виджет должен сочетать корректную семантику с реальным поведением.
+  accepted_alternatives:
+  - ARIA описывает смысл и состояние для accessibility tree, но не реализует клавиши и фокус; без поведения это лишь декларация.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: ARIA описывает смысл и состояние для accessibility tree, но не реализует клавиши и фокус; без поведения это лишь декларация.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про роли, но не про отсутствие поведения. Не хватает: ARIA описывает смысл и состояние для accessibility tree, но не реализует клавиши и фокус; без поведения это лишь декларация.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: ARIA описывает смысл и состояние для accessibility tree, но не реализует клавиши и фокус; без поведения это лишь декларация.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: ARIA описывает смысл и состояние для accessibility tree, но не реализует клавиши и фокус; без поведения это лишь декларация.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про роли, но не про отсутствие поведения. Отсутствуют: ARIA описывает смысл и состояние для accessibility tree, но не реализует клавиши и фокус; без поведения это лишь декларация.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: ARIA описывает смысл и состояние для accessibility tree, но не реализует клавиши и фокус; без поведения это лишь декларация.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: дерево доступности описывает смысл, а интерактивность обеспечивается обработчиками и управлением фокусом.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про роли, но не про отсутствие поведения. Не показано: дерево доступности описывает смысл, а интерактивность обеспечивается обработчиками и управлением фокусом.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: дерево доступности описывает смысл, а интерактивность обеспечивается обработчиками и управлением фокусом.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины role и aria-expanded отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (role и aria-expanded) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины role и aria-expanded.
+  sources:
+  - title: 'W3C WAI: ARIA Authoring Practices Guide'
+    url: https://www.w3.org/WAI/ARIA/apg/
+    accessed: '2026-12-05'
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction; MDN: Accessibility — HTML accessibility — semantics and ARIA. Подтверждено: ARIA описывает смысл и состояние для accessibility tree, но не реализует клавиши и фокус; без поведения это лишь декларация.'
+    note: ''
+  reviewer_evidence: 'WCAG 2.2 Quick Reference, MDN Accessibility и ARIA Authoring Practices описывают alt, подписи, фокус, роли, контраст, live regions и паттерны виджетов. Проверенные разделы: W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction; MDN: Accessibility — HTML accessibility — semantics and ARIA. Подтверждаемый тезис: ARIA описывает смысл и состояние для accessibility tree, но не реализует клавиши и фокус; без поведения это лишь декларация.'
+- question_id: q-frontend-accessibility-accessible-elements-middle-02
+  specialization_slug: frontend
+  technology_slug: accessibility
+  topic_slug: accessible-elements
+  level: middle
+  version: 1
+  statement: Почему недостаточно различать состояния только цветом и какие требования к контрасту предъявляет WCAG?
+  reference_answer: Пользователи с нарушением цветовосприятия могут не различить оттенки, поэтому статус дублируют текстом, иконкой или формой. WCAG для обычного текста уровня AA требует контраст не ниже 4.5:1, для крупного — 3:1; для элементов интерфейса и графики — 3:1. Контраст проверяют для реальных цветов и состояний, включая hover и focus; неактивные элементы WCAG 1.4.3 не требует, но их всё равно стоит делать различимыми.
+  accepted_alternatives:
+  - Цвет не должен быть единственным носителем смысла; текст AA 4.5:1, крупный и UI — 3:1, состояния тоже проверяют.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Цвет не должен быть единственным носителем смысла; текст AA 4.5:1, крупный и UI — 3:1, состояния тоже проверяют.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про цвет, но не про конкретные пороги контраста. Не хватает: Цвет не должен быть единственным носителем смысла; текст AA 4.5:1, крупный и UI — 3:1, состояния тоже проверяют.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Цвет не должен быть единственным носителем смысла; текст AA 4.5:1, крупный и UI — 3:1, состояния тоже проверяют.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Цвет не должен быть единственным носителем смысла; текст AA 4.5:1, крупный и UI — 3:1, состояния тоже проверяют.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про цвет, но не про конкретные пороги контраста. Отсутствуют: Цвет не должен быть единственным носителем смысла; текст AA 4.5:1, крупный и UI — 3:1, состояния тоже проверяют.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Цвет не должен быть единственным носителем смысла; текст AA 4.5:1, крупный и UI — 3:1, состояния тоже проверяют.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: информация должна сохраняться при разных способах восприятия, а контраст обеспечивает читаемость при слабом зрении; причина в том, что Контраст проверяют для реальных цветов и состояний, включая hover и focus; неактивные элементы WCAG 1.4.3 не требует, но их всё равно стоит делать различимыми.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про цвет, но не про конкретные пороги контраста. Не показано: информация должна сохраняться при разных способах восприятия, а контраст обеспечивает читаемость при слабом зрении; причина в том, что Контраст проверяют для реальных цветов и состояний, включая hover и focus; неактивные элементы WCAG 1.4.3 не требует, но их всё равно стоит делать различимыми.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: информация должна сохраняться при разных способах восприятия, а контраст обеспечивает читаемость при слабом зрении; причина в том, что Контраст проверяют для реальных цветов и состояний, включая hover и focus; неактивные элементы WCAG 1.4.3 не требует, но их всё равно стоит делать различимыми.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины contrast ratio и WCAG AA отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (contrast ratio и WCAG AA) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины contrast ratio и WCAG AA.
+  sources:
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждено: Цвет не должен быть единственным носителем смысла; текст AA 4.5:1, крупный и UI — 3:1, состояния тоже проверяют.'
+    note: ''
+  reviewer_evidence: 'WCAG 2.2 Quick Reference, MDN Accessibility и ARIA Authoring Practices описывают alt, подписи, фокус, роли, контраст, live regions и паттерны виджетов. Проверенные разделы: W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждаемый тезис: Цвет не должен быть единственным носителем смысла; текст AA 4.5:1, крупный и UI — 3:1, состояния тоже проверяют.'
+- question_id: q-frontend-accessibility-accessible-elements-middle-03
+  specialization_slug: frontend
+  technology_slug: accessibility
+  topic_slug: accessible-elements
+  level: middle
+  version: 1
+  statement: Как управлять фокусом при открытии модального диалога и возврате к странице?
+  reference_answer: При открытии диалога фокус переносят внутрь, обычно на первый интерактивный элемент или заголовок, и удерживают в пределах диалога. Фоновый контент делают недоступным для фокуса и вспомогательных технологий. После закрытия фокус возвращают на элемент, который открыл диалог, чтобы пользователь не потерял контекст.
+  accepted_alternatives:
+  - Фокус входит в диалог, циклически остаётся внутри, а после закрытия возвращается к кнопке-триггеру; фон блокируется.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Фокус входит в диалог, циклически остаётся внутри, а после закрытия возвращается к кнопке-триггеру; фон блокируется.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про перенос фокуса, но не про возврат и блокировку фона. Не хватает: Фокус входит в диалог, циклически остаётся внутри, а после закрытия возвращается к кнопке-триггеру; фон блокируется.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Фокус входит в диалог, циклически остаётся внутри, а после закрытия возвращается к кнопке-триггеру; фон блокируется.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Фокус входит в диалог, циклически остаётся внутри, а после закрытия возвращается к кнопке-триггеру; фон блокируется.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про перенос фокуса, но не про возврат и блокировку фона. Отсутствуют: Фокус входит в диалог, циклически остаётся внутри, а после закрытия возвращается к кнопке-триггеру; фон блокируется.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Фокус входит в диалог, циклически остаётся внутри, а после закрытия возвращается к кнопке-триггеру; фон блокируется.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: модальный диалог создаёт отдельный контекст взаимодействия, поэтому фокус должен быть ограничен и восстановлен.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про перенос фокуса, но не про возврат и блокировку фона. Не показано: модальный диалог создаёт отдельный контекст взаимодействия, поэтому фокус должен быть ограничен и восстановлен.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: модальный диалог создаёт отдельный контекст взаимодействия, поэтому фокус должен быть ограничен и восстановлен.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины focus trap и modal dialog отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (focus trap и modal dialog) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины focus trap и modal dialog.
+  sources:
+  - title: 'W3C WAI: ARIA Authoring Practices Guide'
+    url: https://www.w3.org/WAI/ARIA/apg/
+    accessed: '2026-12-05'
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction; W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждено: Фокус входит в диалог, циклически остаётся внутри, а после закрытия возвращается к кнопке-триггеру; фон блокируется.'
+    note: ''
+  reviewer_evidence: 'WCAG 2.2 Quick Reference, MDN Accessibility и ARIA Authoring Practices описывают alt, подписи, фокус, роли, контраст, live regions и паттерны виджетов. Проверенные разделы: W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction; W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждаемый тезис: Фокус входит в диалог, циклически остаётся внутри, а после закрытия возвращается к кнопке-триггеру; фон блокируется.'
+- question_id: q-frontend-accessibility-accessible-elements-senior-01
+  specialization_slug: frontend
+  technology_slug: accessibility
+  topic_slug: accessible-elements
+  level: senior
+  version: 1
+  statement: Как работают live regions и почему `aria-live` не гарантирует, что сообщение будет озвучено?
+  reference_answer: Live region сообщает вспомогательным технологиям об изменениях содержимого без перемещения фокуса. `aria-live="polite"` ждёт паузы, `assertive` прерывает пользователя; роль `status` или `alert` задаёт похожее поведение. Регион должен существовать в DOM до обновления, а слишком частые изменения могут быть пропущены или заглушены настройками пользователя.
+  accepted_alternatives:
+  - Live region анонсирует динамические изменения; он должен быть в DOM заранее, а politeness и настройки влияют на озвучивание.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Live region анонсирует динамические изменения; он должен быть в DOM заранее, а politeness и настройки влияют на озвучивание.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про aria-live, но не про предварительное существование региона. Не хватает: Live region анонсирует динамические изменения; он должен быть в DOM заранее, а politeness и настройки влияют на озвучивание.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Live region анонсирует динамические изменения; он должен быть в DOM заранее, а politeness и настройки влияют на озвучивание.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Live region анонсирует динамические изменения; он должен быть в DOM заранее, а politeness и настройки влияют на озвучивание.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про aria-live, но не про предварительное существование региона. Отсутствуют: Live region анонсирует динамические изменения; он должен быть в DOM заранее, а politeness и настройки влияют на озвучивание.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Live region анонсирует динамические изменения; он должен быть в DOM заранее, а politeness и настройки влияют на озвучивание.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: анонс строится на наблюдаемом изменении уже существующего узла, а не на его появлении; причина в том, что `aria-live="polite"` ждёт паузы, `assertive` прерывает пользователя; роль `status` или `alert` задаёт похожее поведение.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про aria-live, но не про предварительное существование региона. Не показано: анонс строится на наблюдаемом изменении уже существующего узла, а не на его появлении; причина в том, что `aria-live="polite"` ждёт паузы, `assertive` прерывает пользователя; роль `status` или `alert` задаёт похожее поведение.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: анонс строится на наблюдаемом изменении уже существующего узла, а не на его появлении; причина в том, что `aria-live="polite"` ждёт паузы, `assertive` прерывает пользователя; роль `status` или `alert` задаёт похожее поведение.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины live region и aria-live отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (live region и aria-live) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины live region и aria-live.
+  sources:
+  - title: 'W3C WAI: ARIA Authoring Practices Guide'
+    url: https://www.w3.org/WAI/ARIA/apg/
+    accessed: '2026-12-05'
+  - title: 'MDN: Accessibility'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction; MDN: Accessibility — HTML accessibility — semantics and ARIA. Подтверждено: Live region анонсирует динамические изменения; он должен быть в DOM заранее, а politeness и настройки влияют на озвучивание.'
+    note: ''
+  reviewer_evidence: 'WCAG 2.2 Quick Reference, MDN Accessibility и ARIA Authoring Practices описывают alt, подписи, фокус, роли, контраст, live regions и паттерны виджетов. Проверенные разделы: W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction; MDN: Accessibility — HTML accessibility — semantics and ARIA. Подтверждаемый тезис: Live region анонсирует динамические изменения; он должен быть в DOM заранее, а politeness и настройки влияют на озвучивание.'
+- question_id: q-frontend-accessibility-accessible-elements-senior-02
+  specialization_slug: frontend
+  technology_slug: accessibility
+  topic_slug: accessible-elements
+  level: senior
+  version: 1
+  statement: Что означают уровни соответствия WCAG A, AA и AAA и как проверять соответствие, не сводя его к автоматическому аудиту?
+  reference_answer: A — базовые требования, AA — распространённый целевой уровень, AAA — расширенные требования, которые не всегда применимы ко всему сайту. Автоматические инструменты находят часть проблем, но не оценивают смысл alt, логику фокуса и понятность. Полноценная проверка включает ручные сценарии с клавиатурой и вспомогательными технологиями.
+  accepted_alternatives:
+  - A/AA/AAA — возрастающие уровни; автоматика ловит лишь часть, поэтому нужны ручные проверки клавиатурой и screen reader.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: A/AA/AAA — возрастающие уровни; автоматика ловит лишь часть, поэтому нужны ручные проверки клавиатурой и screen reader.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает уровни, но не ограничения автоматических проверок. Не хватает: A/AA/AAA — возрастающие уровни; автоматика ловит лишь часть, поэтому нужны ручные проверки клавиатурой и screen reader.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: A/AA/AAA — возрастающие уровни; автоматика ловит лишь часть, поэтому нужны ручные проверки клавиатурой и screen reader.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: A/AA/AAA — возрастающие уровни; автоматика ловит лишь часть, поэтому нужны ручные проверки клавиатурой и screen reader.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает уровни, но не ограничения автоматических проверок. Отсутствуют: A/AA/AAA — возрастающие уровни; автоматика ловит лишь часть, поэтому нужны ручные проверки клавиатурой и screen reader.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: A/AA/AAA — возрастающие уровни; автоматика ловит лишь часть, поэтому нужны ручные проверки клавиатурой и screen reader.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: доступность включает смысловые и поведенческие требования, которые нельзя полностью вывести из разметки.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает уровни, но не ограничения автоматических проверок. Не показано: доступность включает смысловые и поведенческие требования, которые нельзя полностью вывести из разметки.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: доступность включает смысловые и поведенческие требования, которые нельзя полностью вывести из разметки.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины WCAG A и WCAG AA отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (WCAG A и WCAG AA) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины WCAG A и WCAG AA.
+  sources:
+  - title: 'W3C WAI: WCAG 2.2 Quick Reference'
+    url: https://www.w3.org/WAI/WCAG22/quickref/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждено: A/AA/AAA — возрастающие уровни; автоматика ловит лишь часть, поэтому нужны ручные проверки клавиатурой и screen reader.'
+    note: ''
+  reviewer_evidence: 'WCAG 2.2 Quick Reference, MDN Accessibility и ARIA Authoring Practices описывают alt, подписи, фокус, роли, контраст, live regions и паттерны виджетов. Проверенные разделы: W3C WAI: WCAG 2.2 Quick Reference — Perceivable, Operable, Understandable, Robust. Подтверждаемый тезис: A/AA/AAA — возрастающие уровни; автоматика ловит лишь часть, поэтому нужны ручные проверки клавиатурой и screen reader.'
+- question_id: q-frontend-accessibility-accessible-elements-senior-03
+  specialization_slug: frontend
+  technology_slug: accessibility
+  topic_slug: accessible-elements
+  level: senior
+  version: 1
+  statement: Как выбрать клавиатурный паттерн для кастомного виджета и почему ARIA Authoring Practices — не готовая реализация?
+  reference_answer: 'Паттерн выбирают по типу взаимодействия: например, для раскрывающегося списка важны стрелки, Enter, Escape и управление фокусом. ARIA Authoring Practices описывает ожидаемые роли, состояния и клавиши, но не даёт готового кода и не учитывает все продукты. Реализацию нужно тестировать с клавиатурой и screen reader, а при возможности предпочитать нативные элементы.'
+  accepted_alternatives:
+  - APG задаёт ожидаемое поведение и клавиши, но реализацию и тестирование делают отдельно; нативный элемент проще и надёжнее.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: APG задаёт ожидаемое поведение и клавиши, но реализацию и тестирование делают отдельно; нативный элемент проще и надёжнее.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про клавиши, но не про ответственность реализации. Не хватает: APG задаёт ожидаемое поведение и клавиши, но реализацию и тестирование делают отдельно; нативный элемент проще и надёжнее.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: APG задаёт ожидаемое поведение и клавиши, но реализацию и тестирование делают отдельно; нативный элемент проще и надёжнее.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: APG задаёт ожидаемое поведение и клавиши, но реализацию и тестирование делают отдельно; нативный элемент проще и надёжнее.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про клавиши, но не про ответственность реализации. Отсутствуют: APG задаёт ожидаемое поведение и клавиши, но реализацию и тестирование делают отдельно; нативный элемент проще и надёжнее.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: APG задаёт ожидаемое поведение и клавиши, но реализацию и тестирование делают отдельно; нативный элемент проще и надёжнее.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: паттерн описывает контракт взаимодействия, а не код, поэтому соответствие ему нужно доказывать поведением.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про клавиши, но не про ответственность реализации. Не показано: паттерн описывает контракт взаимодействия, а не код, поэтому соответствие ему нужно доказывать поведением.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: паттерн описывает контракт взаимодействия, а не код, поэтому соответствие ему нужно доказывать поведением.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины APG и keyboard pattern отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (APG и keyboard pattern) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины APG и keyboard pattern.
+  sources:
+  - title: 'W3C WAI: ARIA Authoring Practices Guide'
+    url: https://www.w3.org/WAI/ARIA/apg/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction. Подтверждено: APG задаёт ожидаемое поведение и клавиши, но реализацию и тестирование делают отдельно; нативный элемент проще и надёжнее.'
+    note: ''
+  reviewer_evidence: 'WCAG 2.2 Quick Reference, MDN Accessibility и ARIA Authoring Practices описывают alt, подписи, фокус, роли, контраст, live regions и паттерны виджетов. Проверенные разделы: W3C WAI: ARIA Authoring Practices Guide — ARIA Authoring Practices — patterns and keyboard interaction. Подтверждаемый тезис: APG задаёт ожидаемое поведение и клавиши, но реализацию и тестирование делают отдельно; нативный элемент проще и надёжнее.'

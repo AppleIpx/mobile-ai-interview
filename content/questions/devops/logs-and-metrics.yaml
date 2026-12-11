@@ -1,0 +1,680 @@
+specialization_slug: devops
+technology_slug: observability
+topic_slug: logs-and-metrics
+topic_name: 'Observability: логи и метрики'
+questions:
+- question_id: q-devops-observability-logs-and-metrics-junior-01
+  specialization_slug: devops
+  technology_slug: observability
+  topic_slug: logs-and-metrics
+  level: junior
+  version: 1
+  statement: Чем логи, метрики и трейсы различаются по назначению и стоимости хранения?
+  reference_answer: Логи — отдельные события с контекстом, метрики — числовые агрегаты во времени, трейсы — путь запроса через сервисы. Логи подробны, но дороги по объёму; метрики компактны и хорошо агрегируются; трейсы связывают операции в распределённой системе. Поэтому сигналы дополняют друг друга.
+  accepted_alternatives:
+  - Логи показывают событие, метрики — числовой тренд, трейсы — путь запроса; логи объёмнее и дороже, метрики дешевле для агрегатов.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Логи показывают событие, метрики — числовой тренд, трейсы — путь запроса; логи объёмнее и дороже, метрики дешевле для агрегатов.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про логи и метрики, но не трейсы. Не хватает: Логи показывают событие, метрики — числовой тренд, трейсы — путь запроса; логи объёмнее и дороже, метрики дешевле для агрегатов.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Логи показывают событие, метрики — числовой тренд, трейсы — путь запроса; логи объёмнее и дороже, метрики дешевле для агрегатов.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Логи показывают событие, метрики — числовой тренд, трейсы — путь запроса; логи объёмнее и дороже, метрики дешевле для агрегатов.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про логи и метрики, но не трейсы. Отсутствуют: Логи показывают событие, метрики — числовой тренд, трейсы — путь запроса; логи объёмнее и дороже, метрики дешевле для агрегатов.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Логи показывают событие, метрики — числовой тренд, трейсы — путь запроса; логи объёмнее и дороже, метрики дешевле для агрегатов.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: разные сигналы отвечают на разные вопросы, поэтому нельзя заменить один другим без потери информации.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про логи и метрики, но не трейсы. Не показано: разные сигналы отвечают на разные вопросы, поэтому нельзя заменить один другим без потери информации.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: разные сигналы отвечают на разные вопросы, поэтому нельзя заменить один другим без потери информации.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины metric и trace отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (metric и trace) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины metric и trace.
+  sources:
+  - title: 'OpenTelemetry: Signals'
+    url: https://opentelemetry.io/docs/concepts/signals/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: OpenTelemetry: Signals — Signals — traces, metrics, logs. Подтверждено: Логи показывают событие, метрики — числовой тренд, трейсы — путь запроса; логи объёмнее и дороже, метрики дешевле для агрегатов.'
+    note: ''
+  reviewer_evidence: 'OpenTelemetry, Prometheus и Google SRE описывают сигналы наблюдаемости, типы метрик, SLI/SLO, алерты и распределённый трейсинг. Проверенные разделы: OpenTelemetry: Signals — Signals — traces, metrics, logs. Подтверждаемый тезис: Логи показывают событие, метрики — числовой тренд, трейсы — путь запроса; логи объёмнее и дороже, метрики дешевле для агрегатов.'
+- question_id: q-devops-observability-logs-and-metrics-junior-02
+  specialization_slug: devops
+  technology_slug: observability
+  topic_slug: logs-and-metrics
+  level: junior
+  version: 1
+  statement: Зачем писать структурные логи и почему строковый текст с переменными сложнее анализировать?
+  reference_answer: Структурный лог содержит поля вроде уровня, времени, идентификатора запроса и имени операции. По ним можно фильтровать и агрегировать без хрупких regex. Свободный текст удобен человеку, но плохо разбирается автоматически и требует парсинга.
+  accepted_alternatives:
+  - Структурные логи дают поля для фильтрации и агрегации; текст с переменными трудно разбирать машинно.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Структурные логи дают поля для фильтрации и агрегации; текст с переменными трудно разбирать машинно.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про поля, но не про агрегацию. Не хватает: Структурные логи дают поля для фильтрации и агрегации; текст с переменными трудно разбирать машинно.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Структурные логи дают поля для фильтрации и агрегации; текст с переменными трудно разбирать машинно.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Структурные логи дают поля для фильтрации и агрегации; текст с переменными трудно разбирать машинно.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про поля, но не про агрегацию. Отсутствуют: Структурные логи дают поля для фильтрации и агрегации; текст с переменными трудно разбирать машинно.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Структурные логи дают поля для фильтрации и агрегации; текст с переменными трудно разбирать машинно.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: лог — это данные, а не только сообщение для чтения глазами; причина в том, что Структурный лог содержит поля вроде уровня, времени, идентификатора запроса и имени операции.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про поля, но не про агрегацию. Не показано: лог — это данные, а не только сообщение для чтения глазами; причина в том, что Структурный лог содержит поля вроде уровня, времени, идентификатора запроса и имени операции.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: лог — это данные, а не только сообщение для чтения глазами; причина в том, что Структурный лог содержит поля вроде уровня, времени, идентификатора запроса и имени операции.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины structured log и field отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (structured log и field) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины structured log и field.
+  sources:
+  - title: 'OpenTelemetry: Logs'
+    url: https://opentelemetry.io/docs/concepts/signals/logs/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: OpenTelemetry: Logs — Logs — structured log records. Подтверждено: Структурные логи дают поля для фильтрации и агрегации; текст с переменными трудно разбирать машинно.'
+    note: ''
+  reviewer_evidence: 'OpenTelemetry, Prometheus и Google SRE описывают сигналы наблюдаемости, типы метрик, SLI/SLO, алерты и распределённый трейсинг. Проверенные разделы: OpenTelemetry: Logs — Logs — structured log records. Подтверждаемый тезис: Структурные логи дают поля для фильтрации и агрегации; текст с переменными трудно разбирать машинно.'
+- question_id: q-devops-observability-logs-and-metrics-junior-03
+  specialization_slug: devops
+  technology_slug: observability
+  topic_slug: logs-and-metrics
+  level: junior
+  version: 1
+  statement: Чем counter, gauge и histogram различаются в метриках и для чего каждый нужен?
+  reference_answer: Counter только увеличивается и подходит для числа запросов или ошибок. Gauge отражает текущее значение, например использование памяти. Histogram распределяет наблюдения по бакетам и позволяет считать квантили и средние за интервал.
+  accepted_alternatives:
+  - Counter растёт, gauge показывает текущее, histogram даёт распределение; выбор зависит от вопроса к метрике.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Counter растёт, gauge показывает текущее, histogram даёт распределение; выбор зависит от вопроса к метрике.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает counter, но путает gauge/histogram. Не хватает: Counter растёт, gauge показывает текущее, histogram даёт распределение; выбор зависит от вопроса к метрике.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Counter растёт, gauge показывает текущее, histogram даёт распределение; выбор зависит от вопроса к метрике.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Counter растёт, gauge показывает текущее, histogram даёт распределение; выбор зависит от вопроса к метрике.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает counter, но путает gauge/histogram. Отсутствуют: Counter растёт, gauge показывает текущее, histogram даёт распределение; выбор зависит от вопроса к метрике.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Counter растёт, gauge показывает текущее, histogram даёт распределение; выбор зависит от вопроса к метрике.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: тип метрики определяет допустимые операции и смысл агрегации; причина в том, что Histogram распределяет наблюдения по бакетам и позволяет считать квантили и средние за интервал.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает counter, но путает gauge/histogram. Не показано: тип метрики определяет допустимые операции и смысл агрегации; причина в том, что Histogram распределяет наблюдения по бакетам и позволяет считать квантили и средние за интервал.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: тип метрики определяет допустимые операции и смысл агрегации; причина в том, что Histogram распределяет наблюдения по бакетам и позволяет считать квантили и средние за интервал.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины counter и histogram отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (counter и histogram) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины counter и histogram.
+  sources:
+  - title: 'Prometheus: Metric types'
+    url: https://prometheus.io/docs/concepts/metric_types/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Prometheus: Metric types — Metric types — counter, gauge, histogram, summary. Подтверждено: Counter растёт, gauge показывает текущее, histogram даёт распределение; выбор зависит от вопроса к метрике.'
+    note: ''
+  reviewer_evidence: 'OpenTelemetry, Prometheus и Google SRE описывают сигналы наблюдаемости, типы метрик, SLI/SLO, алерты и распределённый трейсинг. Проверенные разделы: Prometheus: Metric types — Metric types — counter, gauge, histogram, summary. Подтверждаемый тезис: Counter растёт, gauge показывает текущее, histogram даёт распределение; выбор зависит от вопроса к метрике.'
+- question_id: q-devops-observability-logs-and-metrics-middle-01
+  specialization_slug: devops
+  technology_slug: observability
+  topic_slug: logs-and-metrics
+  level: middle
+  version: 1
+  statement: Что такое методы RED и USE и какие сигналы они предлагают отслеживать?
+  reference_answer: 'RED для сервисов: rate запросов, errors и duration. USE для ресурсов: utilization, saturation и errors. RED отвечает на вопрос о здоровье сервиса, USE — о состоянии ресурса, поэтому их применяют на разных уровнях.'
+  accepted_alternatives:
+  - RED — запросы, ошибки, задержка; USE — загрузка, насыщение, ошибки ресурсов.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: RED — запросы, ошибки, задержка; USE — загрузка, насыщение, ошибки ресурсов.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает один метод, но не второй. Не хватает: RED — запросы, ошибки, задержка; USE — загрузка, насыщение, ошибки ресурсов.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: RED — запросы, ошибки, задержка; USE — загрузка, насыщение, ошибки ресурсов.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: RED — запросы, ошибки, задержка; USE — загрузка, насыщение, ошибки ресурсов.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает один метод, но не второй. Отсутствуют: RED — запросы, ошибки, задержка; USE — загрузка, насыщение, ошибки ресурсов.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: RED — запросы, ошибки, задержка; USE — загрузка, насыщение, ошибки ресурсов.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: наблюдаемость строится вокруг вопросов, а не вокруг произвольного набора графиков; причина в том, что RED отвечает на вопрос о здоровье сервиса, USE — о состоянии ресурса, поэтому их применяют на разных уровнях.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает один метод, но не второй. Не показано: наблюдаемость строится вокруг вопросов, а не вокруг произвольного набора графиков; причина в том, что RED отвечает на вопрос о здоровье сервиса, USE — о состоянии ресурса, поэтому их применяют на разных уровнях.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: наблюдаемость строится вокруг вопросов, а не вокруг произвольного набора графиков; причина в том, что RED отвечает на вопрос о здоровье сервиса, USE — о состоянии ресурса, поэтому их применяют на разных уровнях.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины RED и USE отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (RED и USE) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины RED и USE.
+  sources:
+  - title: 'Google SRE Book: Monitoring Distributed Systems'
+    url: https://sre.google/sre-book/monitoring-distributed-systems/
+    accessed: '2026-12-05'
+  - title: 'Prometheus: Metric types'
+    url: https://prometheus.io/docs/concepts/metric_types/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Google SRE Book: Monitoring Distributed Systems — Monitoring Distributed Systems — symptoms, SLOs, alerting; Prometheus: Metric types — Metric types — counter, gauge, histogram, summary. Подтверждено: RED — запросы, ошибки, задержка; USE — загрузка, насыщение, ошибки ресурсов.'
+    note: ''
+  reviewer_evidence: 'OpenTelemetry, Prometheus и Google SRE описывают сигналы наблюдаемости, типы метрик, SLI/SLO, алерты и распределённый трейсинг. Проверенные разделы: Google SRE Book: Monitoring Distributed Systems — Monitoring Distributed Systems — symptoms, SLOs, alerting; Prometheus: Metric types — Metric types — counter, gauge, histogram, summary. Подтверждаемый тезис: RED — запросы, ошибки, задержка; USE — загрузка, насыщение, ошибки ресурсов.'
+- question_id: q-devops-observability-logs-and-metrics-middle-02
+  specialization_slug: devops
+  technology_slug: observability
+  topic_slug: logs-and-metrics
+  level: middle
+  version: 1
+  statement: Почему высокая кардинальность меток дорога и как её контролировать?
+  reference_answer: Каждая уникальная комбинация меток создаёт отдельный временной ряд, который хранится и индексируется. Пользовательский id, URL с параметрами или произвольная ошибка могут взорвать число рядов. Метки делают ограниченными и стабильными, а детали переносят в логи или трейсы.
+  accepted_alternatives:
+  - Уникальные метки множат ряды и стоимость; оставляют ограниченный набор измерений, детали уходят в логи.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Уникальные метки множат ряды и стоимость; оставляют ограниченный набор измерений, детали уходят в логи.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про стоимость, но не про перенос деталей. Не хватает: Уникальные метки множат ряды и стоимость; оставляют ограниченный набор измерений, детали уходят в логи.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Уникальные метки множат ряды и стоимость; оставляют ограниченный набор измерений, детали уходят в логи.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Уникальные метки множат ряды и стоимость; оставляют ограниченный набор измерений, детали уходят в логи.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про стоимость, но не про перенос деталей. Отсутствуют: Уникальные метки множат ряды и стоимость; оставляют ограниченный набор измерений, детали уходят в логи.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Уникальные метки множат ряды и стоимость; оставляют ограниченный набор измерений, детали уходят в логи.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: метрика хранит ряд на каждую комбинацию измерений, поэтому неограниченные значения разрушают модель.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про стоимость, но не про перенос деталей. Не показано: метрика хранит ряд на каждую комбинацию измерений, поэтому неограниченные значения разрушают модель.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: метрика хранит ряд на каждую комбинацию измерений, поэтому неограниченные значения разрушают модель.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины cardinality и label отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (cardinality и label) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины cardinality и label.
+  sources:
+  - title: 'Prometheus: Metric types'
+    url: https://prometheus.io/docs/concepts/metric_types/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Prometheus: Metric types — Metric types — counter, gauge, histogram, summary. Подтверждено: Уникальные метки множат ряды и стоимость; оставляют ограниченный набор измерений, детали уходят в логи.'
+    note: ''
+  reviewer_evidence: 'OpenTelemetry, Prometheus и Google SRE описывают сигналы наблюдаемости, типы метрик, SLI/SLO, алерты и распределённый трейсинг. Проверенные разделы: Prometheus: Metric types — Metric types — counter, gauge, histogram, summary. Подтверждаемый тезис: Уникальные метки множат ряды и стоимость; оставляют ограниченный набор измерений, детали уходят в логи.'
+- question_id: q-devops-observability-logs-and-metrics-middle-03
+  specialization_slug: devops
+  technology_slug: observability
+  topic_slug: logs-and-metrics
+  level: middle
+  version: 1
+  statement: Почему алерты лучше строить на симптомах, а не на каждой внутренней причине?
+  reference_answer: 'Симптом — то, что чувствует пользователь: ошибки, задержка, недоступность. Причин может быть много, и алерт на каждую создаёт шум. Алерт на симптом показывает реальное влияние, а метрики причин помогают диагностике.'
+  accepted_alternatives:
+  - Алерт на пользовательский симптом отражает impact, а алерты на все причины дают шум; причины смотрят при разборе.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Алерт на пользовательский симптом отражает impact, а алерты на все причины дают шум; причины смотрят при разборе.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про шум, но не про impact. Не хватает: Алерт на пользовательский симптом отражает impact, а алерты на все причины дают шум; причины смотрят при разборе.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Алерт на пользовательский симптом отражает impact, а алерты на все причины дают шум; причины смотрят при разборе.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Алерт на пользовательский симптом отражает impact, а алерты на все причины дают шум; причины смотрят при разборе.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про шум, но не про impact. Отсутствуют: Алерт на пользовательский симптом отражает impact, а алерты на все причины дают шум; причины смотрят при разборе.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Алерт на пользовательский симптом отражает impact, а алерты на все причины дают шум; причины смотрят при разборе.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: оповещение должно реагировать на нарушение обещания, а не на любое отклонение внутри; причина в том, что Алерт на симптом показывает реальное влияние, а метрики причин помогают диагностике.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про шум, но не про impact. Не показано: оповещение должно реагировать на нарушение обещания, а не на любое отклонение внутри; причина в том, что Алерт на симптом показывает реальное влияние, а метрики причин помогают диагностике.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: оповещение должно реагировать на нарушение обещания, а не на любое отклонение внутри; причина в том, что Алерт на симптом показывает реальное влияние, а метрики причин помогают диагностике.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины symptom-based alert и impact отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (symptom-based alert и impact) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины symptom-based alert и impact.
+  sources:
+  - title: 'Google SRE Book: Monitoring Distributed Systems'
+    url: https://sre.google/sre-book/monitoring-distributed-systems/
+    accessed: '2026-12-05'
+  - title: 'Google SRE Book: Service Level Objectives'
+    url: https://sre.google/sre-book/service-level-objectives/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Google SRE Book: Monitoring Distributed Systems — Monitoring Distributed Systems — symptoms, SLOs, alerting; Google SRE Book: Service Level Objectives — Service Level Objectives — SLI, SLO, error budget. Подтверждено: Алерт на пользовательский симптом отражает impact, а алерты на все причины дают шум; причины смотрят при разборе.'
+    note: ''
+  reviewer_evidence: 'OpenTelemetry, Prometheus и Google SRE описывают сигналы наблюдаемости, типы метрик, SLI/SLO, алерты и распределённый трейсинг. Проверенные разделы: Google SRE Book: Monitoring Distributed Systems — Monitoring Distributed Systems — symptoms, SLOs, alerting; Google SRE Book: Service Level Objectives — Service Level Objectives — SLI, SLO, error budget. Подтверждаемый тезис: Алерт на пользовательский симптом отражает impact, а алерты на все причины дают шум; причины смотрят при разборе.'
+- question_id: q-devops-observability-logs-and-metrics-senior-01
+  specialization_slug: devops
+  technology_slug: observability
+  topic_slug: logs-and-metrics
+  level: senior
+  version: 1
+  statement: Как работает распределённый трейсинг и зачем нужен context propagation между сервисами?
+  reference_answer: Трейс состоит из span-ов, связанных общим trace id и родительскими отношениями. Контекст передаётся через заголовки, чтобы сервисы продолжили один трейс, а не создали отдельные. Без propagation невозможно увидеть полный путь запроса и найти узкое место.
+  accepted_alternatives:
+  - Trace id и parent span передаются между сервисами; без этого каждый сервис показывает изолированный фрагмент.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Trace id и parent span передаются между сервисами; без этого каждый сервис показывает изолированный фрагмент.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про span, но не про передачу контекста. Не хватает: Trace id и parent span передаются между сервисами; без этого каждый сервис показывает изолированный фрагмент.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Trace id и parent span передаются между сервисами; без этого каждый сервис показывает изолированный фрагмент.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Trace id и parent span передаются между сервисами; без этого каждый сервис показывает изолированный фрагмент.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про span, но не про передачу контекста. Отсутствуют: Trace id и parent span передаются между сервисами; без этого каждый сервис показывает изолированный фрагмент.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Trace id и parent span передаются между сервисами; без этого каждый сервис показывает изолированный фрагмент.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: распределённый запрос существует как единая причинная цепочка только благодаря передаче контекста.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про span, но не про передачу контекста. Не показано: распределённый запрос существует как единая причинная цепочка только благодаря передаче контекста.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: распределённый запрос существует как единая причинная цепочка только благодаря передаче контекста.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины trace и context propagation отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (trace и context propagation) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины trace и context propagation.
+  sources:
+  - title: 'OpenTelemetry: Signals'
+    url: https://opentelemetry.io/docs/concepts/signals/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: OpenTelemetry: Signals — Signals — traces, metrics, logs. Подтверждено: Trace id и parent span передаются между сервисами; без этого каждый сервис показывает изолированный фрагмент.'
+    note: ''
+  reviewer_evidence: 'OpenTelemetry, Prometheus и Google SRE описывают сигналы наблюдаемости, типы метрик, SLI/SLO, алерты и распределённый трейсинг. Проверенные разделы: OpenTelemetry: Signals — Signals — traces, metrics, logs. Подтверждаемый тезис: Trace id и parent span передаются между сервисами; без этого каждый сервис показывает изолированный фрагмент.'
+- question_id: q-devops-observability-logs-and-metrics-senior-02
+  specialization_slug: devops
+  technology_slug: observability
+  topic_slug: logs-and-metrics
+  level: senior
+  version: 1
+  statement: Как определить SLI и SLO и как error budget влияет на решения о релизах?
+  reference_answer: SLI — измеряемый показатель качества, например доля успешных запросов или задержка. SLO задаёт целевое значение SLI за период, а error budget — допустимый объём нарушений. Когда бюджет исчерпан, команда замедляет рискованные изменения и занимается надёжностью.
+  accepted_alternatives:
+  - SLI измеряет, SLO задаёт цель, error budget — допустимый остаток; исчерпание меняет приоритеты релизов.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: SLI измеряет, SLO задаёт цель, error budget — допустимый остаток; исчерпание меняет приоритеты релизов.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает SLI/SLO, но не error budget. Не хватает: SLI измеряет, SLO задаёт цель, error budget — допустимый остаток; исчерпание меняет приоритеты релизов.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: SLI измеряет, SLO задаёт цель, error budget — допустимый остаток; исчерпание меняет приоритеты релизов.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: SLI измеряет, SLO задаёт цель, error budget — допустимый остаток; исчерпание меняет приоритеты релизов.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает SLI/SLO, но не error budget. Отсутствуют: SLI измеряет, SLO задаёт цель, error budget — допустимый остаток; исчерпание меняет приоритеты релизов.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: SLI измеряет, SLO задаёт цель, error budget — допустимый остаток; исчерпание меняет приоритеты релизов.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: надёжность становится управляемой, когда допустимый риск выражен числом.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает SLI/SLO, но не error budget. Не показано: надёжность становится управляемой, когда допустимый риск выражен числом.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: надёжность становится управляемой, когда допустимый риск выражен числом.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины SLI и error budget отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (SLI и error budget) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины SLI и error budget.
+  sources:
+  - title: 'Google SRE Book: Service Level Objectives'
+    url: https://sre.google/sre-book/service-level-objectives/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Google SRE Book: Service Level Objectives — Service Level Objectives — SLI, SLO, error budget. Подтверждено: SLI измеряет, SLO задаёт цель, error budget — допустимый остаток; исчерпание меняет приоритеты релизов.'
+    note: ''
+  reviewer_evidence: 'OpenTelemetry, Prometheus и Google SRE описывают сигналы наблюдаемости, типы метрик, SLI/SLO, алерты и распределённый трейсинг. Проверенные разделы: Google SRE Book: Service Level Objectives — Service Level Objectives — SLI, SLO, error budget. Подтверждаемый тезис: SLI измеряет, SLO задаёт цель, error budget — допустимый остаток; исчерпание меняет приоритеты релизов.'
+- question_id: q-devops-observability-logs-and-metrics-senior-03
+  specialization_slug: devops
+  technology_slug: observability
+  topic_slug: logs-and-metrics
+  level: senior
+  version: 1
+  statement: Как sampling, retention и стоимость хранения влияют на наблюдаемость и какие компромиссы выбирать?
+  reference_answer: Полное хранение всех логов и трейсов дорого, поэтому применяют sampling и сроки хранения. Сэмплирование трейсов снижает объём, но может пропустить редкий инцидент; логи ошибок часто хранят дольше, чем отладочные. Политику выбирают по цене расследования и требованиям аудита.
+  accepted_alternatives:
+  - Sampling и retention снижают стоимость, но теряют детали; ошибки хранят дольше, отладку — короче.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Sampling и retention снижают стоимость, но теряют детали; ошибки хранят дольше, отладку — короче.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про стоимость, но не про потерю редких событий. Не хватает: Sampling и retention снижают стоимость, но теряют детали; ошибки хранят дольше, отладку — короче.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Sampling и retention снижают стоимость, но теряют детали; ошибки хранят дольше, отладку — короче.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Sampling и retention снижают стоимость, но теряют детали; ошибки хранят дольше, отладку — короче.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про стоимость, но не про потерю редких событий. Отсутствуют: Sampling и retention снижают стоимость, но теряют детали; ошибки хранят дольше, отладку — короче.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Sampling и retention снижают стоимость, но теряют детали; ошибки хранят дольше, отладку — короче.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: наблюдаемость ограничена бюджетом, поэтому важность сигнала определяет, что хранить дольше и полнее.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про стоимость, но не про потерю редких событий. Не показано: наблюдаемость ограничена бюджетом, поэтому важность сигнала определяет, что хранить дольше и полнее.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: наблюдаемость ограничена бюджетом, поэтому важность сигнала определяет, что хранить дольше и полнее.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины sampling и retention отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (sampling и retention) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины sampling и retention.
+  sources:
+  - title: 'OpenTelemetry: Sampling'
+    url: https://opentelemetry.io/docs/concepts/sampling/
+    accessed: '2026-12-05'
+  - title: 'OpenTelemetry: Signals'
+    url: https://opentelemetry.io/docs/concepts/signals/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: OpenTelemetry: Sampling — Sampling — head and tail sampling; OpenTelemetry: Signals — Signals — traces, metrics, logs. Подтверждено: Sampling и retention снижают стоимость, но теряют детали; ошибки хранят дольше, отладку — короче.'
+    note: ''
+  reviewer_evidence: 'OpenTelemetry, Prometheus и Google SRE описывают сигналы наблюдаемости, типы метрик, SLI/SLO, алерты и распределённый трейсинг. Проверенные разделы: OpenTelemetry: Sampling — Sampling — head and tail sampling; OpenTelemetry: Signals — Signals — traces, metrics, logs. Подтверждаемый тезис: Sampling и retention снижают стоимость, но теряют детали; ошибки хранят дольше, отладку — короче.'

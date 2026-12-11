@@ -1,0 +1,122 @@
+name: aiinterview-test
+
+services:
+  postgres:
+    image: postgres:18.6-bookworm
+    env_file:
+      - ../.env.test
+    environment:
+      POSTGRES_DB: aiinterview_test
+      POSTGRES_USER: ${POSTGRES_USER:-aiinterview}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks:
+      - internal
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -h 127.0.0.1",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  redis:
+    image: redis:8.10.3
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - redis_data:/data
+    networks:
+      - internal
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep -q PONG",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    env_file:
+      - ../.env.test
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: aiinterview_test
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_DB: "0"
+      GIGACHAT_CREDENTIALS: ""
+      GIGACHAT_BASE_URL: http://127.0.0.1:1/v1
+      GIGACHAT_AUTH_URL: http://127.0.0.1:1/oauth
+      # Gunicorn-сервис, к которому ходит proxy, проверяет реальный rate limit.
+      # Сам тестовый процесс дополнительно запускается с RATE_LIMIT_ENABLED=0.
+      RATE_LIMIT_ENABLED: "1"
+      PRIVATE_MEDIA_ROOT: /app/private-media
+      CATALOG_CONTENT_ROOT: /content
+      TEST_PROXY_URL: http://proxy:8080
+      TEST_PROXY_TLS_URL: https://proxy:8443
+      TEST_TLS_CA: /test-tls/server.crt
+      TZ: UTC
+    volumes:
+      - ../.local/tls-test/server.crt:/test-tls/server.crt:ro
+      - ../content:/content:ro
+    networks:
+      - internal
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import sys, urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3).status == 200 else 1)",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  proxy:
+    image: nginx:1.29-alpine
+    volumes:
+      - ../infra/proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../.local/tls-test/server.crt:/etc/nginx/tls/server.crt:ro
+      - ../.local/tls-test/server.key:/etc/nginx/tls/server.key:ro
+    networks:
+      - internal
+    expose:
+      - "8080"
+      - "8443"
+    depends_on:
+      backend:
+        condition: service_started
+
+networks:
+  internal:
+    name: aiinterview_test_internal
+    driver: bridge
+
+volumes:
+  postgres_data:
+    name: aiinterview_test_postgres_data
+  redis_data:
+    name: aiinterview_test_redis_data

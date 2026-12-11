@@ -1,0 +1,683 @@
+specialization_slug: frontend
+technology_slug: http-rest
+topic_slug: data-exchange
+topic_name: 'HTTP/REST: обмен данными'
+questions:
+- question_id: q-frontend-http-rest-data-exchange-junior-01
+  specialization_slug: frontend
+  technology_slug: http-rest
+  topic_slug: data-exchange
+  level: junior
+  version: 1
+  statement: Из каких частей состоят HTTP-запрос и ответ и где в них передаются метаданные?
+  reference_answer: 'Запрос содержит метод, целевой URL, версию HTTP, заголовки и необязательное тело. Ответ содержит статус, заголовки и тело. Заголовки передают метаданные: тип содержимого, авторизацию, кеширование и согласование форматов.'
+  accepted_alternatives:
+  - Запрос — метод, URL, заголовки и тело; ответ — статус, заголовки и тело; метаданные живут в заголовках.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Запрос — метод, URL, заголовки и тело; ответ — статус, заголовки и тело; метаданные живут в заголовках.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про метод и тело, но не про заголовки. Не хватает: Запрос — метод, URL, заголовки и тело; ответ — статус, заголовки и тело; метаданные живут в заголовках.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Запрос — метод, URL, заголовки и тело; ответ — статус, заголовки и тело; метаданные живут в заголовках.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Запрос — метод, URL, заголовки и тело; ответ — статус, заголовки и тело; метаданные живут в заголовках.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про метод и тело, но не про заголовки. Отсутствуют: Запрос — метод, URL, заголовки и тело; ответ — статус, заголовки и тело; метаданные живут в заголовках.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Запрос — метод, URL, заголовки и тело; ответ — статус, заголовки и тело; метаданные живут в заголовках.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: HTTP разделяет управляющие метаданные и полезную нагрузку, поэтому получатель может обработать тело по заголовкам.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про метод и тело, но не про заголовки. Не показано: HTTP разделяет управляющие метаданные и полезную нагрузку, поэтому получатель может обработать тело по заголовкам.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: HTTP разделяет управляющие метаданные и полезную нагрузку, поэтому получатель может обработать тело по заголовкам.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины HTTP request и headers отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (HTTP request и headers) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины HTTP request и headers.
+  sources:
+  - title: 'MDN: Overview of HTTP'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Overview of HTTP — Overview of HTTP — requests, responses, headers. Подтверждено: Запрос — метод, URL, заголовки и тело; ответ — статус, заголовки и тело; метаданные живут в заголовках.'
+    note: ''
+  reviewer_evidence: 'MDN и RFC 9111 описывают структуру HTTP-обмена, CORS, коды ответов и кеширование. Проверенные разделы: MDN: Overview of HTTP — Overview of HTTP — requests, responses, headers. Подтверждаемый тезис: Запрос — метод, URL, заголовки и тело; ответ — статус, заголовки и тело; метаданные живут в заголовках.'
+- question_id: q-frontend-http-rest-data-exchange-junior-02
+  specialization_slug: frontend
+  technology_slug: http-rest
+  topic_slug: data-exchange
+  level: junior
+  version: 1
+  statement: Зачем нужны заголовки `Content-Type` и `Accept` при обмене JSON?
+  reference_answer: '`Content-Type` сообщает формат тела запроса или ответа, например `application/json`. `Accept` сообщает, какие форматы готов принять клиент. Сервер может выбрать представление по `Accept` или вернуть 406, если не поддерживает ни один вариант.'
+  accepted_alternatives:
+  - Content-Type описывает фактическое тело, Accept — желаемый формат ответа; оба нужны для корректного разбора и согласования.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Content-Type описывает фактическое тело, Accept — желаемый формат ответа; оба нужны для корректного разбора и согласования.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про JSON, но не различает направления заголовков. Не хватает: Content-Type описывает фактическое тело, Accept — желаемый формат ответа; оба нужны для корректного разбора и согласования.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Content-Type описывает фактическое тело, Accept — желаемый формат ответа; оба нужны для корректного разбора и согласования.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Content-Type описывает фактическое тело, Accept — желаемый формат ответа; оба нужны для корректного разбора и согласования.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про JSON, но не различает направления заголовков. Отсутствуют: Content-Type описывает фактическое тело, Accept — желаемый формат ответа; оба нужны для корректного разбора и согласования.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Content-Type описывает фактическое тело, Accept — желаемый формат ответа; оба нужны для корректного разбора и согласования.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: один ресурс может иметь разные представления, поэтому формат тела и предпочтения клиента передаются отдельно.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про JSON, но не различает направления заголовков. Не показано: один ресурс может иметь разные представления, поэтому формат тела и предпочтения клиента передаются отдельно.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: один ресурс может иметь разные представления, поэтому формат тела и предпочтения клиента передаются отдельно.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Content-Type и Accept отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Content-Type и Accept) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Content-Type и Accept.
+  sources:
+  - title: 'MDN: HTTP headers'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: HTTP headers — HTTP headers — Content-Type, Accept, Vary, Authorization. Подтверждено: Content-Type описывает фактическое тело, Accept — желаемый формат ответа; оба нужны для корректного разбора и согласования.'
+    note: ''
+  reviewer_evidence: 'MDN и RFC 9111 описывают структуру HTTP-обмена, CORS, коды ответов и кеширование. Проверенные разделы: MDN: HTTP headers — HTTP headers — Content-Type, Accept, Vary, Authorization. Подтверждаемый тезис: Content-Type описывает фактическое тело, Accept — желаемый формат ответа; оба нужны для корректного разбора и согласования.'
+- question_id: q-frontend-http-rest-data-exchange-junior-03
+  specialization_slug: frontend
+  technology_slug: http-rest
+  topic_slug: data-exchange
+  level: junior
+  version: 1
+  statement: Как выбрать между статусами 200, 201 и 204 при успешной обработке запроса?
+  reference_answer: 200 означает успешный ответ с представлением или данными. 201 сообщает о создании ресурса и обычно содержит `Location` с его адресом. 204 означает успех без тела, например после удаления или команды, где возвращать нечего.
+  accepted_alternatives:
+  - 200 — обычный успех с телом, 201 — создан новый ресурс, 204 — успех без содержимого.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: 200 — обычный успех с телом, 201 — создан новый ресурс, 204 — успех без содержимого.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: различает часть кодов, но не 204. Не хватает: 200 — обычный успех с телом, 201 — создан новый ресурс, 204 — успех без содержимого.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: 200 — обычный успех с телом, 201 — создан новый ресурс, 204 — успех без содержимого.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: 200 — обычный успех с телом, 201 — создан новый ресурс, 204 — успех без содержимого.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: различает часть кодов, но не 204. Отсутствуют: 200 — обычный успех с телом, 201 — создан новый ресурс, 204 — успех без содержимого.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: 200 — обычный успех с телом, 201 — создан новый ресурс, 204 — успех без содержимого.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: статус описывает результат операции, поэтому наличие тела и создание ресурса отражаются разными кодами.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: различает часть кодов, но не 204. Не показано: статус описывает результат операции, поэтому наличие тела и создание ресурса отражаются разными кодами.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: статус описывает результат операции, поэтому наличие тела и создание ресурса отражаются разными кодами.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины 201 и 204 отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (201 и 204) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины 201 и 204.
+  sources:
+  - title: 'MDN: HTTP response status codes'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: HTTP response status codes — HTTP response status codes. Подтверждено: 200 — обычный успех с телом, 201 — создан новый ресурс, 204 — успех без содержимого.'
+    note: ''
+  reviewer_evidence: 'MDN и RFC 9111 описывают структуру HTTP-обмена, CORS, коды ответов и кеширование. Проверенные разделы: MDN: HTTP response status codes — HTTP response status codes. Подтверждаемый тезис: 200 — обычный успех с телом, 201 — создан новый ресурс, 204 — успех без содержимого.'
+- question_id: q-frontend-http-rest-data-exchange-middle-01
+  specialization_slug: frontend
+  technology_slug: http-rest
+  topic_slug: data-exchange
+  level: middle
+  version: 1
+  statement: Почему браузер отправляет preflight-запрос и что сервер должен вернуть для успешного CORS?
+  reference_answer: Preflight OPTIONS отправляется для запросов, которые не считаются простыми, например с нестандартным заголовком или методом. Сервер отвечает заголовками `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods` и `Access-Control-Allow-Headers`. Если нужный заголовок или метод не разрешён, браузер блокирует фактический запрос.
+  accepted_alternatives:
+  - Браузер заранее спрашивает разрешение через OPTIONS; сервер должен явно разрешить origin, метод и заголовки, иначе запрос не уйдёт.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Браузер заранее спрашивает разрешение через OPTIONS; сервер должен явно разрешить origin, метод и заголовки, иначе запрос не уйдёт.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про OPTIONS, но не про состав разрешающих заголовков. Не хватает: Браузер заранее спрашивает разрешение через OPTIONS; сервер должен явно разрешить origin, метод и заголовки, иначе запрос не уйдёт.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Браузер заранее спрашивает разрешение через OPTIONS; сервер должен явно разрешить origin, метод и заголовки, иначе запрос не уйдёт.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Браузер заранее спрашивает разрешение через OPTIONS; сервер должен явно разрешить origin, метод и заголовки, иначе запрос не уйдёт.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про OPTIONS, но не про состав разрешающих заголовков. Отсутствуют: Браузер заранее спрашивает разрешение через OPTIONS; сервер должен явно разрешить origin, метод и заголовки, иначе запрос не уйдёт.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Браузер заранее спрашивает разрешение через OPTIONS; сервер должен явно разрешить origin, метод и заголовки, иначе запрос не уйдёт.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: CORS — механизм браузера, поэтому сервер подтверждает межсайтовый доступ, а не клиентский код.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про OPTIONS, но не про состав разрешающих заголовков. Не показано: CORS — механизм браузера, поэтому сервер подтверждает межсайтовый доступ, а не клиентский код.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: CORS — механизм браузера, поэтому сервер подтверждает межсайтовый доступ, а не клиентский код.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины preflight и Access-Control-Allow-Origin отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (preflight и Access-Control-Allow-Origin) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины preflight и Access-Control-Allow-Origin.
+  sources:
+  - title: 'MDN: Cross-Origin Resource Sharing (CORS)'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Cross-Origin Resource Sharing (CORS) — CORS — preflight, request/response headers. Подтверждено: Браузер заранее спрашивает разрешение через OPTIONS; сервер должен явно разрешить origin, метод и заголовки, иначе запрос не уйдёт.'
+    note: ''
+  reviewer_evidence: 'MDN и RFC 9111 описывают структуру HTTP-обмена, CORS, коды ответов и кеширование. Проверенные разделы: MDN: Cross-Origin Resource Sharing (CORS) — CORS — preflight, request/response headers. Подтверждаемый тезис: Браузер заранее спрашивает разрешение через OPTIONS; сервер должен явно разрешить origin, метод и заголовки, иначе запрос не уйдёт.'
+- question_id: q-frontend-http-rest-data-exchange-middle-02
+  specialization_slug: frontend
+  technology_slug: http-rest
+  topic_slug: data-exchange
+  level: middle
+  version: 1
+  statement: Как `Cache-Control`, `ETag` и `Last-Modified` участвуют в кешировании HTTP-ответа?
+  reference_answer: '`Cache-Control` задаёт политику: можно ли кешировать, на сколько и кому. `ETag` и `Last-Modified` позволяют клиенту отправить условный запрос и получить 304, если представление не изменилось. Это экономит трафик, но требует корректного обновления версии на сервере.'
+  accepted_alternatives:
+  - Cache-Control задаёт срок и правила, ETag/Last-Modified позволяют проверить актуальность и получить 304 без тела.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Cache-Control задаёт срок и правила, ETag/Last-Modified позволяют проверить актуальность и получить 304 без тела.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про срок, но не про условную проверку. Не хватает: Cache-Control задаёт срок и правила, ETag/Last-Modified позволяют проверить актуальность и получить 304 без тела.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Cache-Control задаёт срок и правила, ETag/Last-Modified позволяют проверить актуальность и получить 304 без тела.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Cache-Control задаёт срок и правила, ETag/Last-Modified позволяют проверить актуальность и получить 304 без тела.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про срок, но не про условную проверку. Отсутствуют: Cache-Control задаёт срок и правила, ETag/Last-Modified позволяют проверить актуальность и получить 304 без тела.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Cache-Control задаёт срок и правила, ETag/Last-Modified позволяют проверить актуальность и получить 304 без тела.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: кеш хранит ответ и проверяет его версию, поэтому повторное использование зависит от метаданных актуальности; причина в том, что `ETag` и `Last-Modified` позволяют клиенту отправить условный запрос и получить 304, если представление не изменилось.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про срок, но не про условную проверку. Не показано: кеш хранит ответ и проверяет его версию, поэтому повторное использование зависит от метаданных актуальности; причина в том, что `ETag` и `Last-Modified` позволяют клиенту отправить условный запрос и получить 304, если представление не изменилось.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: кеш хранит ответ и проверяет его версию, поэтому повторное использование зависит от метаданных актуальности; причина в том, что `ETag` и `Last-Modified` позволяют клиенту отправить условный запрос и получить 304, если представление не изменилось.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Cache-Control и ETag отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Cache-Control и ETag) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Cache-Control и ETag.
+  sources:
+  - title: 'MDN: HTTP caching'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+    accessed: '2026-12-05'
+  - title: 'RFC 9111: HTTP Caching'
+    url: https://www.rfc-editor.org/rfc/rfc9111.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: HTTP caching — HTTP caching — freshness and validators; RFC 9111: HTTP Caching — Caching — freshness, validation, stored responses. Подтверждено: Cache-Control задаёт срок и правила, ETag/Last-Modified позволяют проверить актуальность и получить 304 без тела.'
+    note: ''
+  reviewer_evidence: 'MDN и RFC 9111 описывают структуру HTTP-обмена, CORS, коды ответов и кеширование. Проверенные разделы: MDN: HTTP caching — HTTP caching — freshness and validators; RFC 9111: HTTP Caching — Caching — freshness, validation, stored responses. Подтверждаемый тезис: Cache-Control задаёт срок и правила, ETag/Last-Modified позволяют проверить актуальность и получить 304 без тела.'
+- question_id: q-frontend-http-rest-data-exchange-middle-03
+  specialization_slug: frontend
+  technology_slug: http-rest
+  topic_slug: data-exchange
+  level: middle
+  version: 1
+  statement: Чем передача токена в `Authorization` отличается от cookie-аутентификации с точки зрения фронтенда?
+  reference_answer: Заголовок `Authorization` нужно явно добавлять к запросам, и он не прикладывается автоматически. Cookie браузер отправляет по правилам домена и пути, а для межсайтовых запросов нужны настройки credentials и CORS. Cookie удобнее для сессий, но требует защиты от CSRF; токен в заголовке снижает риск CSRF, но должен храниться безопасно.
+  accepted_alternatives:
+  - Authorization добавляют вручную и он не отправляется сам; cookie прикладывается браузером, требует credentials и защиты от CSRF.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Authorization добавляют вручную и он не отправляется сам; cookie прикладывается браузером, требует credentials и защиты от CSRF.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про ручное добавление, но не про CSRF и credentials. Не хватает: Authorization добавляют вручную и он не отправляется сам; cookie прикладывается браузером, требует credentials и защиты от CSRF.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Authorization добавляют вручную и он не отправляется сам; cookie прикладывается браузером, требует credentials и защиты от CSRF.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Authorization добавляют вручную и он не отправляется сам; cookie прикладывается браузером, требует credentials и защиты от CSRF.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про ручное добавление, но не про CSRF и credentials. Отсутствуют: Authorization добавляют вручную и он не отправляется сам; cookie прикладывается браузером, требует credentials и защиты от CSRF.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Authorization добавляют вручную и он не отправляется сам; cookie прикладывается браузером, требует credentials и защиты от CSRF.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: браузер сам управляет cookie, а прикладной заголовок контролирует код, поэтому модели угроз различаются.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про ручное добавление, но не про CSRF и credentials. Не показано: браузер сам управляет cookie, а прикладной заголовок контролирует код, поэтому модели угроз различаются.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: браузер сам управляет cookie, а прикладной заголовок контролирует код, поэтому модели угроз различаются.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Authorization и cookie отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Authorization и cookie) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Authorization и cookie.
+  sources:
+  - title: 'MDN: Using HTTP cookies'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+    accessed: '2026-12-05'
+  - title: 'MDN: HTTP headers'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Using HTTP cookies — Using HTTP cookies — domain, path, SameSite, Secure; MDN: HTTP headers — HTTP headers — Content-Type, Accept, Vary, Authorization. Подтверждено: Authorization добавляют вручную и он не отправляется сам; cookie прикладывается браузером, требует credentials и защиты от CSRF.'
+    note: ''
+  reviewer_evidence: 'MDN и RFC 9111 описывают структуру HTTP-обмена, CORS, коды ответов и кеширование. Проверенные разделы: MDN: Using HTTP cookies — Using HTTP cookies — domain, path, SameSite, Secure; MDN: HTTP headers — HTTP headers — Content-Type, Accept, Vary, Authorization. Подтверждаемый тезис: Authorization добавляют вручную и он не отправляется сам; cookie прикладывается браузером, требует credentials и защиты от CSRF.'
+- question_id: q-frontend-http-rest-data-exchange-senior-01
+  specialization_slug: frontend
+  technology_slug: http-rest
+  topic_slug: data-exchange
+  level: senior
+  version: 1
+  statement: 'Почему при `credentials: include` нельзя использовать `Access-Control-Allow-Origin: *` и какие настройки нужны?'
+  reference_answer: 'С учётными данными браузер требует явно указать конкретный origin в `Access-Control-Allow-Origin`, а не wildcard. Также нужен `Access-Control-Allow-Credentials: true`, а cookie должны иметь подходящие SameSite, Secure и domain. Это предотвращает доступ произвольных сайтов к аутентифицированным данным.'
+  accepted_alternatives:
+  - 'С credentials wildcard запрещён: сервер возвращает конкретный origin и Allow-Credentials true; cookie настраивают с Secure и SameSite.'
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: С credentials wildcard запрещён: сервер возвращает конкретный origin и Allow-Credentials true; cookie настраивают с Secure и SameSite.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про запрет wildcard, но не про Allow-Credentials и cookie. Не хватает: С credentials wildcard запрещён: сервер возвращает конкретный origin и Allow-Credentials true; cookie настраивают с Secure и SameSite.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: С credentials wildcard запрещён: сервер возвращает конкретный origin и Allow-Credentials true; cookie настраивают с Secure и SameSite.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: С credentials wildcard запрещён: сервер возвращает конкретный origin и Allow-Credentials true; cookie настраивают с Secure и SameSite.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про запрет wildcard, но не про Allow-Credentials и cookie. Отсутствуют: С credentials wildcard запрещён: сервер возвращает конкретный origin и Allow-Credentials true; cookie настраивают с Secure и SameSite.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: С credentials wildcard запрещён: сервер возвращает конкретный origin и Allow-Credentials true; cookie настраивают с Secure и SameSite.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: учётные данные повышают риск, поэтому политика CORS требует точного доверия конкретному origin.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про запрет wildcard, но не про Allow-Credentials и cookie. Не показано: учётные данные повышают риск, поэтому политика CORS требует точного доверия конкретному origin.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: учётные данные повышают риск, поэтому политика CORS требует точного доверия конкретному origin.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины credentials и SameSite отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (credentials и SameSite) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины credentials и SameSite.
+  sources:
+  - title: 'MDN: Cross-Origin Resource Sharing (CORS)'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Cross-Origin Resource Sharing (CORS) — CORS — preflight, request/response headers. Подтверждено: С credentials wildcard запрещён: сервер возвращает конкретный origin и Allow-Credentials true; cookie настраивают с Secure и SameSite.'
+    note: ''
+  reviewer_evidence: 'MDN и RFC 9111 описывают структуру HTTP-обмена, CORS, коды ответов и кеширование. Проверенные разделы: MDN: Cross-Origin Resource Sharing (CORS) — CORS — preflight, request/response headers. Подтверждаемый тезис: С credentials wildcard запрещён: сервер возвращает конкретный origin и Allow-Credentials true; cookie настраивают с Secure и SameSite.'
+- question_id: q-frontend-http-rest-data-exchange-senior-02
+  specialization_slug: frontend
+  technology_slug: http-rest
+  topic_slug: data-exchange
+  level: senior
+  version: 1
+  statement: Как работает согласование содержимого и сжатие ответа, и какие ошибки возникают при неверных заголовках?
+  reference_answer: Сервер выбирает представление по `Accept`, `Accept-Encoding` и другим заголовкам, а `Content-Encoding` сообщает, как тело сжато. Клиент распаковывает тело только при корректном заголовке; несоответствие приводит к ошибке разбора. `Vary` сообщает кешу, что ответ зависит от заголовков, иначе можно отдать сжатый вариант клиенту, который его не понимает.
+  accepted_alternatives:
+  - Accept/Encoding задают предпочтения, Content-Encoding описывает сжатие, Vary защищает кеш от смешивания вариантов.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Accept/Encoding задают предпочтения, Content-Encoding описывает сжатие, Vary защищает кеш от смешивания вариантов.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про gzip, но не про Vary и согласование. Не хватает: Accept/Encoding задают предпочтения, Content-Encoding описывает сжатие, Vary защищает кеш от смешивания вариантов.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Accept/Encoding задают предпочтения, Content-Encoding описывает сжатие, Vary защищает кеш от смешивания вариантов.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Accept/Encoding задают предпочтения, Content-Encoding описывает сжатие, Vary защищает кеш от смешивания вариантов.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про gzip, но не про Vary и согласование. Отсутствуют: Accept/Encoding задают предпочтения, Content-Encoding описывает сжатие, Vary защищает кеш от смешивания вариантов.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Accept/Encoding задают предпочтения, Content-Encoding описывает сжатие, Vary защищает кеш от смешивания вариантов.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: ответ может зависеть от заголовков запроса, поэтому кеш обязан учитывать это в ключе.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про gzip, но не про Vary и согласование. Не показано: ответ может зависеть от заголовков запроса, поэтому кеш обязан учитывать это в ключе.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: ответ может зависеть от заголовков запроса, поэтому кеш обязан учитывать это в ключе.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины content negotiation и Vary отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (content negotiation и Vary) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины content negotiation и Vary.
+  sources:
+  - title: 'MDN: HTTP headers'
+    url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers
+    accessed: '2026-12-05'
+  - title: 'RFC 9111: HTTP Caching'
+    url: https://www.rfc-editor.org/rfc/rfc9111.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: HTTP headers — HTTP headers — Content-Type, Accept, Vary, Authorization; RFC 9111: HTTP Caching — Caching — freshness, validation, stored responses. Подтверждено: Accept/Encoding задают предпочтения, Content-Encoding описывает сжатие, Vary защищает кеш от смешивания вариантов.'
+    note: ''
+  reviewer_evidence: 'MDN и RFC 9111 описывают структуру HTTP-обмена, CORS, коды ответов и кеширование. Проверенные разделы: MDN: HTTP headers — HTTP headers — Content-Type, Accept, Vary, Authorization; RFC 9111: HTTP Caching — Caching — freshness, validation, stored responses. Подтверждаемый тезис: Accept/Encoding задают предпочтения, Content-Encoding описывает сжатие, Vary защищает кеш от смешивания вариантов.'
+- question_id: q-frontend-http-rest-data-exchange-senior-03
+  specialization_slug: frontend
+  technology_slug: http-rest
+  topic_slug: data-exchange
+  level: senior
+  version: 1
+  statement: Когда выбрать SSE, WebSocket или обычный HTTP-запрос для обмена данными в реальном времени?
+  reference_answer: Обычный HTTP-запрос подходит для запросов по инициативе клиента и не держит соединение. SSE открывает односторонний поток событий сервер-клиент поверх HTTP и переподключается автоматически. WebSocket даёт двусторонний канал с меньшими накладными расходами на сообщение, но требует управления соединением, аутентификацией и восстановлением.
+  accepted_alternatives:
+  - SSE — серверные события в одну сторону, WebSocket — полный duplex, обычный HTTP — запрос-ответ; выбор зависит от направления и частоты.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: SSE — серверные события в одну сторону, WebSocket — полный duplex, обычный HTTP — запрос-ответ; выбор зависит от направления и частоты.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про отличия, но не про цену эксплуатации. Не хватает: SSE — серверные события в одну сторону, WebSocket — полный duplex, обычный HTTP — запрос-ответ; выбор зависит от направления и частоты.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: SSE — серверные события в одну сторону, WebSocket — полный duplex, обычный HTTP — запрос-ответ; выбор зависит от направления и частоты.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: SSE — серверные события в одну сторону, WebSocket — полный duplex, обычный HTTP — запрос-ответ; выбор зависит от направления и частоты.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про отличия, но не про цену эксплуатации. Отсутствуют: SSE — серверные события в одну сторону, WebSocket — полный duplex, обычный HTTP — запрос-ответ; выбор зависит от направления и частоты.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: SSE — серверные события в одну сторону, WebSocket — полный duplex, обычный HTTP — запрос-ответ; выбор зависит от направления и частоты.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: чем дольше живёт соединение, тем больше состояний и сценариев восстановления нужно проектировать; причина в том, что WebSocket даёт двусторонний канал с меньшими накладными расходами на сообщение, но требует управления соединением, аутентификацией и восстановлением.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про отличия, но не про цену эксплуатации. Не показано: чем дольше живёт соединение, тем больше состояний и сценариев восстановления нужно проектировать; причина в том, что WebSocket даёт двусторонний канал с меньшими накладными расходами на сообщение, но требует управления соединением, аутентификацией и восстановлением.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: чем дольше живёт соединение, тем больше состояний и сценариев восстановления нужно проектировать; причина в том, что WebSocket даёт двусторонний канал с меньшими накладными расходами на сообщение, но требует управления соединением, аутентификацией и восстановлением.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины SSE и WebSocket отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (SSE и WebSocket) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины SSE и WebSocket.
+  sources:
+  - title: 'MDN: Using server-sent events'
+    url: https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events
+    accessed: '2026-12-05'
+  - title: 'MDN: WebSockets API'
+    url: https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Using server-sent events — Using server-sent events; MDN: WebSockets API — The WebSocket API. Подтверждено: SSE — серверные события в одну сторону, WebSocket — полный duplex, обычный HTTP — запрос-ответ; выбор зависит от направления и частоты.'
+    note: ''
+  reviewer_evidence: 'MDN и RFC 9111 описывают структуру HTTP-обмена, CORS, коды ответов и кеширование. Проверенные разделы: MDN: Using server-sent events — Using server-sent events; MDN: WebSockets API — The WebSocket API. Подтверждаемый тезис: SSE — серверные события в одну сторону, WebSocket — полный duplex, обычный HTTP — запрос-ответ; выбор зависит от направления и частоты.'

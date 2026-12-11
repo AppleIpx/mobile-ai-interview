@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$SCRIPT_DIR/lib/common.sh"
+
+load_env
+compose ps -a
+"$SCRIPT_DIR/stt-status" || true
+log "Адрес для телефона: https://${AIINTERVIEW_LAN_IP:-127.0.0.1}:$AIINTERVIEW_TLS_PORT"

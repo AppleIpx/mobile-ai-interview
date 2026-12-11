@@ -1,0 +1,683 @@
+specialization_slug: frontend
+technology_slug: javascript
+topic_slug: events-and-promises
+topic_name: 'JavaScript: события и промисы'
+questions:
+- question_id: q-frontend-javascript-events-and-promises-junior-01
+  specialization_slug: frontend
+  technology_slug: javascript
+  topic_slug: events-and-promises
+  level: junior
+  version: 1
+  statement: В каком порядке распространяется DOM-событие и чем отличаются фазы capturing и bubbling?
+  reference_answer: 'Событие проходит фазу capturing от корня к цели, затем target, затем bubbling от цели к корню. Обработчик по умолчанию срабатывает на bubbling, а `addEventListener` с `capture: true` — на capturing. `stopPropagation` останавливает дальнейшее распространение, но не отменяет действие по умолчанию.'
+  accepted_alternatives:
+  - Сначала capturing сверху вниз, потом target, потом bubbling снизу вверх; capture-обработчик ловит событие на пути к цели.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Сначала capturing сверху вниз, потом target, потом bubbling снизу вверх; capture-обработчик ловит событие на пути к цели.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про всплытие, но не про захват и порядок. Не хватает: Сначала capturing сверху вниз, потом target, потом bubbling снизу вверх; capture-обработчик ловит событие на пути к цели.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Сначала capturing сверху вниз, потом target, потом bubbling снизу вверх; capture-обработчик ловит событие на пути к цели.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Сначала capturing сверху вниз, потом target, потом bubbling снизу вверх; capture-обработчик ловит событие на пути к цели.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про всплытие, но не про захват и порядок. Отсутствуют: Сначала capturing сверху вниз, потом target, потом bubbling снизу вверх; capture-обработчик ловит событие на пути к цели.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Сначала capturing сверху вниз, потом target, потом bubbling снизу вверх; capture-обработчик ловит событие на пути к цели.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: событие движется по пути в DOM-дереве, поэтому порядок вызовов определяется фазой и положением узла.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про всплытие, но не про захват и порядок. Не показано: событие движется по пути в DOM-дереве, поэтому порядок вызовов определяется фазой и положением узла.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: событие движется по пути в DOM-дереве, поэтому порядок вызовов определяется фазой и положением узла.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины capturing и bubbling отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (capturing и bubbling) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины capturing и bubbling.
+  sources:
+  - title: 'MDN: Introduction to events'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Introduction to events — Introduction to events — capturing and bubbling. Подтверждено: Сначала capturing сверху вниз, потом target, потом bubbling снизу вверх; capture-обработчик ловит событие на пути к цели.'
+    note: ''
+  reviewer_evidence: 'MDN описывает фазы распространения событий, состояния Promise, event loop, microtasks и async/await. Проверенные разделы: MDN: Introduction to events — Introduction to events — capturing and bubbling. Подтверждаемый тезис: Сначала capturing сверху вниз, потом target, потом bubbling снизу вверх; capture-обработчик ловит событие на пути к цели.'
+- question_id: q-frontend-javascript-events-and-promises-junior-02
+  specialization_slug: frontend
+  technology_slug: javascript
+  topic_slug: events-and-promises
+  level: junior
+  version: 1
+  statement: Какие состояния есть у Promise и что возвращает вызов `.then()`?
+  reference_answer: 'Promise находится в одном из состояний: pending, fulfilled или rejected; после перехода состояние не меняется. `.then()` возвращает новый Promise, поэтому цепочки можно продолжать, а возвращённое значение становится результатом следующего шага. Если обработчик бросил исключение, следующий Promise переходит в rejected.'
+  accepted_alternatives:
+  - Promise бывает pending/fulfilled/rejected; then возвращает новый Promise, что позволяет строить цепочку и пробрасывать ошибку.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Promise бывает pending/fulfilled/rejected; then возвращает новый Promise, что позволяет строить цепочку и пробрасывать ошибку.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает состояния, но не понимает, что then создаёт новый Promise. Не хватает: Promise бывает pending/fulfilled/rejected; then возвращает новый Promise, что позволяет строить цепочку и пробрасывать ошибку.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Promise бывает pending/fulfilled/rejected; then возвращает новый Promise, что позволяет строить цепочку и пробрасывать ошибку.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Promise бывает pending/fulfilled/rejected; then возвращает новый Promise, что позволяет строить цепочку и пробрасывать ошибку.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает состояния, но не понимает, что then создаёт новый Promise. Отсутствуют: Promise бывает pending/fulfilled/rejected; then возвращает новый Promise, что позволяет строить цепочку и пробрасывать ошибку.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Promise бывает pending/fulfilled/rejected; then возвращает новый Promise, что позволяет строить цепочку и пробрасывать ошибку.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: then не меняет исходный объект, а создаёт следующий узел цепочки с собственным состоянием.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает состояния, но не понимает, что then создаёт новый Promise. Не показано: then не меняет исходный объект, а создаёт следующий узел цепочки с собственным состоянием.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: then не меняет исходный объект, а создаёт следующий узел цепочки с собственным состоянием.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины pending и then() отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (pending и then()) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины pending и then().
+  sources:
+  - title: 'MDN: Promise'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Promise — Promise — states, then/catch/finally, chaining. Подтверждено: Promise бывает pending/fulfilled/rejected; then возвращает новый Promise, что позволяет строить цепочку и пробрасывать ошибку.'
+    note: ''
+  reviewer_evidence: 'MDN описывает фазы распространения событий, состояния Promise, event loop, microtasks и async/await. Проверенные разделы: MDN: Promise — Promise — states, then/catch/finally, chaining. Подтверждаемый тезис: Promise бывает pending/fulfilled/rejected; then возвращает новый Promise, что позволяет строить цепочку и пробрасывать ошибку.'
+- question_id: q-frontend-javascript-events-and-promises-junior-03
+  specialization_slug: frontend
+  technology_slug: javascript
+  topic_slug: events-and-promises
+  level: junior
+  version: 1
+  statement: Почему колбэк Promise выполняется раньше `setTimeout(..., 0)` и что такое microtask?
+  reference_answer: Колбэки Promise планируются как microtasks, а `setTimeout` — как task (macrotask). После текущего синхронного кода event loop сначала опустошает очередь microtasks и только затем переходит к следующей задаче. Поэтому `.then()` выполнится раньше таймера с нулевой задержкой.
+  accepted_alternatives:
+  - Promise-колбэки идут в microtask queue и обрабатываются до следующего таймера, поэтому then опережает setTimeout(0).
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Promise-колбэки идут в microtask queue и обрабатываются до следующего таймера, поэтому then опережает setTimeout(0).'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про порядок, но не называет очереди. Не хватает: Promise-колбэки идут в microtask queue и обрабатываются до следующего таймера, поэтому then опережает setTimeout(0).'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Promise-колбэки идут в microtask queue и обрабатываются до следующего таймера, поэтому then опережает setTimeout(0).'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Promise-колбэки идут в microtask queue и обрабатываются до следующего таймера, поэтому then опережает setTimeout(0).'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про порядок, но не называет очереди. Отсутствуют: Promise-колбэки идут в microtask queue и обрабатываются до следующего таймера, поэтому then опережает setTimeout(0).'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Promise-колбэки идут в microtask queue и обрабатываются до следующего таймера, поэтому then опережает setTimeout(0).'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: event loop опустошает microtasks перед следующей задачей, поэтому приоритет зависит от типа очереди.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про порядок, но не называет очереди. Не показано: event loop опустошает microtasks перед следующей задачей, поэтому приоритет зависит от типа очереди.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: event loop опустошает microtasks перед следующей задачей, поэтому приоритет зависит от типа очереди.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины microtask и macrotask отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (microtask и macrotask) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины microtask и macrotask.
+  sources:
+  - title: 'MDN: Event loop'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop
+    accessed: '2026-12-05'
+  - title: 'MDN: Promise'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Event loop — Event loop — task and microtask queues; MDN: Promise — Promise — states, then/catch/finally, chaining. Подтверждено: Promise-колбэки идут в microtask queue и обрабатываются до следующего таймера, поэтому then опережает setTimeout(0).'
+    note: ''
+  reviewer_evidence: 'MDN описывает фазы распространения событий, состояния Promise, event loop, microtasks и async/await. Проверенные разделы: MDN: Event loop — Event loop — task and microtask queues; MDN: Promise — Promise — states, then/catch/finally, chaining. Подтверждаемый тезис: Promise-колбэки идут в microtask queue и обрабатываются до следующего таймера, поэтому then опережает setTimeout(0).'
+- question_id: q-frontend-javascript-events-and-promises-middle-01
+  specialization_slug: frontend
+  technology_slug: javascript
+  topic_slug: events-and-promises
+  level: middle
+  version: 1
+  statement: Как корректно обрабатывать ошибки в `async/await` и что произойдёт, если забыть `try/catch`?
+  reference_answer: В `async`-функции отклонённый await выбрасывает исключение, поэтому его ловят через `try/catch` или возвращают Promise и обрабатывают `.catch()`. Если ошибку не обработать, Promise функции станет rejected, а при отсутствии обработчика появится unhandled rejection. Ошибки разных шагов нужно либо обрабатывать на месте, либо централизованно на границе операции.
+  accepted_alternatives:
+  - await пробрасывает rejected в try/catch; без обработки async-функция вернёт rejected Promise и возникнет unhandled rejection.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: await пробрасывает rejected в try/catch; без обработки async-функция вернёт rejected Promise и возникнет unhandled rejection.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про try/catch, но не про возвращаемый rejected Promise. Не хватает: await пробрасывает rejected в try/catch; без обработки async-функция вернёт rejected Promise и возникнет unhandled rejection.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: await пробрасывает rejected в try/catch; без обработки async-функция вернёт rejected Promise и возникнет unhandled rejection.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: await пробрасывает rejected в try/catch; без обработки async-функция вернёт rejected Promise и возникнет unhandled rejection.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про try/catch, но не про возвращаемый rejected Promise. Отсутствуют: await пробрасывает rejected в try/catch; без обработки async-функция вернёт rejected Promise и возникнет unhandled rejection.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: await пробрасывает rejected в try/catch; без обработки async-функция вернёт rejected Promise и возникнет unhandled rejection.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: await разворачивает Promise в значение или исключение, поэтому ошибка становится обычным throw внутри async-функции.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про try/catch, но не про возвращаемый rejected Promise. Не показано: await разворачивает Promise в значение или исключение, поэтому ошибка становится обычным throw внутри async-функции.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: await разворачивает Promise в значение или исключение, поэтому ошибка становится обычным throw внутри async-функции.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины try/catch и unhandled rejection отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (try/catch и unhandled rejection) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины try/catch и unhandled rejection.
+  sources:
+  - title: 'MDN: async function'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
+    accessed: '2026-12-05'
+  - title: 'MDN: Promise'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: async function — async function — await and returned Promise; MDN: Promise — Promise — states, then/catch/finally, chaining. Подтверждено: await пробрасывает rejected в try/catch; без обработки async-функция вернёт rejected Promise и возникнет unhandled rejection.'
+    note: ''
+  reviewer_evidence: 'MDN описывает фазы распространения событий, состояния Promise, event loop, microtasks и async/await. Проверенные разделы: MDN: async function — async function — await and returned Promise; MDN: Promise — Promise — states, then/catch/finally, chaining. Подтверждаемый тезис: await пробрасывает rejected в try/catch; без обработки async-функция вернёт rejected Promise и возникнет unhandled rejection.'
+- question_id: q-frontend-javascript-events-and-promises-middle-02
+  specialization_slug: frontend
+  technology_slug: javascript
+  topic_slug: events-and-promises
+  level: middle
+  version: 1
+  statement: Чем `Promise.all`, `Promise.allSettled` и `Promise.race` различаются при ошибках и завершении?
+  reference_answer: '`Promise.all` ждёт все успешные результаты и отклоняется при первой ошибке. `Promise.allSettled` ждёт завершения всех и возвращает статусы fulfilled/rejected без общего отказа. `Promise.race` завершается по первому settled-результату, поэтому может вернуть как успех, так и ошибку.'
+  accepted_alternatives:
+  - all падает на первой ошибке, allSettled собирает все исходы, race отдаёт первый завершившийся результат.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: all падает на первой ошибке, allSettled собирает все исходы, race отдаёт первый завершившийся результат.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: различает all и race, но не allSettled. Не хватает: all падает на первой ошибке, allSettled собирает все исходы, race отдаёт первый завершившийся результат.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: all падает на первой ошибке, allSettled собирает все исходы, race отдаёт первый завершившийся результат.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: all падает на первой ошибке, allSettled собирает все исходы, race отдаёт первый завершившийся результат.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: различает all и race, но не allSettled. Отсутствуют: all падает на первой ошибке, allSettled собирает все исходы, race отдаёт первый завершившийся результат.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: all падает на первой ошибке, allSettled собирает все исходы, race отдаёт первый завершившийся результат.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: комбинаторы различаются политикой ожидания и тем, считается ли частичный отказ ошибкой всей операции.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: различает all и race, но не allSettled. Не показано: комбинаторы различаются политикой ожидания и тем, считается ли частичный отказ ошибкой всей операции.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: комбинаторы различаются политикой ожидания и тем, считается ли частичный отказ ошибкой всей операции.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины Promise.all и Promise.allSettled отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (Promise.all и Promise.allSettled) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины Promise.all и Promise.allSettled.
+  sources:
+  - title: 'MDN: Promise'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Promise — Promise — states, then/catch/finally, chaining. Подтверждено: all падает на первой ошибке, allSettled собирает все исходы, race отдаёт первый завершившийся результат.'
+    note: ''
+  reviewer_evidence: 'MDN описывает фазы распространения событий, состояния Promise, event loop, microtasks и async/await. Проверенные разделы: MDN: Promise — Promise — states, then/catch/finally, chaining. Подтверждаемый тезис: all падает на первой ошибке, allSettled собирает все исходы, race отдаёт первый завершившийся результат.'
+- question_id: q-frontend-javascript-events-and-promises-middle-03
+  specialization_slug: frontend
+  technology_slug: javascript
+  topic_slug: events-and-promises
+  level: middle
+  version: 1
+  statement: Как работает делегирование событий и какие ограничения у этого подхода?
+  reference_answer: Обработчик вешают на общего предка и определяют источник через `event.target` или `closest`. Это уменьшает число обработчиков и работает для элементов, добавленных позже. Ограничения — события, которые не всплывают, необходимость точной проверки цели и риск обработать вложенный элемент не того типа.
+  accepted_alternatives:
+  - Слушатель на контейнере ловит всплывшие события детей и определяет цель; подходит для динамических списков, но не для non-bubbling событий.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Слушатель на контейнере ловит всплывшие события детей и определяет цель; подходит для динамических списков, но не для non-bubbling событий.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про один обработчик, но не про проверку цели и ограничения. Не хватает: Слушатель на контейнере ловит всплывшие события детей и определяет цель; подходит для динамических списков, но не для non-bubbling событий.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Слушатель на контейнере ловит всплывшие события детей и определяет цель; подходит для динамических списков, но не для non-bubbling событий.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Слушатель на контейнере ловит всплывшие события детей и определяет цель; подходит для динамических списков, но не для non-bubbling событий.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про один обработчик, но не про проверку цели и ограничения. Отсутствуют: Слушатель на контейнере ловит всплывшие события детей и определяет цель; подходит для динамических списков, но не для non-bubbling событий.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Слушатель на контейнере ловит всплывшие события детей и определяет цель; подходит для динамических списков, но не для non-bubbling событий.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: событие всплывает по дереву, поэтому предок может обслуживать потомков без отдельной подписки каждого; причина в том, что Ограничения — события, которые не всплывают, необходимость точной проверки цели и риск обработать вложенный элемент не того типа.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про один обработчик, но не про проверку цели и ограничения. Не показано: событие всплывает по дереву, поэтому предок может обслуживать потомков без отдельной подписки каждого; причина в том, что Ограничения — события, которые не всплывают, необходимость точной проверки цели и риск обработать вложенный элемент не того типа.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: событие всплывает по дереву, поэтому предок может обслуживать потомков без отдельной подписки каждого; причина в том, что Ограничения — события, которые не всплывают, необходимость точной проверки цели и риск обработать вложенный элемент не того типа.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины event delegation и event.target отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (event delegation и event.target) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины event delegation и event.target.
+  sources:
+  - title: 'MDN: Introduction to events'
+    url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Introduction to events — Introduction to events — capturing and bubbling. Подтверждено: Слушатель на контейнере ловит всплывшие события детей и определяет цель; подходит для динамических списков, но не для non-bubbling событий.'
+    note: ''
+  reviewer_evidence: 'MDN описывает фазы распространения событий, состояния Promise, event loop, microtasks и async/await. Проверенные разделы: MDN: Introduction to events — Introduction to events — capturing and bubbling. Подтверждаемый тезис: Слушатель на контейнере ловит всплывшие события детей и определяет цель; подходит для динамических списков, но не для non-bubbling событий.'
+- question_id: q-frontend-javascript-events-and-promises-senior-01
+  specialization_slug: frontend
+  technology_slug: javascript
+  topic_slug: events-and-promises
+  level: senior
+  version: 1
+  statement: Что такое starvation microtasks и почему бесконечная цепочка Promise может заблокировать интерфейс?
+  reference_answer: Event loop опустошает очередь microtasks до перехода к rendering и следующей задаче. Если microtask постоянно создаёт новую microtask, очередь не заканчивается, и браузер не доходит до отрисовки или обработки ввода. Поэтому длинную работу разбивают на задачи, используют `setTimeout`/`requestAnimationFrame` или выносят в worker.
+  accepted_alternatives:
+  - Непрерывные microtasks не дают loop перейти к rendering; длинную работу нужно разбивать или выносить из main thread.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Непрерывные microtasks не дают loop перейти к rendering; длинную работу нужно разбивать или выносить из main thread.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про очередь, но не связывает с блокировкой отрисовки. Не хватает: Непрерывные microtasks не дают loop перейти к rendering; длинную работу нужно разбивать или выносить из main thread.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Непрерывные microtasks не дают loop перейти к rendering; длинную работу нужно разбивать или выносить из main thread.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Непрерывные microtasks не дают loop перейти к rendering; длинную работу нужно разбивать или выносить из main thread.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про очередь, но не связывает с блокировкой отрисовки. Отсутствуют: Непрерывные microtasks не дают loop перейти к rendering; длинную работу нужно разбивать или выносить из main thread.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Непрерывные microtasks не дают loop перейти к rendering; длинную работу нужно разбивать или выносить из main thread.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: пока очередь microtasks не пуста, event loop не переходит к следующей фазе, включая rendering.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про очередь, но не связывает с блокировкой отрисовки. Не показано: пока очередь microtasks не пуста, event loop не переходит к следующей фазе, включая rendering.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: пока очередь microtasks не пуста, event loop не переходит к следующей фазе, включая rendering.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины microtask starvation и rendering отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (microtask starvation и rendering) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины microtask starvation и rendering.
+  sources:
+  - title: 'MDN: Event loop'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Event loop — Event loop — task and microtask queues. Подтверждено: Непрерывные microtasks не дают loop перейти к rendering; длинную работу нужно разбивать или выносить из main thread.'
+    note: ''
+  reviewer_evidence: 'MDN описывает фазы распространения событий, состояния Promise, event loop, microtasks и async/await. Проверенные разделы: MDN: Event loop — Event loop — task and microtask queues. Подтверждаемый тезис: Непрерывные microtasks не дают loop перейти к rendering; длинную работу нужно разбивать или выносить из main thread.'
+- question_id: q-frontend-javascript-events-and-promises-senior-02
+  specialization_slug: frontend
+  technology_slug: javascript
+  topic_slug: events-and-promises
+  level: senior
+  version: 1
+  statement: Как отменить асинхронную операцию через AbortController и почему одного флага недостаточно?
+  reference_answer: '`AbortController` передаёт сигнал в fetch и другие API, которые умеют прерывать работу и отклонять Promise с `AbortError`. Отмена освобождает ресурсы и предотвращает обработку устаревшего результата. Собственный флаг требует проверок в каждой точке и не останавливает сетевой запрос, поэтому сигнал — стандартный способ кооперативной отмены.'
+  accepted_alternatives:
+  - Сигнал AbortController передают в fetch; он прерывает запрос и даёт AbortError, тогда как флаг только сообщает о намерении и требует ручных проверок.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Сигнал AbortController передают в fetch; он прерывает запрос и даёт AbortError, тогда как флаг только сообщает о намерении и требует ручных проверок.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про abort, но не про передачу сигнала и AbortError. Не хватает: Сигнал AbortController передают в fetch; он прерывает запрос и даёт AbortError, тогда как флаг только сообщает о намерении и требует ручных проверок.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Сигнал AbortController передают в fetch; он прерывает запрос и даёт AbortError, тогда как флаг только сообщает о намерении и требует ручных проверок.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Сигнал AbortController передают в fetch; он прерывает запрос и даёт AbortError, тогда как флаг только сообщает о намерении и требует ручных проверок.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про abort, но не про передачу сигнала и AbortError. Отсутствуют: Сигнал AbortController передают в fetch; он прерывает запрос и даёт AbortError, тогда как флаг только сообщает о намерении и требует ручных проверок.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Сигнал AbortController передают в fetch; он прерывает запрос и даёт AbortError, тогда как флаг только сообщает о намерении и требует ручных проверок.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: отмена должна дойти до операции, которая удерживает ресурс, иначе работа продолжится, а результат придётся игнорировать; причина в том, что Собственный флаг требует проверок в каждой точке и не останавливает сетевой запрос, поэтому сигнал — стандартный способ кооперативной отмены.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про abort, но не про передачу сигнала и AbortError. Не показано: отмена должна дойти до операции, которая удерживает ресурс, иначе работа продолжится, а результат придётся игнорировать; причина в том, что Собственный флаг требует проверок в каждой точке и не останавливает сетевой запрос, поэтому сигнал — стандартный способ кооперативной отмены.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: отмена должна дойти до операции, которая удерживает ресурс, иначе работа продолжится, а результат придётся игнорировать; причина в том, что Собственный флаг требует проверок в каждой точке и не останавливает сетевой запрос, поэтому сигнал — стандартный способ кооперативной отмены.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины AbortController и AbortError отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (AbortController и AbortError) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины AbortController и AbortError.
+  sources:
+  - title: 'MDN: AbortController'
+    url: https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+    accessed: '2026-12-05'
+  - title: 'MDN: async function'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: AbortController — AbortController — aborting fetch; MDN: async function — async function — await and returned Promise. Подтверждено: Сигнал AbortController передают в fetch; он прерывает запрос и даёт AbortError, тогда как флаг только сообщает о намерении и требует ручных проверок.'
+    note: ''
+  reviewer_evidence: 'MDN описывает фазы распространения событий, состояния Promise, event loop, microtasks и async/await. Проверенные разделы: MDN: AbortController — AbortController — aborting fetch; MDN: async function — async function — await and returned Promise. Подтверждаемый тезис: Сигнал AbortController передают в fetch; он прерывает запрос и даёт AbortError, тогда как флаг только сообщает о намерении и требует ручных проверок.'
+- question_id: q-frontend-javascript-events-and-promises-senior-03
+  specialization_slug: frontend
+  technology_slug: javascript
+  topic_slug: events-and-promises
+  level: senior
+  version: 1
+  statement: Как диагностировать необработанное отклонение Promise и почему `window.onunhandledrejection` не заменяет локальную обработку?
+  reference_answer: 'Отклонённый Promise без обработчика приводит к unhandled rejection: событие можно перехватить глобально для логирования, но причина и контекст операции к этому моменту часто потеряны. Глобальный обработчик не восстанавливает пропущенную обработку и не делает операцию корректной. Локальный `catch` или `try/catch` должен отвечать за бизнес-реакцию, а глобальный — только за диагностику.'
+  accepted_alternatives:
+  - 'unhandledrejection полезен для логирования, но не заменяет catch: он срабатывает уже после потери контекста и не исправляет состояние.'
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: unhandledrejection полезен для логирования, но не заменяет catch: он срабатывает уже после потери контекста и не исправляет состояние.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про событие, но не про потерю контекста. Не хватает: unhandledrejection полезен для логирования, но не заменяет catch: он срабатывает уже после потери контекста и не исправляет состояние.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: unhandledrejection полезен для логирования, но не заменяет catch: он срабатывает уже после потери контекста и не исправляет состояние.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: unhandledrejection полезен для логирования, но не заменяет catch: он срабатывает уже после потери контекста и не исправляет состояние.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про событие, но не про потерю контекста. Отсутствуют: unhandledrejection полезен для логирования, но не заменяет catch: он срабатывает уже после потери контекста и не исправляет состояние.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: unhandledrejection полезен для логирования, но не заменяет catch: он срабатывает уже после потери контекста и не исправляет состояние.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: глобальный обработчик видит только факт отказа, а знание операции и допустимой реакции есть на месте вызова.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про событие, но не про потерю контекста. Не показано: глобальный обработчик видит только факт отказа, а знание операции и допустимой реакции есть на месте вызова.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: глобальный обработчик видит только факт отказа, а знание операции и допустимой реакции есть на месте вызова.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины unhandledrejection и catch() отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (unhandledrejection и catch()) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины unhandledrejection и catch().
+  sources:
+  - title: 'MDN: Promise'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+    accessed: '2026-12-05'
+  - title: 'MDN: Event loop'
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: MDN: Promise — Promise — states, then/catch/finally, chaining; MDN: Event loop — Event loop — task and microtask queues. Подтверждено: unhandledrejection полезен для логирования, но не заменяет catch: он срабатывает уже после потери контекста и не исправляет состояние.'
+    note: ''
+  reviewer_evidence: 'MDN описывает фазы распространения событий, состояния Promise, event loop, microtasks и async/await. Проверенные разделы: MDN: Promise — Promise — states, then/catch/finally, chaining; MDN: Event loop — Event loop — task and microtask queues. Подтверждаемый тезис: unhandledrejection полезен для логирования, но не заменяет catch: он срабатывает уже после потери контекста и не исправляет состояние.'

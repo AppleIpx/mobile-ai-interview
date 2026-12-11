@@ -1,0 +1,674 @@
+specialization_slug: frontend
+technology_slug: typescript
+topic_slug: typing
+topic_name: 'TypeScript: типизация'
+questions:
+- question_id: q-frontend-typescript-typing-junior-01
+  specialization_slug: frontend
+  technology_slug: typescript
+  topic_slug: typing
+  level: junior
+  version: 1
+  statement: Как TypeScript выводит типы переменных и когда аннотация всё же нужна?
+  reference_answer: 'При инициализации TypeScript выводит тип из значения, поэтому `const count = 0` получает числовой тип. Аннотация нужна на границах, где тип нельзя вывести из реализации: параметры функций, публичные API, пустые массивы и переменные, которым позже присвоят значение. Избыточные аннотации не улучшают проверку, если вывод и так однозначен.'
+  accepted_alternatives:
+  - Компилятор выводит тип из присваивания; аннотируют параметры, экспортируемые значения и случаи, где литерал не задаёт нужный тип.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Компилятор выводит тип из присваивания; аннотируют параметры, экспортируемые значения и случаи, где литерал не задаёт нужный тип.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про вывод, но не называет границы. Не хватает: Компилятор выводит тип из присваивания; аннотируют параметры, экспортируемые значения и случаи, где литерал не задаёт нужный тип.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Компилятор выводит тип из присваивания; аннотируют параметры, экспортируемые значения и случаи, где литерал не задаёт нужный тип.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Компилятор выводит тип из присваивания; аннотируют параметры, экспортируемые значения и случаи, где литерал не задаёт нужный тип.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про вывод, но не называет границы. Отсутствуют: Компилятор выводит тип из присваивания; аннотируют параметры, экспортируемые значения и случаи, где литерал не задаёт нужный тип.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Компилятор выводит тип из присваивания; аннотируют параметры, экспортируемые значения и случаи, где литерал не задаёт нужный тип.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: вывод работает от известного значения к типу, а на границах контракта значение ещё неизвестно.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про вывод, но не называет границы. Не показано: вывод работает от известного значения к типу, а на границах контракта значение ещё неизвестно.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: вывод работает от известного значения к типу, а на границах контракта значение ещё неизвестно.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины inference и annotation отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (inference и annotation) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины inference и annotation.
+  sources:
+  - title: 'TypeScript: Everyday Types'
+    url: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: TypeScript: Everyday Types — Everyday Types — unions, literals, type annotations. Подтверждено: Компилятор выводит тип из присваивания; аннотируют параметры, экспортируемые значения и случаи, где литерал не задаёт нужный тип.'
+    note: ''
+  reviewer_evidence: 'TypeScript Handbook описывает вывод типов, interface/type, unions, narrowing, generics, conditional/mapped types и структурную типизацию. Проверенные разделы: TypeScript: Everyday Types — Everyday Types — unions, literals, type annotations. Подтверждаемый тезис: Компилятор выводит тип из присваивания; аннотируют параметры, экспортируемые значения и случаи, где литерал не задаёт нужный тип.'
+- question_id: q-frontend-typescript-typing-junior-02
+  specialization_slug: frontend
+  technology_slug: typescript
+  topic_slug: typing
+  level: junior
+  version: 1
+  statement: Чем `interface` отличается от `type` в TypeScript и когда какой вариант выбрать?
+  reference_answer: Оба описывают форму объекта. `interface` поддерживает declaration merging и удобен для публичных расширяемых контрактов; `type` может описывать union, intersection, tuple и условные типы, но не сливается с одноимённым объявлением. Для простых объектов выбор часто стилистический, но возможности различаются.
+  accepted_alternatives:
+  - interface расширяется и сливается при повторном объявлении, type умеет union и вычисляемые типы; для объектной формы подходят оба.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: interface расширяется и сливается при повторном объявлении, type умеет union и вычисляемые типы; для объектной формы подходят оба.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про объектную форму, но не про merging и union. Не хватает: interface расширяется и сливается при повторном объявлении, type умеет union и вычисляемые типы; для объектной формы подходят оба.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: interface расширяется и сливается при повторном объявлении, type умеет union и вычисляемые типы; для объектной формы подходят оба.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: interface расширяется и сливается при повторном объявлении, type умеет union и вычисляемые типы; для объектной формы подходят оба.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про объектную форму, но не про merging и union. Отсутствуют: interface расширяется и сливается при повторном объявлении, type умеет union и вычисляемые типы; для объектной формы подходят оба.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: interface расширяется и сливается при повторном объявлении, type умеет union и вычисляемые типы; для объектной формы подходят оба.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: type — псевдоним произвольного типа, interface — именованная открытая форма, которую можно дополнять.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про объектную форму, но не про merging и union. Не показано: type — псевдоним произвольного типа, interface — именованная открытая форма, которую можно дополнять.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: type — псевдоним произвольного типа, interface — именованная открытая форма, которую можно дополнять.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины interface и type alias отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (interface и type alias) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины interface и type alias.
+  sources:
+  - title: 'TypeScript: Everyday Types'
+    url: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: TypeScript: Everyday Types — Everyday Types — unions, literals, type annotations. Подтверждено: interface расширяется и сливается при повторном объявлении, type умеет union и вычисляемые типы; для объектной формы подходят оба.'
+    note: ''
+  reviewer_evidence: 'TypeScript Handbook описывает вывод типов, interface/type, unions, narrowing, generics, conditional/mapped types и структурную типизацию. Проверенные разделы: TypeScript: Everyday Types — Everyday Types — unions, literals, type annotations. Подтверждаемый тезис: interface расширяется и сливается при повторном объявлении, type умеет union и вычисляемые типы; для объектной формы подходят оба.'
+- question_id: q-frontend-typescript-typing-junior-03
+  specialization_slug: frontend
+  technology_slug: typescript
+  topic_slug: typing
+  level: junior
+  version: 1
+  statement: Что такое union-тип и как TypeScript сужает его в условиях?
+  reference_answer: 'Union `A | B` означает, что значение относится к одному из вариантов. В условии компилятор выполняет narrowing: проверка `typeof`, `instanceof`, `in` или сравнение с литералом отсекает неподходящие варианты. В ветке остаётся более узкий тип, поэтому доступны только его свойства.'
+  accepted_alternatives:
+  - Union допускает несколько типов; проверки вроде typeof или in сужают его, и в каждой ветке компилятор знает конкретный вариант.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Union допускает несколько типов; проверки вроде typeof или in сужают его, и в каждой ветке компилятор знает конкретный вариант.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про объединение, но не про механизм сужения. Не хватает: Union допускает несколько типов; проверки вроде typeof или in сужают его, и в каждой ветке компилятор знает конкретный вариант.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Union допускает несколько типов; проверки вроде typeof или in сужают его, и в каждой ветке компилятор знает конкретный вариант.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Union допускает несколько типов; проверки вроде typeof или in сужают его, и в каждой ветке компилятор знает конкретный вариант.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про объединение, но не про механизм сужения. Отсутствуют: Union допускает несколько типов; проверки вроде typeof или in сужают его, и в каждой ветке компилятор знает конкретный вариант.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Union допускает несколько типов; проверки вроде typeof или in сужают его, и в каждой ветке компилятор знает конкретный вариант.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: компилятор анализирует поток управления и выводит более узкий тип в каждой достижимой ветке.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про объединение, но не про механизм сужения. Не показано: компилятор анализирует поток управления и выводит более узкий тип в каждой достижимой ветке.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: компилятор анализирует поток управления и выводит более узкий тип в каждой достижимой ветке.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины union и typeof отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (union и typeof) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины union и typeof.
+  sources:
+  - title: 'TypeScript: Narrowing'
+    url: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: TypeScript: Narrowing — Narrowing — typeof, in, discriminated unions. Подтверждено: Union допускает несколько типов; проверки вроде typeof или in сужают его, и в каждой ветке компилятор знает конкретный вариант.'
+    note: ''
+  reviewer_evidence: 'TypeScript Handbook описывает вывод типов, interface/type, unions, narrowing, generics, conditional/mapped types и структурную типизацию. Проверенные разделы: TypeScript: Narrowing — Narrowing — typeof, in, discriminated unions. Подтверждаемый тезис: Union допускает несколько типов; проверки вроде typeof или in сужают его, и в каждой ветке компилятор знает конкретный вариант.'
+- question_id: q-frontend-typescript-typing-middle-01
+  specialization_slug: frontend
+  technology_slug: typescript
+  topic_slug: typing
+  level: middle
+  version: 1
+  statement: Зачем нужны generics и как они сохраняют связь между типом аргумента и результата?
+  reference_answer: 'Generic-параметр позволяет функции или типу работать с разными типами, сохраняя их взаимосвязь. Например, функция с `<T>(value: T): T` возвращает тот же тип, который получила, а не `any`. Ограничения через `extends` сужают допустимые типы и дают доступ к нужным свойствам.'
+  accepted_alternatives:
+  - Generics параметризуют тип; компилятор подставляет конкретный тип и проверяет, что вход и выход связаны, а extends задаёт ограничение.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Generics параметризуют тип; компилятор подставляет конкретный тип и проверяет, что вход и выход связаны, а extends задаёт ограничение.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про переиспользование, но не про сохранение связи. Не хватает: Generics параметризуют тип; компилятор подставляет конкретный тип и проверяет, что вход и выход связаны, а extends задаёт ограничение.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Generics параметризуют тип; компилятор подставляет конкретный тип и проверяет, что вход и выход связаны, а extends задаёт ограничение.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Generics параметризуют тип; компилятор подставляет конкретный тип и проверяет, что вход и выход связаны, а extends задаёт ограничение.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про переиспользование, но не про сохранение связи. Отсутствуют: Generics параметризуют тип; компилятор подставляет конкретный тип и проверяет, что вход и выход связаны, а extends задаёт ограничение.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Generics параметризуют тип; компилятор подставляет конкретный тип и проверяет, что вход и выход связаны, а extends задаёт ограничение.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: generic — это переменная типа, поэтому одно и то же отношение проверяется для каждого конкретного типа.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про переиспользование, но не про сохранение связи. Не показано: generic — это переменная типа, поэтому одно и то же отношение проверяется для каждого конкретного типа.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: generic — это переменная типа, поэтому одно и то же отношение проверяется для каждого конкретного типа.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины generic и type parameter отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (generic и type parameter) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины generic и type parameter.
+  sources:
+  - title: 'TypeScript: Generics'
+    url: https://www.typescriptlang.org/docs/handbook/2/generics.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: TypeScript: Generics — Generics — type parameters and constraints. Подтверждено: Generics параметризуют тип; компилятор подставляет конкретный тип и проверяет, что вход и выход связаны, а extends задаёт ограничение.'
+    note: ''
+  reviewer_evidence: 'TypeScript Handbook описывает вывод типов, interface/type, unions, narrowing, generics, conditional/mapped types и структурную типизацию. Проверенные разделы: TypeScript: Generics — Generics — type parameters and constraints. Подтверждаемый тезис: Generics параметризуют тип; компилятор подставляет конкретный тип и проверяет, что вход и выход связаны, а extends задаёт ограничение.'
+- question_id: q-frontend-typescript-typing-middle-02
+  specialization_slug: frontend
+  technology_slug: typescript
+  topic_slug: typing
+  level: middle
+  version: 1
+  statement: Что такое структурная типизация и почему объект подходит под интерфейс без явного `implements`?
+  reference_answer: TypeScript сравнивает типы по форме, а не по имени класса. Если объект содержит все обязательные свойства нужных типов, он совместим с интерфейсом, даже если не объявляет его. Поэтому лишние свойства в литерале могут проверяться строже, а переменная с более широким типом — проходить проверку.
+  accepted_alternatives:
+  - 'Совместимость определяется набором членов: объект с нужными полями подходит под интерфейс независимо от имени.'
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Совместимость определяется набором членов: объект с нужными полями подходит под интерфейс независимо от имени.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про форму, но не про отсутствие номинальности. Не хватает: Совместимость определяется набором членов: объект с нужными полями подходит под интерфейс независимо от имени.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Совместимость определяется набором членов: объект с нужными полями подходит под интерфейс независимо от имени.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Совместимость определяется набором членов: объект с нужными полями подходит под интерфейс независимо от имени.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про форму, но не про отсутствие номинальности. Отсутствуют: Совместимость определяется набором членов: объект с нужными полями подходит под интерфейс независимо от имени.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Совместимость определяется набором членов: объект с нужными полями подходит под интерфейс независимо от имени.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: проверка типов идёт по доступным членам, а не по цепочке наследования; причина в том, что Поэтому лишние свойства в литерале могут проверяться строже, а переменная с более широким типом — проходить проверку.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про форму, но не про отсутствие номинальности. Не показано: проверка типов идёт по доступным членам, а не по цепочке наследования; причина в том, что Поэтому лишние свойства в литерале могут проверяться строже, а переменная с более широким типом — проходить проверку.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: проверка типов идёт по доступным членам, а не по цепочке наследования; причина в том, что Поэтому лишние свойства в литерале могут проверяться строже, а переменная с более широким типом — проходить проверку.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины structural typing и assignability отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (structural typing и assignability) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины structural typing и assignability.
+  sources:
+  - title: 'TypeScript: Type Compatibility'
+    url: https://www.typescriptlang.org/docs/handbook/type-compatibility.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: TypeScript: Type Compatibility — Type Compatibility — structural typing and variance. Подтверждено: Совместимость определяется набором членов: объект с нужными полями подходит под интерфейс независимо от имени.'
+    note: ''
+  reviewer_evidence: 'TypeScript Handbook описывает вывод типов, interface/type, unions, narrowing, generics, conditional/mapped types и структурную типизацию. Проверенные разделы: TypeScript: Type Compatibility — Type Compatibility — structural typing and variance. Подтверждаемый тезис: Совместимость определяется набором членов: объект с нужными полями подходит под интерфейс независимо от имени.'
+- question_id: q-frontend-typescript-typing-middle-03
+  specialization_slug: frontend
+  technology_slug: typescript
+  topic_slug: typing
+  level: middle
+  version: 1
+  statement: Чем `unknown` лучше `any` при работе с внешними данными и как его сузить?
+  reference_answer: '`unknown` принимает любое значение, но не позволяет использовать его без проверки, поэтому заставляет явно сузить тип. `any` отключает проверки и распространяет небезопасность дальше. Для сужения используют `typeof`, проверку формы, пользовательские type guards и валидацию схемы.'
+  accepted_alternatives:
+  - 'unknown безопасен: сначала нужно доказать тип проверкой, а any разрешает всё и скрывает ошибки.'
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: unknown безопасен: сначала нужно доказать тип проверкой, а any разрешает всё и скрывает ошибки.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про безопасность, но не про способы сужения. Не хватает: unknown безопасен: сначала нужно доказать тип проверкой, а any разрешает всё и скрывает ошибки.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: unknown безопасен: сначала нужно доказать тип проверкой, а any разрешает всё и скрывает ошибки.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: unknown безопасен: сначала нужно доказать тип проверкой, а any разрешает всё и скрывает ошибки.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про безопасность, но не про способы сужения. Отсутствуют: unknown безопасен: сначала нужно доказать тип проверкой, а any разрешает всё и скрывает ошибки.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: unknown безопасен: сначала нужно доказать тип проверкой, а any разрешает всё и скрывает ошибки.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: unknown — верхний тип без гарантий, поэтому компилятор требует доказать форму перед доступом.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про безопасность, но не про способы сужения. Не показано: unknown — верхний тип без гарантий, поэтому компилятор требует доказать форму перед доступом.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: unknown — верхний тип без гарантий, поэтому компилятор требует доказать форму перед доступом.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины unknown и type guard отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (unknown и type guard) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины unknown и type guard.
+  sources:
+  - title: 'TypeScript: Narrowing'
+    url: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: TypeScript: Narrowing — Narrowing — typeof, in, discriminated unions. Подтверждено: unknown безопасен: сначала нужно доказать тип проверкой, а any разрешает всё и скрывает ошибки.'
+    note: ''
+  reviewer_evidence: 'TypeScript Handbook описывает вывод типов, interface/type, unions, narrowing, generics, conditional/mapped types и структурную типизацию. Проверенные разделы: TypeScript: Narrowing — Narrowing — typeof, in, discriminated unions. Подтверждаемый тезис: unknown безопасен: сначала нужно доказать тип проверкой, а any разрешает всё и скрывает ошибки.'
+- question_id: q-frontend-typescript-typing-senior-01
+  specialization_slug: frontend
+  technology_slug: typescript
+  topic_slug: typing
+  level: senior
+  version: 1
+  statement: Как работают conditional и mapped types и для каких задач их применяют?
+  reference_answer: 'Conditional type выбирает тип по условию `T extends U ? X : Y`, а distributive behavior применяется к union. Mapped type перебирает ключи `K in keyof T` и строит новый тип, например делает все поля optional или readonly. Вместе они позволяют выводить типы из существующих моделей без дублирования, но усложняют сообщения об ошибках.'
+  accepted_alternatives:
+  - Conditional выбирает ветку по совместимости, mapped проходит по ключам; так делают Partial, Pick и производные типы.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Conditional выбирает ветку по совместимости, mapped проходит по ключам; так делают Partial, Pick и производные типы.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает один механизм, но не объясняет композицию. Не хватает: Conditional выбирает ветку по совместимости, mapped проходит по ключам; так делают Partial, Pick и производные типы.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Conditional выбирает ветку по совместимости, mapped проходит по ключам; так делают Partial, Pick и производные типы.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Conditional выбирает ветку по совместимости, mapped проходит по ключам; так делают Partial, Pick и производные типы.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает один механизм, но не объясняет композицию. Отсутствуют: Conditional выбирает ветку по совместимости, mapped проходит по ключам; так делают Partial, Pick и производные типы.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Conditional выбирает ветку по совместимости, mapped проходит по ключам; так делают Partial, Pick и производные типы.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: типы в TypeScript вычислимы: conditional и mapped преобразуют структуру типа по правилам.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает один механизм, но не объясняет композицию. Не показано: типы в TypeScript вычислимы: conditional и mapped преобразуют структуру типа по правилам.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: типы в TypeScript вычислимы: conditional и mapped преобразуют структуру типа по правилам.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины conditional type и mapped type отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (conditional type и mapped type) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины conditional type и mapped type.
+  sources:
+  - title: 'TypeScript: Conditional Types'
+    url: https://www.typescriptlang.org/docs/handbook/2/conditional-types.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: TypeScript: Conditional Types — Conditional Types — infer and distributivity. Подтверждено: Conditional выбирает ветку по совместимости, mapped проходит по ключам; так делают Partial, Pick и производные типы.'
+    note: ''
+  reviewer_evidence: 'TypeScript Handbook описывает вывод типов, interface/type, unions, narrowing, generics, conditional/mapped types и структурную типизацию. Проверенные разделы: TypeScript: Conditional Types — Conditional Types — infer and distributivity. Подтверждаемый тезис: Conditional выбирает ветку по совместимости, mapped проходит по ключам; так делают Partial, Pick и производные типы.'
+- question_id: q-frontend-typescript-typing-senior-02
+  specialization_slug: frontend
+  technology_slug: typescript
+  topic_slug: typing
+  level: senior
+  version: 1
+  statement: Как вариантность функций и флаг `strictFunctionTypes` влияют на безопасность присваивания обработчиков?
+  reference_answer: Вариантность описывает, можно ли использовать функцию с более широким или узким параметром вместо ожидаемой. При `strictFunctionTypes` параметры функций проверяются контравариантно, поэтому функция, требующая более узкий тип, не подходит туда, где могут передать широкий. Методы проверяются мягче, поэтому важны явные сигнатуры и тесты.
+  accepted_alternatives:
+  - 'strictFunctionTypes запрещает небезопасное сужение параметра: обработчик не может требовать больше, чем ему гарантированно передадут.'
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: strictFunctionTypes запрещает небезопасное сужение параметра: обработчик не может требовать больше, чем ему гарантированно передадут.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про направление, но не про различие функций и методов. Не хватает: strictFunctionTypes запрещает небезопасное сужение параметра: обработчик не может требовать больше, чем ему гарантированно передадут.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: strictFunctionTypes запрещает небезопасное сужение параметра: обработчик не может требовать больше, чем ему гарантированно передадут.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: strictFunctionTypes запрещает небезопасное сужение параметра: обработчик не может требовать больше, чем ему гарантированно передадут.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про направление, но не про различие функций и методов. Отсутствуют: strictFunctionTypes запрещает небезопасное сужение параметра: обработчик не может требовать больше, чем ему гарантированно передадут.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: strictFunctionTypes запрещает небезопасное сужение параметра: обработчик не может требовать больше, чем ему гарантированно передадут.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: вызывающий код опирается на обещанный диапазон входа, поэтому функция не вправе сузить его без проверки.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про направление, но не про различие функций и методов. Не показано: вызывающий код опирается на обещанный диапазон входа, поэтому функция не вправе сузить его без проверки.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: вызывающий код опирается на обещанный диапазон входа, поэтому функция не вправе сузить его без проверки.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины variance и strictFunctionTypes отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (variance и strictFunctionTypes) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины variance и strictFunctionTypes.
+  sources:
+  - title: 'TypeScript: Type Compatibility'
+    url: https://www.typescriptlang.org/docs/handbook/type-compatibility.html
+    accessed: '2026-12-05'
+  - title: 'TypeScript: Generics'
+    url: https://www.typescriptlang.org/docs/handbook/2/generics.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: TypeScript: Type Compatibility — Type Compatibility — structural typing and variance; TypeScript: Generics — Generics — type parameters and constraints. Подтверждено: strictFunctionTypes запрещает небезопасное сужение параметра: обработчик не может требовать больше, чем ему гарантированно передадут.'
+    note: ''
+  reviewer_evidence: 'TypeScript Handbook описывает вывод типов, interface/type, unions, narrowing, generics, conditional/mapped types и структурную типизацию. Проверенные разделы: TypeScript: Type Compatibility — Type Compatibility — structural typing and variance; TypeScript: Generics — Generics — type parameters and constraints. Подтверждаемый тезис: strictFunctionTypes запрещает небезопасное сужение параметра: обработчик не может требовать больше, чем ему гарантированно передадут.'
+- question_id: q-frontend-typescript-typing-senior-03
+  specialization_slug: frontend
+  technology_slug: typescript
+  topic_slug: typing
+  level: senior
+  version: 1
+  statement: Когда используют declaration merging и module augmentation и какие риски они создают?
+  reference_answer: Declaration merging объединяет одноимённые интерфейсы, а module augmentation добавляет типы к существующему модулю, например к сторонней библиотеке. Это полезно для расширения типов без форка, но глобальные дополнения могут конфликтовать между пакетами и скрывать несовместимость. Дополнения стоит держать локальными и документировать.
+  accepted_alternatives:
+  - Merging расширяет интерфейсы, augmentation — модули; риск в глобальном загрязнении и конфликтах типов между зависимостями.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Merging расширяет интерфейсы, augmentation — модули; риск в глобальном загрязнении и конфликтах типов между зависимостями.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про расширение, но не про конфликты. Не хватает: Merging расширяет интерфейсы, augmentation — модули; риск в глобальном загрязнении и конфликтах типов между зависимостями.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Merging расширяет интерфейсы, augmentation — модули; риск в глобальном загрязнении и конфликтах типов между зависимостями.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Merging расширяет интерфейсы, augmentation — модули; риск в глобальном загрязнении и конфликтах типов между зависимостями.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про расширение, но не про конфликты. Отсутствуют: Merging расширяет интерфейсы, augmentation — модули; риск в глобальном загрязнении и конфликтах типов между зависимостями.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Merging расширяет интерфейсы, augmentation — модули; риск в глобальном загрязнении и конфликтах типов между зависимостями.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: слияние меняет общую таблицу типов, поэтому эффект выходит за пределы одного файла; причина в том, что Declaration merging объединяет одноимённые интерфейсы, а module augmentation добавляет типы к существующему модулю, например к сторонней библиотеке.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про расширение, но не про конфликты. Не показано: слияние меняет общую таблицу типов, поэтому эффект выходит за пределы одного файла; причина в том, что Declaration merging объединяет одноимённые интерфейсы, а module augmentation добавляет типы к существующему модулю, например к сторонней библиотеке.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: слияние меняет общую таблицу типов, поэтому эффект выходит за пределы одного файла; причина в том, что Declaration merging объединяет одноимённые интерфейсы, а module augmentation добавляет типы к существующему модулю, например к сторонней библиотеке.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины declaration merging и module augmentation отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (declaration merging и module augmentation) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины declaration merging и module augmentation.
+  sources:
+  - title: 'TypeScript: Declaration Merging'
+    url: https://www.typescriptlang.org/docs/handbook/declaration-merging.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: TypeScript: Declaration Merging — Declaration Merging — interfaces and module augmentation. Подтверждено: Merging расширяет интерфейсы, augmentation — модули; риск в глобальном загрязнении и конфликтах типов между зависимостями.'
+    note: ''
+  reviewer_evidence: 'TypeScript Handbook описывает вывод типов, interface/type, unions, narrowing, generics, conditional/mapped types и структурную типизацию. Проверенные разделы: TypeScript: Declaration Merging — Declaration Merging — interfaces and module augmentation. Подтверждаемый тезис: Merging расширяет интерфейсы, augmentation — модули; риск в глобальном загрязнении и конфликтах типов между зависимостями.'

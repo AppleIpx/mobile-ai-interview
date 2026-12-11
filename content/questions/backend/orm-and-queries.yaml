@@ -1,0 +1,677 @@
+specialization_slug: backend
+technology_slug: django
+topic_slug: orm-and-queries
+topic_name: 'Django: ORM и запросы'
+questions:
+- question_id: q-backend-django-orm-and-queries-junior-01
+  specialization_slug: backend
+  technology_slug: django
+  topic_slug: orm-and-queries
+  level: junior
+  version: 1
+  statement: Что значит, что QuerySet в Django ленивый (lazy), и в какой момент выполняется SQL-запрос?
+  reference_answer: 'QuerySet не обращается к базе при создании: цепочка filter, exclude и order_by только строит описание запроса. SQL выполняется при итерации, приведении к list, срезе с шагом, вызовах len(), bool(), repr() или явных exists() и count(). Поэтому несколько фильтров можно объединять без лишних запросов, но результат кешируется после первого вычисления конкретного QuerySet.'
+  accepted_alternatives:
+  - QuerySet хранит параметры запроса; база затрагивается при evaluation — итерации, list(), len(), exists(); до этого SQL не отправляется.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: QuerySet хранит параметры запроса; база затрагивается при evaluation — итерации, list(), len(), exists(); до этого SQL не отправляется.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: говорит, что QuerySet ленивый, но не перечисляет операции, вызывающие запрос. Не хватает: QuerySet хранит параметры запроса; база затрагивается при evaluation — итерации, list(), len(), exists(); до этого SQL не отправляется.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: QuerySet хранит параметры запроса; база затрагивается при evaluation — итерации, list(), len(), exists(); до этого SQL не отправляется.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: QuerySet хранит параметры запроса; база затрагивается при evaluation — итерации, list(), len(), exists(); до этого SQL не отправляется.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: говорит, что QuerySet ленивый, но не перечисляет операции, вызывающие запрос. Отсутствуют: QuerySet хранит параметры запроса; база затрагивается при evaluation — итерации, list(), len(), exists(); до этого SQL не отправляется.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: QuerySet хранит параметры запроса; база затрагивается при evaluation — итерации, list(), len(), exists(); до этого SQL не отправляется.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: Django откладывает SQL до момента, когда результаты действительно нужны, и кеширует их на объекте QuerySet.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: говорит, что QuerySet ленивый, но не перечисляет операции, вызывающие запрос. Не показано: Django откладывает SQL до момента, когда результаты действительно нужны, и кеширует их на объекте QuerySet.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: Django откладывает SQL до момента, когда результаты действительно нужны, и кеширует их на объекте QuerySet.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины QuerySet и evaluation отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (QuerySet и evaluation) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины QuerySet и evaluation.
+  sources:
+  - title: 'Django: QuerySet API reference'
+    url: https://docs.djangoproject.com/en/stable/ref/models/querysets/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждено: QuerySet хранит параметры запроса; база затрагивается при evaluation — итерации, list(), len(), exists(); до этого SQL не отправляется.'
+    note: ''
+  reviewer_evidence: 'Документация Django описывает ленивое вычисление QuerySet, select_related/prefetch_related, annotate/aggregate, transaction.atomic и оптимизацию доступа к базе. Проверенные разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждаемый тезис: QuerySet хранит параметры запроса; база затрагивается при evaluation — итерации, list(), len(), exists(); до этого SQL не отправляется.'
+- question_id: q-backend-django-orm-and-queries-junior-02
+  specialization_slug: backend
+  technology_slug: django
+  topic_slug: orm-and-queries
+  level: junior
+  version: 1
+  statement: Чем `Model.objects.get(...)` отличается от `filter(...).first()` и какие исключения нужно обрабатывать?
+  reference_answer: '`get()` требует ровно одну запись: при отсутствии возникает `DoesNotExist`, при нескольких — `MultipleObjectsReturned`. `first()` возвращает первую запись или `None`; порядок берётся из `order_by` или `Meta.ordering`, а если ordering не задан, Django автоматически сортирует по первичному ключу (кроме случая, когда ordering принудительно очищен через `order_by()` без аргументов в Django 6.1+). `get()` уместен для уникального ключа, `first()` — когда подходящих записей может быть несколько и нужна первая.'
+  accepted_alternatives:
+  - get() падает с DoesNotExist или MultipleObjectsReturned, а first() вернёт None или первую строку; при отсутствии ordering Django сортирует по первичному ключу.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: считает, что first() без order_by возвращает произвольную строку, и не знает про сортировку по первичному ключу. Полный ответ должен содержать: get() падает с DoesNotExist или MultipleObjectsReturned, а first() вернёт None или первую строку; при отсутствии ordering Django сортирует по первичному ключу.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: называет возвращаемые значения, но не описывает исключения get(). Не хватает: get() падает с DoesNotExist или MultipleObjectsReturned, а first() вернёт None или первую строку; при отсутствии ordering Django сортирует по первичному ключу.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: get() падает с DoesNotExist или MultipleObjectsReturned, а first() вернёт None или первую строку; при отсутствии ordering Django сортирует по первичному ключу.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: get() падает с DoesNotExist или MultipleObjectsReturned, а first() вернёт None или первую строку; при отсутствии ordering Django сортирует по первичному ключу.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: называет возвращаемые значения, но не описывает исключения get(). Отсутствуют: get() падает с DoesNotExist или MultipleObjectsReturned, а first() вернёт None или первую строку; при отсутствии ordering Django сортирует по первичному ключу.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: get() падает с DoesNotExist или MultipleObjectsReturned, а first() вернёт None или первую строку; при отсутствии ordering Django сортирует по первичному ключу.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: get() проверяет кардинальность результата на уровне ORM, а first() ограничивает выборку одной строкой.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: называет возвращаемые значения, но не описывает исключения get(). Не показано: get() проверяет кардинальность результата на уровне ORM, а first() ограничивает выборку одной строкой.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: get() проверяет кардинальность результата на уровне ORM, а first() ограничивает выборку одной строкой.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины get() и DoesNotExist отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (get() и DoesNotExist) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины get() и DoesNotExist.
+  sources:
+  - title: 'Django: QuerySet API reference'
+    url: https://docs.djangoproject.com/en/stable/ref/models/querysets/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждено: get() падает с DoesNotExist или MultipleObjectsReturned, а first() вернёт None или первую строку; при отсутствии ordering Django сортирует по первичному ключу.'
+    note: ''
+  reviewer_evidence: 'Документация Django описывает ленивое вычисление QuerySet, select_related/prefetch_related, annotate/aggregate, transaction.atomic и оптимизацию доступа к базе. Проверенные разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждаемый тезис: get() падает с DoesNotExist или MultipleObjectsReturned, а first() вернёт None или первую строку; при отсутствии ordering Django сортирует по первичному ключу.'
+- question_id: q-backend-django-orm-and-queries-junior-03
+  specialization_slug: backend
+  technology_slug: django
+  topic_slug: orm-and-queries
+  level: junior
+  version: 1
+  statement: Зачем нужны `select_related` и `prefetch_related` и чем они различаются?
+  reference_answer: Оба метода уменьшают число запросов при доступе к связанным объектам. `select_related` делает SQL JOIN и подходит для ForeignKey и OneToOne, возвращая связанный объект в том же запросе. `prefetch_related` выполняет отдельные запросы и сопоставляет результаты в Python, поэтому нужен для many-to-many и обратных связей.
+  accepted_alternatives:
+  - select_related присоединяет FK через JOIN, а prefetch_related отдельно загружает коллекции и связывает их в памяти.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: select_related присоединяет FK через JOIN, а prefetch_related отдельно загружает коллекции и связывает их в памяти.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает, что оба уменьшают число запросов, но путает типы связей. Не хватает: select_related присоединяет FK через JOIN, а prefetch_related отдельно загружает коллекции и связывает их в памяти.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: select_related присоединяет FK через JOIN, а prefetch_related отдельно загружает коллекции и связывает их в памяти.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: select_related присоединяет FK через JOIN, а prefetch_related отдельно загружает коллекции и связывает их в памяти.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает, что оба уменьшают число запросов, но путает типы связей. Отсутствуют: select_related присоединяет FK через JOIN, а prefetch_related отдельно загружает коллекции и связывает их в памяти.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: select_related присоединяет FK через JOIN, а prefetch_related отдельно загружает коллекции и связывает их в памяти.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: JOIN умножает строки для коллекций, поэтому коллекции выгоднее загружать отдельным запросом и сопоставлять по ключу.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает, что оба уменьшают число запросов, но путает типы связей. Не показано: JOIN умножает строки для коллекций, поэтому коллекции выгоднее загружать отдельным запросом и сопоставлять по ключу.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: JOIN умножает строки для коллекций, поэтому коллекции выгоднее загружать отдельным запросом и сопоставлять по ключу.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины select_related и prefetch_related отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (select_related и prefetch_related) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины select_related и prefetch_related.
+  sources:
+  - title: 'Django: QuerySet API reference'
+    url: https://docs.djangoproject.com/en/stable/ref/models/querysets/
+    accessed: '2026-12-05'
+  - title: 'Django: Database access optimization'
+    url: https://docs.djangoproject.com/en/stable/topics/db/optimization/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related; Django: Database access optimization — Database access optimization — querysets, indexes, caching. Подтверждено: select_related присоединяет FK через JOIN, а prefetch_related отдельно загружает коллекции и связывает их в памяти.'
+    note: ''
+  reviewer_evidence: 'Документация Django описывает ленивое вычисление QuerySet, select_related/prefetch_related, annotate/aggregate, transaction.atomic и оптимизацию доступа к базе. Проверенные разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related; Django: Database access optimization — Database access optimization — querysets, indexes, caching. Подтверждаемый тезис: select_related присоединяет FK через JOIN, а prefetch_related отдельно загружает коллекции и связывает их в памяти.'
+- question_id: q-backend-django-orm-and-queries-middle-01
+  specialization_slug: backend
+  technology_slug: django
+  topic_slug: orm-and-queries
+  level: middle
+  version: 1
+  statement: Как обнаружить проблему N+1 запросов в Django и какие приёмы помогают подтвердить её наличие?
+  reference_answer: N+1 проявляется как один запрос за списком и затем отдельный запрос на каждый элемент при обращении к связи. Подтвердить помогают django-debug-toolbar, логи SQL, `connection.queries` в тестах и `assertNumQueries`. После обнаружения связи загружают через `select_related` или `prefetch_related`, а не добавляют кеш вслепую.
+  accepted_alternatives:
+  - Считают количество запросов в тесте через assertNumQueries или смотрят повторяющиеся SQL в toolbar; лечится предзагрузкой связей.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Считают количество запросов в тесте через assertNumQueries или смотрят повторяющиеся SQL в toolbar; лечится предзагрузкой связей.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: описывает симптом, но не называет способ измерения. Не хватает: Считают количество запросов в тесте через assertNumQueries или смотрят повторяющиеся SQL в toolbar; лечится предзагрузкой связей.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Считают количество запросов в тесте через assertNumQueries или смотрят повторяющиеся SQL в toolbar; лечится предзагрузкой связей.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Считают количество запросов в тесте через assertNumQueries или смотрят повторяющиеся SQL в toolbar; лечится предзагрузкой связей.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: описывает симптом, но не называет способ измерения. Отсутствуют: Считают количество запросов в тесте через assertNumQueries или смотрят повторяющиеся SQL в toolbar; лечится предзагрузкой связей.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Считают количество запросов в тесте через assertNumQueries или смотрят повторяющиеся SQL в toolbar; лечится предзагрузкой связей.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: каждое ленивое обращение к связи инициирует отдельный SQL, поэтому число запросов растёт линейно с числом строк.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: описывает симптом, но не называет способ измерения. Не показано: каждое ленивое обращение к связи инициирует отдельный SQL, поэтому число запросов растёт линейно с числом строк.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: каждое ленивое обращение к связи инициирует отдельный SQL, поэтому число запросов растёт линейно с числом строк.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины N+1 и assertNumQueries отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (N+1 и assertNumQueries) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины N+1 и assertNumQueries.
+  sources:
+  - title: 'Django: Database access optimization'
+    url: https://docs.djangoproject.com/en/stable/topics/db/optimization/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Django: Database access optimization — Database access optimization — querysets, indexes, caching. Подтверждено: Считают количество запросов в тесте через assertNumQueries или смотрят повторяющиеся SQL в toolbar; лечится предзагрузкой связей.'
+    note: ''
+  reviewer_evidence: 'Документация Django описывает ленивое вычисление QuerySet, select_related/prefetch_related, annotate/aggregate, transaction.atomic и оптимизацию доступа к базе. Проверенные разделы: Django: Database access optimization — Database access optimization — querysets, indexes, caching. Подтверждаемый тезис: Считают количество запросов в тесте через assertNumQueries или смотрят повторяющиеся SQL в toolbar; лечится предзагрузкой связей.'
+- question_id: q-backend-django-orm-and-queries-middle-02
+  specialization_slug: backend
+  technology_slug: django
+  topic_slug: orm-and-queries
+  level: middle
+  version: 1
+  statement: Чем `annotate()` отличается от `aggregate()` в Django ORM?
+  reference_answer: '`annotate()` добавляет вычисленное поле к каждой строке QuerySet, например количество связанных объектов. `aggregate()` сворачивает весь QuerySet в один словарь с итоговыми значениями. Поэтому annotate используют, когда нужен показатель на запись, а aggregate — когда нужен общий итог по выборке.'
+  accepted_alternatives:
+  - annotate оставляет по строке на объект и добавляет колонку, а aggregate возвращает одно свёрнутое значение по всей выборке.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: annotate оставляет по строке на объект и добавляет колонку, а aggregate возвращает одно свёрнутое значение по всей выборке.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: говорит про вычисления, но не различает гранулярность результата. Не хватает: annotate оставляет по строке на объект и добавляет колонку, а aggregate возвращает одно свёрнутое значение по всей выборке.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: annotate оставляет по строке на объект и добавляет колонку, а aggregate возвращает одно свёрнутое значение по всей выборке.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: annotate оставляет по строке на объект и добавляет колонку, а aggregate возвращает одно свёрнутое значение по всей выборке.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: говорит про вычисления, но не различает гранулярность результата. Отсутствуют: annotate оставляет по строке на объект и добавляет колонку, а aggregate возвращает одно свёрнутое значение по всей выборке.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: annotate оставляет по строке на объект и добавляет колонку, а aggregate возвращает одно свёрнутое значение по всей выборке.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: annotate добавляет выражение в SELECT с группировкой по строкам, а aggregate выполняет агрегатную функцию над всем набором.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: говорит про вычисления, но не различает гранулярность результата. Не показано: annotate добавляет выражение в SELECT с группировкой по строкам, а aggregate выполняет агрегатную функцию над всем набором.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: annotate добавляет выражение в SELECT с группировкой по строкам, а aggregate выполняет агрегатную функцию над всем набором.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины annotate и aggregate отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (annotate и aggregate) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины annotate и aggregate.
+  sources:
+  - title: 'Django: QuerySet API reference'
+    url: https://docs.djangoproject.com/en/stable/ref/models/querysets/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждено: annotate оставляет по строке на объект и добавляет колонку, а aggregate возвращает одно свёрнутое значение по всей выборке.'
+    note: ''
+  reviewer_evidence: 'Документация Django описывает ленивое вычисление QuerySet, select_related/prefetch_related, annotate/aggregate, transaction.atomic и оптимизацию доступа к базе. Проверенные разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждаемый тезис: annotate оставляет по строке на объект и добавляет колонку, а aggregate возвращает одно свёрнутое значение по всей выборке.'
+- question_id: q-backend-django-orm-and-queries-middle-03
+  specialization_slug: backend
+  technology_slug: django
+  topic_slug: orm-and-queries
+  level: middle
+  version: 1
+  statement: Как `transaction.atomic` обеспечивает атомарность и почему опасно перехватывать исключение внутри блока atomic?
+  reference_answer: '`transaction.atomic` открывает транзакцию или точку сохранения; если исключение выходит из блока, изменения откатываются. Если исключение поймать внутри atomic, Django считает транзакцию требующей отката, и дальнейшие запросы в ней могут завершиться ошибкой. Обрабатывать ошибку нужно снаружи блока или использовать вложенный atomic/savepoint.'
+  accepted_alternatives:
+  - atomic откатывает всё при исключении наружу; проглоченное внутри исключение оставляет транзакцию в сломанном состоянии.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: atomic откатывает всё при исключении наружу; проглоченное внутри исключение оставляет транзакцию в сломанном состоянии.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про откат, но не объясняет проблему проглоченного исключения. Не хватает: atomic откатывает всё при исключении наружу; проглоченное внутри исключение оставляет транзакцию в сломанном состоянии.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: atomic откатывает всё при исключении наружу; проглоченное внутри исключение оставляет транзакцию в сломанном состоянии.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: atomic откатывает всё при исключении наружу; проглоченное внутри исключение оставляет транзакцию в сломанном состоянии.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про откат, но не объясняет проблему проглоченного исключения. Отсутствуют: atomic откатывает всё при исключении наружу; проглоченное внутри исключение оставляет транзакцию в сломанном состоянии.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: atomic откатывает всё при исключении наружу; проглоченное внутри исключение оставляет транзакцию в сломанном состоянии.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: исключение помечает транзакцию как broken; Django не может безопасно продолжить её без отката до savepoint.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про откат, но не объясняет проблему проглоченного исключения. Не показано: исключение помечает транзакцию как broken; Django не может безопасно продолжить её без отката до savepoint.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: исключение помечает транзакцию как broken; Django не может безопасно продолжить её без отката до savepoint.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины atomic и savepoint отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (atomic и savepoint) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины atomic и savepoint.
+  sources:
+  - title: 'Django: Database transactions'
+    url: https://docs.djangoproject.com/en/stable/topics/db/transactions/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Django: Database transactions — Database transactions — atomic, savepoints, rollback. Подтверждено: atomic откатывает всё при исключении наружу; проглоченное внутри исключение оставляет транзакцию в сломанном состоянии.'
+    note: ''
+  reviewer_evidence: 'Документация Django описывает ленивое вычисление QuerySet, select_related/prefetch_related, annotate/aggregate, transaction.atomic и оптимизацию доступа к базе. Проверенные разделы: Django: Database transactions — Database transactions — atomic, savepoints, rollback. Подтверждаемый тезис: atomic откатывает всё при исключении наружу; проглоченное внутри исключение оставляет транзакцию в сломанном состоянии.'
+- question_id: q-backend-django-orm-and-queries-senior-01
+  specialization_slug: backend
+  technology_slug: django
+  topic_slug: orm-and-queries
+  level: senior
+  version: 1
+  statement: Когда QuerySet кеширует результаты и почему повторная итерация иногда всё равно порождает новый запрос?
+  reference_answer: После evaluation результаты сохраняются в кеше конкретного QuerySet, и повторная итерация того же объекта не обращается к базе. Новый QuerySet, полученный повторным filter или срезом, имеет собственный кеш и снова выполняет запрос. `iterator()` намеренно не кеширует результаты, а `exists()` и `count()` не заполняют кеш строками.
+  accepted_alternatives:
+  - Кеш привязан к объекту QuerySet; цепочка filter создаёт новый объект, поэтому старый кеш не помогает, а iterator() экономит память ценой повторного запроса.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Кеш привязан к объекту QuerySet; цепочка filter создаёт новый объект, поэтому старый кеш не помогает, а iterator() экономит память ценой повторного запроса.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про кеш после evaluation, но не различает новые QuerySet и iterator(). Не хватает: Кеш привязан к объекту QuerySet; цепочка filter создаёт новый объект, поэтому старый кеш не помогает, а iterator() экономит память ценой повторного запроса.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Кеш привязан к объекту QuerySet; цепочка filter создаёт новый объект, поэтому старый кеш не помогает, а iterator() экономит память ценой повторного запроса.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Кеш привязан к объекту QuerySet; цепочка filter создаёт новый объект, поэтому старый кеш не помогает, а iterator() экономит память ценой повторного запроса.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про кеш после evaluation, но не различает новые QuerySet и iterator(). Отсутствуют: Кеш привязан к объекту QuerySet; цепочка filter создаёт новый объект, поэтому старый кеш не помогает, а iterator() экономит память ценой повторного запроса.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Кеш привязан к объекту QuerySet; цепочка filter создаёт новый объект, поэтому старый кеш не помогает, а iterator() экономит память ценой повторного запроса.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: кеш хранится на экземпляре QuerySet, поэтому любые операции, создающие новый экземпляр, начинают с пустого кеша.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про кеш после evaluation, но не различает новые QuerySet и iterator(). Не показано: кеш хранится на экземпляре QuerySet, поэтому любые операции, создающие новый экземпляр, начинают с пустого кеша.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: кеш хранится на экземпляре QuerySet, поэтому любые операции, создающие новый экземпляр, начинают с пустого кеша.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины кеш QuerySet и iterator() отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (кеш QuerySet и iterator()) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины кеш QuerySet и iterator().
+  sources:
+  - title: 'Django: QuerySet API reference'
+    url: https://docs.djangoproject.com/en/stable/ref/models/querysets/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждено: Кеш привязан к объекту QuerySet; цепочка filter создаёт новый объект, поэтому старый кеш не помогает, а iterator() экономит память ценой повторного запроса.'
+    note: ''
+  reviewer_evidence: 'Документация Django описывает ленивое вычисление QuerySet, select_related/prefetch_related, annotate/aggregate, transaction.atomic и оптимизацию доступа к базе. Проверенные разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждаемый тезис: Кеш привязан к объекту QuerySet; цепочка filter создаёт новый объект, поэтому старый кеш не помогает, а iterator() экономит память ценой повторного запроса.'
+- question_id: q-backend-django-orm-and-queries-senior-02
+  specialization_slug: backend
+  technology_slug: django
+  topic_slug: orm-and-queries
+  level: senior
+  version: 1
+  statement: Как `select_for_update()` предотвращает гонки и какие ограничения нужно учитывать при его использовании?
+  reference_answer: '`select_for_update()` ставит блокировку строк до конца транзакции, поэтому параллельная транзакция не изменит их незаметно. Вызов должен выполняться внутри `transaction.atomic`, иначе блокировка снимается сразу. На PostgreSQL поддерживаются `nowait` и `skip_locked`; транзакции нужно делать короткими, а порядок блокировок — единообразным, чтобы снизить риск deadlock.'
+  accepted_alternatives:
+  - Он блокирует выбранные строки на время транзакции; без atomic смысла нет, а длинные транзакции увеличивают ожидание и риск взаимных блокировок.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Он блокирует выбранные строки на время транзакции; без atomic смысла нет, а длинные транзакции увеличивают ожидание и риск взаимных блокировок.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про блокировку строк, но не упоминает atomic и deadlock. Не хватает: Он блокирует выбранные строки на время транзакции; без atomic смысла нет, а длинные транзакции увеличивают ожидание и риск взаимных блокировок.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Он блокирует выбранные строки на время транзакции; без atomic смысла нет, а длинные транзакции увеличивают ожидание и риск взаимных блокировок.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Он блокирует выбранные строки на время транзакции; без atomic смысла нет, а длинные транзакции увеличивают ожидание и риск взаимных блокировок.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про блокировку строк, но не упоминает atomic и deadlock. Отсутствуют: Он блокирует выбранные строки на время транзакции; без atomic смысла нет, а длинные транзакции увеличивают ожидание и риск взаимных блокировок.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Он блокирует выбранные строки на время транзакции; без atomic смысла нет, а длинные транзакции увеличивают ожидание и риск взаимных блокировок.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: блокировка удерживается до commit или rollback, поэтому конкурентная транзакция ждёт освобождения или получает ошибку.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про блокировку строк, но не упоминает atomic и deadlock. Не показано: блокировка удерживается до commit или rollback, поэтому конкурентная транзакция ждёт освобождения или получает ошибку.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: блокировка удерживается до commit или rollback, поэтому конкурентная транзакция ждёт освобождения или получает ошибку.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины select_for_update и deadlock отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (select_for_update и deadlock) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины select_for_update и deadlock.
+  sources:
+  - title: 'Django: QuerySet API reference'
+    url: https://docs.djangoproject.com/en/stable/ref/models/querysets/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждено: Он блокирует выбранные строки на время транзакции; без atomic смысла нет, а длинные транзакции увеличивают ожидание и риск взаимных блокировок.'
+    note: ''
+  reviewer_evidence: 'Документация Django описывает ленивое вычисление QuerySet, select_related/prefetch_related, annotate/aggregate, transaction.atomic и оптимизацию доступа к базе. Проверенные разделы: Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждаемый тезис: Он блокирует выбранные строки на время транзакции; без atomic смысла нет, а длинные транзакции увеличивают ожидание и риск взаимных блокировок.'
+- question_id: q-backend-django-orm-and-queries-senior-03
+  specialization_slug: backend
+  technology_slug: django
+  topic_slug: orm-and-queries
+  level: senior
+  version: 1
+  statement: Когда стоит выйти за пределы ORM и как анализировать тяжёлый запрос Django, не оптимизируя вслепую?
+  reference_answer: Сначала смотрят фактический SQL и план через `QuerySet.explain()` или `EXPLAIN ANALYZE` в базе, затем проверяют индексы, кардинальность и лишние JOIN. ORM уместен для типовых выборок, но сложные оконные функции, массовые операции и нестандартные планы иногда проще выразить через `raw()` или отдельный SQL. `only()`, `defer()` и `values()` уменьшают объём данных, но могут добавить запросы при доступе к отложенным полям.
+  accepted_alternatives:
+  - Сначала EXPLAIN и измерение, потом индексы и сокращение выборки; raw SQL применяют точечно, когда ORM мешает выразить запрос или план.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Сначала EXPLAIN и измерение, потом индексы и сокращение выборки; raw SQL применяют точечно, когда ORM мешает выразить запрос или план.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: предлагает оптимизировать, но не называет анализ плана и измерение. Не хватает: Сначала EXPLAIN и измерение, потом индексы и сокращение выборки; raw SQL применяют точечно, когда ORM мешает выразить запрос или план.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Сначала EXPLAIN и измерение, потом индексы и сокращение выборки; raw SQL применяют точечно, когда ORM мешает выразить запрос или план.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Сначала EXPLAIN и измерение, потом индексы и сокращение выборки; raw SQL применяют точечно, когда ORM мешает выразить запрос или план.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: предлагает оптимизировать, но не называет анализ плана и измерение. Отсутствуют: Сначала EXPLAIN и измерение, потом индексы и сокращение выборки; raw SQL применяют точечно, когда ORM мешает выразить запрос или план.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Сначала EXPLAIN и измерение, потом индексы и сокращение выборки; raw SQL применяют точечно, когда ORM мешает выразить запрос или план.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: оптимизация начинается с измеренного плана выполнения, а не с догадок о том, что ORM всегда медленный.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: предлагает оптимизировать, но не называет анализ плана и измерение. Не показано: оптимизация начинается с измеренного плана выполнения, а не с догадок о том, что ORM всегда медленный.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: оптимизация начинается с измеренного плана выполнения, а не с догадок о том, что ORM всегда медленный.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины EXPLAIN и raw SQL отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (EXPLAIN и raw SQL) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины EXPLAIN и raw SQL.
+  sources:
+  - title: 'Django: Database access optimization'
+    url: https://docs.djangoproject.com/en/stable/topics/db/optimization/
+    accessed: '2026-12-05'
+  - title: 'Django: QuerySet API reference'
+    url: https://docs.djangoproject.com/en/stable/ref/models/querysets/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Django: Database access optimization — Database access optimization — querysets, indexes, caching; Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждено: Сначала EXPLAIN и измерение, потом индексы и сокращение выборки; raw SQL применяют точечно, когда ORM мешает выразить запрос или план.'
+    note: ''
+  reviewer_evidence: 'Документация Django описывает ленивое вычисление QuerySet, select_related/prefetch_related, annotate/aggregate, transaction.atomic и оптимизацию доступа к базе. Проверенные разделы: Django: Database access optimization — Database access optimization — querysets, indexes, caching; Django: QuerySet API reference — QuerySet API — laziness, select_related, prefetch_related. Подтверждаемый тезис: Сначала EXPLAIN и измерение, потом индексы и сокращение выборки; raw SQL применяют точечно, когда ORM мешает выразить запрос или план.'

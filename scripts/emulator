@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Управление только проектным AVD из локальных инструментов P0.
+# Использование: ./scripts/emulator [start|stop|status]
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib/common.sh
+. "$SCRIPT_DIR/lib/common.sh"
+
+ACTION="${1:-start}"
+if [ -f "$ENV_FILE" ]; then
+    load_env
+fi
+require_cmd lsof
+
+P0_DIR="$ROOT_DIR/experiments/p0"
+ANDROID_HOME="${ANDROID_HOME:-$P0_DIR/android-sdk}"
+ANDROID_SDK_ROOT="$ANDROID_HOME"
+ANDROID_AVD_HOME="${ANDROID_AVD_HOME:-$P0_DIR/avd}"
+P0_HOME="${P0_HOME:-$P0_DIR/home}"
+AVD_NAME="${AIINTERVIEW_AVD_NAME:-aiinterview-p0}"
+EMULATOR_PORT="${AIINTERVIEW_EMULATOR_PORT:-5556}"
+EMULATOR_BIN="$ANDROID_HOME/emulator/emulator"
+ADB_BIN="$ANDROID_HOME/platform-tools/adb"
+PID_FILE="$RUN_DIR/emulator.pid"
+LOG_FILE="$RUN_DIR/emulator.log"
+
+emulator_is_ours() {
+    local pid="$1" cmd
+    [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null || return 1
+    cmd="$(ps -p "$pid" -o command= 2>/dev/null || true)"
+    case "$cmd" in
+        *emulator*"-avd $AVD_NAME"*) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+current_pid() {
+    [ -f "$PID_FILE" ] || return 1
+    local pid
+    pid="$(cat "$PID_FILE" 2>/dev/null || true)"
+    case "$pid" in
+        '' | *[!0-9]*) return 1 ;;
+    esac
+    printf '%s\n' "$pid"
+}
+
+status_emulator() {
+    local pid
+    if pid="$(current_pid)" && emulator_is_ours "$pid"; then
+        log "AVD $AVD_NAME запущен: pid=$pid serial=emulator-$EMULATOR_PORT"
+        return 0
+    fi
+    log "AVD $AVD_NAME не запущен"
+    return 3
+}
+
+start_emulator() {
+    [ -x "$EMULATOR_BIN" ] || {
+        echo "NOT_AVAILABLE: не найден локальный emulator $EMULATOR_BIN (P0)" >&2
+        exit 3
+    }
+    [ -f "$ANDROID_AVD_HOME/$AVD_NAME.ini" ] || {
+        echo "NOT_AVAILABLE: не найден AVD $AVD_NAME в $ANDROID_AVD_HOME" >&2
+        exit 3
+    }
+    local pid
+    if pid="$(current_pid)" && emulator_is_ours "$pid"; then
+        log "AVD $AVD_NAME уже запущен: pid=$pid"
+        return 0
+    fi
+    check_port_available "$EMULATOR_PORT" "emulator" "AIINTERVIEW_EMULATOR_PORT"
+
+    "$SCRIPT_DIR/preflight" --heavy
+    mkdir -p "$P0_HOME"
+    log "запуск AVD $AVD_NAME на emulator-$EMULATOR_PORT"
+    nohup env \
+        HOME="$P0_HOME" \
+        ANDROID_HOME="$ANDROID_HOME" \
+        ANDROID_SDK_ROOT="$ANDROID_SDK_ROOT" \
+        ANDROID_AVD_HOME="$ANDROID_AVD_HOME" \
+        "$EMULATOR_BIN" \
+        -avd "$AVD_NAME" \
+        -port "$EMULATOR_PORT" \
+        -no-snapshot \
+        -no-boot-anim \
+        -gpu swiftshader_indirect \
+        -no-window \
+        >"$LOG_FILE" 2>&1 &
+    pid=$!
+    printf '%s\n' "$pid" >"$PID_FILE"
+
+    local i booted=""
+    for ((i = 1; i <= 180; i++)); do
+        if ! kill -0 "$pid" 2>/dev/null; then
+            die "эмулятор завершился при запуске; лог: $LOG_FILE"
+        fi
+        booted="$("$ADB_BIN" -s "emulator-$EMULATOR_PORT" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+        if [ "$booted" = "1" ]; then
+            log "AVD загружен: serial=emulator-$EMULATOR_PORT pid=$pid"
+            return 0
+        fi
+        sleep 1
+    done
+    warn "AVD не подтвердил boot за 180 с; процесс оставлен для диагностики (pid=$pid, log=$LOG_FILE)"
+    return 1
+}
+
+stop_emulator() {
+    local pid
+    if ! pid="$(current_pid)" || ! emulator_is_ours "$pid"; then
+        rm -f "$PID_FILE"
+        log "проектный AVD не запущен; ничего не остановлено"
+        return 0
+    fi
+    if [ -x "$ADB_BIN" ]; then
+        "$ADB_BIN" -s "emulator-$EMULATOR_PORT" emu kill >/dev/null 2>&1 || true
+    fi
+    for _ in 1 2 3 4 5; do
+        kill -0 "$pid" 2>/dev/null || break
+        sleep 1
+    done
+    if kill -0 "$pid" 2>/dev/null; then
+        kill "$pid" 2>/dev/null || true
+    fi
+    rm -f "$PID_FILE"
+    log "остановлен только проектный AVD $AVD_NAME (pid=$pid)"
+}
+
+case "$ACTION" in
+    start) start_emulator ;;
+    stop) stop_emulator ;;
+    status) status_emulator ;;
+    -h | --help)
+        echo "usage: $0 [start|stop|status]"
+        ;;
+    *) die "неизвестное действие: $ACTION" ;;
+esac

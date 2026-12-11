@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$SCRIPT_DIR/lib/common.sh"
+
+if [ "${1:-}" = stt ]; then
+    shift
+    exec tail -n 100 "$@" "$RUN_DIR/stt.log"
+fi
+
+load_env
+compose logs --tail=100 "$@"

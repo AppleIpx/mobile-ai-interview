@@ -1,4 +1,0 @@
-internal=true
-LLM_PROVIDER_FACTORY= p8_controlled.factory
-GIGACHAT_CREDENTIALS_EMPTY= True
-AIINTERVIEW_STT_URL= http://fixture:8765/v1/transcriptions

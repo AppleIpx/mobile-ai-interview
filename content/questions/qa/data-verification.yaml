@@ -1,0 +1,680 @@
+specialization_slug: qa
+technology_slug: sql
+topic_slug: data-verification
+topic_name: 'SQL: проверка данных'
+questions:
+- question_id: q-qa-sql-data-verification-junior-01
+  specialization_slug: qa
+  technology_slug: sql
+  topic_slug: data-verification
+  level: junior
+  version: 1
+  statement: Как проверить, что в таблице есть ожидаемая запись, и почему `SELECT *` без условия плох для проверки?
+  reference_answer: Нужно выбрать конкретные колонки и задать условие по ключу или бизнес-полям, чтобы проверить именно нужную строку. `SELECT *` без условия возвращает весь набор, зависит от объёма и не показывает, совпали ли ожидаемые значения. Явные колонки и условия делают проверку воспроизводимой.
+  accepted_alternatives:
+  - Выбирают нужные поля с WHERE по идентификатору; без условия сложно понять, что именно проверяется и не мешают ли другие строки.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Выбирают нужные поля с WHERE по идентификатору; без условия сложно понять, что именно проверяется и не мешают ли другие строки.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про WHERE, но не про явные колонки. Не хватает: Выбирают нужные поля с WHERE по идентификатору; без условия сложно понять, что именно проверяется и не мешают ли другие строки.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Выбирают нужные поля с WHERE по идентификатору; без условия сложно понять, что именно проверяется и не мешают ли другие строки.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Выбирают нужные поля с WHERE по идентификатору; без условия сложно понять, что именно проверяется и не мешают ли другие строки.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про WHERE, но не про явные колонки. Отсутствуют: Выбирают нужные поля с WHERE по идентификатору; без условия сложно понять, что именно проверяется и не мешают ли другие строки.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Выбирают нужные поля с WHERE по идентификатору; без условия сложно понять, что именно проверяется и не мешают ли другие строки.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: проверка должна быть направлена на конкретный объект, иначе результат зависит от посторонних данных; причина в том, что Нужно выбрать конкретные колонки и задать условие по ключу или бизнес-полям, чтобы проверить именно нужную строку.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про WHERE, но не про явные колонки. Не показано: проверка должна быть направлена на конкретный объект, иначе результат зависит от посторонних данных; причина в том, что Нужно выбрать конкретные колонки и задать условие по ключу или бизнес-полям, чтобы проверить именно нужную строку.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: проверка должна быть направлена на конкретный объект, иначе результат зависит от посторонних данных; причина в том, что Нужно выбрать конкретные колонки и задать условие по ключу или бизнес-полям, чтобы проверить именно нужную строку.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины SELECT и WHERE отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (SELECT и WHERE) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины SELECT и WHERE.
+  sources:
+  - title: 'PostgreSQL: SELECT'
+    url: https://www.postgresql.org/docs/current/sql-select.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: SELECT — SELECT — ORDER BY, DISTINCT, LIMIT/OFFSET. Подтверждено: Выбирают нужные поля с WHERE по идентификатору; без условия сложно понять, что именно проверяется и не мешают ли другие строки.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает SELECT, агрегаты, NULL, соединения и уровни изоляции, важные для проверки данных. Проверенные разделы: PostgreSQL: SELECT — SELECT — ORDER BY, DISTINCT, LIMIT/OFFSET. Подтверждаемый тезис: Выбирают нужные поля с WHERE по идентификатору; без условия сложно понять, что именно проверяется и не мешают ли другие строки.'
+- question_id: q-qa-sql-data-verification-junior-02
+  specialization_slug: qa
+  technology_slug: sql
+  topic_slug: data-verification
+  level: junior
+  version: 1
+  statement: Почему `COUNT(column)` и `COUNT(*)` могут дать разные результаты и как NULL влияет на агрегаты?
+  reference_answer: '`COUNT(*)` считает строки, а `COUNT(column)` считает только строки, где колонка не NULL. Другие агрегаты также обычно игнорируют NULL, поэтому среднее может считаться по меньшему числу значений. Для проверки полноты нужно понимать, какой именно показатель нужен.'
+  accepted_alternatives:
+  - COUNT(*) считает все строки, COUNT(col) — только непустые; агрегаты игнорируют NULL, что меняет знаменатель.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: COUNT(*) считает все строки, COUNT(col) — только непустые; агрегаты игнорируют NULL, что меняет знаменатель.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про разницу, но не про другие агрегаты. Не хватает: COUNT(*) считает все строки, COUNT(col) — только непустые; агрегаты игнорируют NULL, что меняет знаменатель.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: COUNT(*) считает все строки, COUNT(col) — только непустые; агрегаты игнорируют NULL, что меняет знаменатель.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: COUNT(*) считает все строки, COUNT(col) — только непустые; агрегаты игнорируют NULL, что меняет знаменатель.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про разницу, но не про другие агрегаты. Отсутствуют: COUNT(*) считает все строки, COUNT(col) — только непустые; агрегаты игнорируют NULL, что меняет знаменатель.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: COUNT(*) считает все строки, COUNT(col) — только непустые; агрегаты игнорируют NULL, что меняет знаменатель.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: NULL означает отсутствие значения, поэтому агрегатная функция должна явно решить, учитывать его или нет.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про разницу, но не про другие агрегаты. Не показано: NULL означает отсутствие значения, поэтому агрегатная функция должна явно решить, учитывать его или нет.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: NULL означает отсутствие значения, поэтому агрегатная функция должна явно решить, учитывать его или нет.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины COUNT(*) и COUNT(column) отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (COUNT(*) и COUNT(column)) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины COUNT(*) и COUNT(column).
+  sources:
+  - title: 'PostgreSQL: Aggregate Functions'
+    url: https://www.postgresql.org/docs/current/functions-aggregate.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Aggregate Functions — Aggregate functions — GROUP BY and HAVING. Подтверждено: COUNT(*) считает все строки, COUNT(col) — только непустые; агрегаты игнорируют NULL, что меняет знаменатель.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает SELECT, агрегаты, NULL, соединения и уровни изоляции, важные для проверки данных. Проверенные разделы: PostgreSQL: Aggregate Functions — Aggregate functions — GROUP BY and HAVING. Подтверждаемый тезис: COUNT(*) считает все строки, COUNT(col) — только непустые; агрегаты игнорируют NULL, что меняет знаменатель.'
+- question_id: q-qa-sql-data-verification-junior-03
+  specialization_slug: qa
+  technology_slug: sql
+  topic_slug: data-verification
+  level: junior
+  version: 1
+  statement: Как с помощью JOIN проверить, что у записи есть связанные строки в другой таблице?
+  reference_answer: Соединяют таблицы по внешнему ключу и выбирают ключевые поля обеих сторон. INNER JOIN покажет только записи со связями, а LEFT JOIN с условием `IS NULL` — записи без связей. Выбор зависит от того, проверяется наличие или отсутствие связанных данных.
+  accepted_alternatives:
+  - JOIN по ключу показывает пары; INNER — только со связями, LEFT + IS NULL — сирот без связей.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: JOIN по ключу показывает пары; INNER — только со связями, LEFT + IS NULL — сирот без связей.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про JOIN, но не про поиск отсутствующих связей. Не хватает: JOIN по ключу показывает пары; INNER — только со связями, LEFT + IS NULL — сирот без связей.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: JOIN по ключу показывает пары; INNER — только со связями, LEFT + IS NULL — сирот без связей.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: JOIN по ключу показывает пары; INNER — только со связями, LEFT + IS NULL — сирот без связей.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про JOIN, но не про поиск отсутствующих связей. Отсутствуют: JOIN по ключу показывает пары; INNER — только со связями, LEFT + IS NULL — сирот без связей.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: JOIN по ключу показывает пары; INNER — только со связями, LEFT + IS NULL — сирот без связей.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: соединение сопоставляет строки по ключу, поэтому отсутствие пары проявляется как NULL во внешнем соединении.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про JOIN, но не про поиск отсутствующих связей. Не показано: соединение сопоставляет строки по ключу, поэтому отсутствие пары проявляется как NULL во внешнем соединении.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: соединение сопоставляет строки по ключу, поэтому отсутствие пары проявляется как NULL во внешнем соединении.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины JOIN и orphan row отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (JOIN и orphan row) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины JOIN и orphan row.
+  sources:
+  - title: 'PostgreSQL: Table Expressions'
+    url: https://www.postgresql.org/docs/current/queries-table-expressions.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждено: JOIN по ключу показывает пары; INNER — только со связями, LEFT + IS NULL — сирот без связей.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает SELECT, агрегаты, NULL, соединения и уровни изоляции, важные для проверки данных. Проверенные разделы: PostgreSQL: Table Expressions — FROM, JOIN, WHERE, GROUP BY, HAVING — logical order. Подтверждаемый тезис: JOIN по ключу показывает пары; INNER — только со связями, LEFT + IS NULL — сирот без связей.'
+- question_id: q-qa-sql-data-verification-middle-01
+  specialization_slug: qa
+  technology_slug: sql
+  topic_slug: data-verification
+  level: middle
+  version: 1
+  statement: Когда для проверки данных нужен агрегат, а когда — детальный список строк?
+  reference_answer: Агрегат отвечает на вопрос «сколько», «сумма» или «есть ли дубли» и удобен для инвариантов. Детальный список показывает конкретные записи и помогает локализовать расхождение. На практике сначала проверяют агрегат, а при несоответствии переходят к строкам.
+  accepted_alternatives:
+  - Агрегат быстро подтверждает итог, детали нужны для причины; обычно агрегат, затем выборка проблемных строк.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Агрегат быстро подтверждает итог, детали нужны для причины; обычно агрегат, затем выборка проблемных строк.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает оба способа, но не порядок применения. Не хватает: Агрегат быстро подтверждает итог, детали нужны для причины; обычно агрегат, затем выборка проблемных строк.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Агрегат быстро подтверждает итог, детали нужны для причины; обычно агрегат, затем выборка проблемных строк.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Агрегат быстро подтверждает итог, детали нужны для причины; обычно агрегат, затем выборка проблемных строк.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает оба способа, но не порядок применения. Отсутствуют: Агрегат быстро подтверждает итог, детали нужны для причины; обычно агрегат, затем выборка проблемных строк.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Агрегат быстро подтверждает итог, детали нужны для причины; обычно агрегат, затем выборка проблемных строк.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: агрегат сжимает информацию, а детализация нужна для диагностики после обнаружения расхождения.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает оба способа, но не порядок применения. Не показано: агрегат сжимает информацию, а детализация нужна для диагностики после обнаружения расхождения.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: агрегат сжимает информацию, а детализация нужна для диагностики после обнаружения расхождения.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины aggregate и detail query отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (aggregate и detail query) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины aggregate и detail query.
+  sources:
+  - title: 'PostgreSQL: Aggregate Functions'
+    url: https://www.postgresql.org/docs/current/functions-aggregate.html
+    accessed: '2026-12-05'
+  - title: 'PostgreSQL: SELECT'
+    url: https://www.postgresql.org/docs/current/sql-select.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Aggregate Functions — Aggregate functions — GROUP BY and HAVING; PostgreSQL: SELECT — SELECT — ORDER BY, DISTINCT, LIMIT/OFFSET. Подтверждено: Агрегат быстро подтверждает итог, детали нужны для причины; обычно агрегат, затем выборка проблемных строк.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает SELECT, агрегаты, NULL, соединения и уровни изоляции, важные для проверки данных. Проверенные разделы: PostgreSQL: Aggregate Functions — Aggregate functions — GROUP BY and HAVING; PostgreSQL: SELECT — SELECT — ORDER BY, DISTINCT, LIMIT/OFFSET. Подтверждаемый тезис: Агрегат быстро подтверждает итог, детали нужны для причины; обычно агрегат, затем выборка проблемных строк.'
+- question_id: q-qa-sql-data-verification-middle-02
+  specialization_slug: qa
+  technology_slug: sql
+  topic_slug: data-verification
+  level: middle
+  version: 1
+  statement: Как найти дубликаты по бизнес-ключу и почему `GROUP BY` с `HAVING` удобнее ручного просмотра?
+  reference_answer: Группируют по ключевым колонкам и оставляют группы с `COUNT(*) > 1`. `HAVING` фильтрует уже сгруппированные результаты, поэтому позволяет сразу получить проблемные ключи. Ручной просмотр не масштабируется и легко пропускает повторения.
+  accepted_alternatives:
+  - GROUP BY key HAVING COUNT(*) > 1 даёт ключи с дублями; это точнее и быстрее визуальной проверки.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: GROUP BY key HAVING COUNT(*) > 1 даёт ключи с дублями; это точнее и быстрее визуальной проверки.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про GROUP BY, но не про HAVING. Не хватает: GROUP BY key HAVING COUNT(*) > 1 даёт ключи с дублями; это точнее и быстрее визуальной проверки.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: GROUP BY key HAVING COUNT(*) > 1 даёт ключи с дублями; это точнее и быстрее визуальной проверки.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: GROUP BY key HAVING COUNT(*) > 1 даёт ключи с дублями; это точнее и быстрее визуальной проверки.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про GROUP BY, но не про HAVING. Отсутствуют: GROUP BY key HAVING COUNT(*) > 1 даёт ключи с дублями; это точнее и быстрее визуальной проверки.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: GROUP BY key HAVING COUNT(*) > 1 даёт ключи с дублями; это точнее и быстрее визуальной проверки.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: дубликат — свойство группы, поэтому его естественно проверять агрегатом после группировки.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про GROUP BY, но не про HAVING. Не показано: дубликат — свойство группы, поэтому его естественно проверять агрегатом после группировки.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: дубликат — свойство группы, поэтому его естественно проверять агрегатом после группировки.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины GROUP BY и HAVING отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (GROUP BY и HAVING) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины GROUP BY и HAVING.
+  sources:
+  - title: 'PostgreSQL: Aggregate Functions'
+    url: https://www.postgresql.org/docs/current/functions-aggregate.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Aggregate Functions — Aggregate functions — GROUP BY and HAVING. Подтверждено: GROUP BY key HAVING COUNT(*) > 1 даёт ключи с дублями; это точнее и быстрее визуальной проверки.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает SELECT, агрегаты, NULL, соединения и уровни изоляции, важные для проверки данных. Проверенные разделы: PostgreSQL: Aggregate Functions — Aggregate functions — GROUP BY and HAVING. Подтверждаемый тезис: GROUP BY key HAVING COUNT(*) > 1 даёт ключи с дублями; это точнее и быстрее визуальной проверки.'
+- question_id: q-qa-sql-data-verification-middle-03
+  specialization_slug: qa
+  technology_slug: sql
+  topic_slug: data-verification
+  level: middle
+  version: 1
+  statement: Зачем выполнять несколько проверок в одной транзакции и какой уровень изоляции влияет на согласованность?
+  reference_answer: Если данные меняются параллельно, проверки, выполненные в разное время, могут увидеть разные состояния. Транзакция с подходящим уровнем изоляции даёт согласованный снимок для набора запросов. Read Committed даёт снимок на запрос, Repeatable Read — на транзакцию, поэтому для согласованной проверки важен выбор уровня.
+  accepted_alternatives:
+  - Одна транзакция фиксирует снимок; Read Committed меняет видимость между запросами, Repeatable Read сохраняет снимок на всю транзакцию.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Одна транзакция фиксирует снимок; Read Committed меняет видимость между запросами, Repeatable Read сохраняет снимок на всю транзакцию.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про транзакцию, но не про уровень изоляции. Не хватает: Одна транзакция фиксирует снимок; Read Committed меняет видимость между запросами, Repeatable Read сохраняет снимок на всю транзакцию.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Одна транзакция фиксирует снимок; Read Committed меняет видимость между запросами, Repeatable Read сохраняет снимок на всю транзакцию.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Одна транзакция фиксирует снимок; Read Committed меняет видимость между запросами, Repeatable Read сохраняет снимок на всю транзакцию.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про транзакцию, но не про уровень изоляции. Отсутствуют: Одна транзакция фиксирует снимок; Read Committed меняет видимость между запросами, Repeatable Read сохраняет снимок на всю транзакцию.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Одна транзакция фиксирует снимок; Read Committed меняет видимость между запросами, Repeatable Read сохраняет снимок на всю транзакцию.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: проверка нескольких инвариантов имеет смысл только на одном согласованном состоянии данных; причина в том, что Read Committed даёт снимок на запрос, Repeatable Read — на транзакцию, поэтому для согласованной проверки важен выбор уровня.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про транзакцию, но не про уровень изоляции. Не показано: проверка нескольких инвариантов имеет смысл только на одном согласованном состоянии данных; причина в том, что Read Committed даёт снимок на запрос, Repeatable Read — на транзакцию, поэтому для согласованной проверки важен выбор уровня.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: проверка нескольких инвариантов имеет смысл только на одном согласованном состоянии данных; причина в том, что Read Committed даёт снимок на запрос, Repeatable Read — на транзакцию, поэтому для согласованной проверки важен выбор уровня.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины transaction и Repeatable Read отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (transaction и Repeatable Read) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины transaction и Repeatable Read.
+  sources:
+  - title: 'PostgreSQL: Transaction Isolation'
+    url: https://www.postgresql.org/docs/current/transaction-iso.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Transaction Isolation — Transaction Isolation — Read Committed and Repeatable Read snapshots. Подтверждено: Одна транзакция фиксирует снимок; Read Committed меняет видимость между запросами, Repeatable Read сохраняет снимок на всю транзакцию.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает SELECT, агрегаты, NULL, соединения и уровни изоляции, важные для проверки данных. Проверенные разделы: PostgreSQL: Transaction Isolation — Transaction Isolation — Read Committed and Repeatable Read snapshots. Подтверждаемый тезис: Одна транзакция фиксирует снимок; Read Committed меняет видимость между запросами, Repeatable Read сохраняет снимок на всю транзакцию.'
+- question_id: q-qa-sql-data-verification-senior-01
+  specialization_slug: qa
+  technology_slug: sql
+  topic_slug: data-verification
+  level: senior
+  version: 1
+  statement: Какие аномалии изоляции могут исказить проверку данных и как их избежать при сверке?
+  reference_answer: При слабой изоляции возможны неповторяющееся чтение, фантомные строки и чтение разных снимков в разных запросах. Это может дать противоречивые результаты проверки, даже если данные корректны. Для сверки используют транзакцию с подходящим уровнем, например Repeatable Read, или выполняют проверку на стабильной реплике с пониманием задержки.
+  accepted_alternatives:
+  - Неповторяющееся чтение и фантомы дают разные ответы; помогает Repeatable Read или согласованный снимок.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Неповторяющееся чтение и фантомы дают разные ответы; помогает Repeatable Read или согласованный снимок.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про аномалии, но не про способ избежать. Не хватает: Неповторяющееся чтение и фантомы дают разные ответы; помогает Repeatable Read или согласованный снимок.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Неповторяющееся чтение и фантомы дают разные ответы; помогает Repeatable Read или согласованный снимок.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Неповторяющееся чтение и фантомы дают разные ответы; помогает Repeatable Read или согласованный снимок.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про аномалии, но не про способ избежать. Отсутствуют: Неповторяющееся чтение и фантомы дают разные ответы; помогает Repeatable Read или согласованный снимок.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Неповторяющееся чтение и фантомы дают разные ответы; помогает Repeatable Read или согласованный снимок.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: результат проверки зависит от того, на каком снимке базы он получен; причина в том, что Для сверки используют транзакцию с подходящим уровнем, например Repeatable Read, или выполняют проверку на стабильной реплике с пониманием задержки.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про аномалии, но не про способ избежать. Не показано: результат проверки зависит от того, на каком снимке базы он получен; причина в том, что Для сверки используют транзакцию с подходящим уровнем, например Repeatable Read, или выполняют проверку на стабильной реплике с пониманием задержки.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: результат проверки зависит от того, на каком снимке базы он получен; причина в том, что Для сверки используют транзакцию с подходящим уровнем, например Repeatable Read, или выполняют проверку на стабильной реплике с пониманием задержки.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины phantom read и snapshot отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (phantom read и snapshot) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины phantom read и snapshot.
+  sources:
+  - title: 'PostgreSQL: Transaction Isolation'
+    url: https://www.postgresql.org/docs/current/transaction-iso.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Transaction Isolation — Transaction Isolation — Read Committed and Repeatable Read snapshots. Подтверждено: Неповторяющееся чтение и фантомы дают разные ответы; помогает Repeatable Read или согласованный снимок.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает SELECT, агрегаты, NULL, соединения и уровни изоляции, важные для проверки данных. Проверенные разделы: PostgreSQL: Transaction Isolation — Transaction Isolation — Read Committed and Repeatable Read snapshots. Подтверждаемый тезис: Неповторяющееся чтение и фантомы дают разные ответы; помогает Repeatable Read или согласованный снимок.'
+- question_id: q-qa-sql-data-verification-senior-02
+  specialization_slug: qa
+  technology_slug: sql
+  topic_slug: data-verification
+  level: senior
+  version: 1
+  statement: Как сравнить два набора данных через EXCEPT или анти-join и что делать с NULL?
+  reference_answer: '`EXCEPT` возвращает строки первого набора, которых нет во втором, а анти-join через `NOT EXISTS` делает то же с коррелированным условием. NULL требует осторожности: `NOT IN` с NULL может дать пустой результат. Перед сравнением приводят типы и явно определяют, считаются ли NULL равными.'
+  accepted_alternatives:
+  - EXCEPT и NOT EXISTS находят расхождения; NOT IN опасен с NULL, поэтому NULL обрабатывают явно.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: EXCEPT и NOT EXISTS находят расхождения; NOT IN опасен с NULL, поэтому NULL обрабатывают явно.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про EXCEPT, но не про NULL. Не хватает: EXCEPT и NOT EXISTS находят расхождения; NOT IN опасен с NULL, поэтому NULL обрабатывают явно.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: EXCEPT и NOT EXISTS находят расхождения; NOT IN опасен с NULL, поэтому NULL обрабатывают явно.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: EXCEPT и NOT EXISTS находят расхождения; NOT IN опасен с NULL, поэтому NULL обрабатывают явно.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про EXCEPT, но не про NULL. Отсутствуют: EXCEPT и NOT EXISTS находят расхождения; NOT IN опасен с NULL, поэтому NULL обрабатывают явно.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: EXCEPT и NOT EXISTS находят расхождения; NOT IN опасен с NULL, поэтому NULL обрабатывают явно.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: сравнение множеств должно иметь явную семантику равенства, включая трактовку отсутствующих значений; причина в том, что `EXCEPT` возвращает строки первого набора, которых нет во втором, а анти-join через `NOT EXISTS` делает то же с коррелированным условием.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про EXCEPT, но не про NULL. Не показано: сравнение множеств должно иметь явную семантику равенства, включая трактовку отсутствующих значений; причина в том, что `EXCEPT` возвращает строки первого набора, которых нет во втором, а анти-join через `NOT EXISTS` делает то же с коррелированным условием.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: сравнение множеств должно иметь явную семантику равенства, включая трактовку отсутствующих значений; причина в том, что `EXCEPT` возвращает строки первого набора, которых нет во втором, а анти-join через `NOT EXISTS` делает то же с коррелированным условием.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины EXCEPT и NOT EXISTS отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (EXCEPT и NOT EXISTS) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины EXCEPT и NOT EXISTS.
+  sources:
+  - title: 'PostgreSQL: SELECT'
+    url: https://www.postgresql.org/docs/current/sql-select.html
+    accessed: '2026-12-05'
+  - title: 'PostgreSQL: Aggregate Functions'
+    url: https://www.postgresql.org/docs/current/functions-aggregate.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: SELECT — SELECT — ORDER BY, DISTINCT, LIMIT/OFFSET; PostgreSQL: Aggregate Functions — Aggregate functions — GROUP BY and HAVING. Подтверждено: EXCEPT и NOT EXISTS находят расхождения; NOT IN опасен с NULL, поэтому NULL обрабатывают явно.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает SELECT, агрегаты, NULL, соединения и уровни изоляции, важные для проверки данных. Проверенные разделы: PostgreSQL: SELECT — SELECT — ORDER BY, DISTINCT, LIMIT/OFFSET; PostgreSQL: Aggregate Functions — Aggregate functions — GROUP BY and HAVING. Подтверждаемый тезис: EXCEPT и NOT EXISTS находят расхождения; NOT IN опасен с NULL, поэтому NULL обрабатывают явно.'
+- question_id: q-qa-sql-data-verification-senior-03
+  specialization_slug: qa
+  technology_slug: sql
+  topic_slug: data-verification
+  level: senior
+  version: 1
+  statement: Как построить повторяемую сверку данных, которую можно запускать в CI без ложных срабатываний?
+  reference_answer: 'Сверка должна быть идемпотентной, работать на подготовленных данных и возвращать машиночитаемый результат. Детерминированный SQL выполняют в транзакции или на согласованном снимке (например, `REPEATABLE READ`), фиксируют порядок через `ORDER BY`, явно задают порог и набор инвариантов, а состояние очищают или откатывают между запусками. В dbt data test — это `SELECT`, возвращающий строки-нарушения: ноль строк означает успех; пороги задают через `error_if`/`warn_if`, а `store_failures` помогает разбирать сбои.'
+  accepted_alternatives:
+  - Готовят данные, фиксируют снимок, проверяют инварианты и явно задают допуски; иначе запуски дают ложные срабатывания.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: запускает сверку на изменяемых данных без транзакции/снимка и без явных допусков, поэтому результат зависит от порядка запусков. Полный ответ должен содержать: Готовят данные, фиксируют снимок, проверяют инварианты и явно задают допуски; иначе запуски дают ложные срабатывания.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про подготовку данных, но не про снимок и допуски. Не хватает: Готовят данные, фиксируют снимок, проверяют инварианты и явно задают допуски; иначе запуски дают ложные срабатывания.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Готовят данные, фиксируют снимок, проверяют инварианты и явно задают допуски; иначе запуски дают ложные срабатывания.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Готовят данные, фиксируют снимок, проверяют инварианты и явно задают допуски; иначе запуски дают ложные срабатывания.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про подготовку данных, но не про снимок и допуски. Отсутствуют: Готовят данные, фиксируют снимок, проверяют инварианты и явно задают допуски; иначе запуски дают ложные срабатывания.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Готовят данные, фиксируют снимок, проверяют инварианты и явно задают допуски; иначе запуски дают ложные срабатывания.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: повторяемая проверка должна управлять состоянием и критерием успеха, а не зависеть от предыдущих запусков.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про подготовку данных, но не про снимок и допуски. Не показано: повторяемая проверка должна управлять состоянием и критерием успеха, а не зависеть от предыдущих запусков.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: повторяемая проверка должна управлять состоянием и критерием успеха, а не зависеть от предыдущих запусков.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины idempotent check и data reconciliation отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (idempotent check и data reconciliation) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины idempotent check и data reconciliation.
+  sources:
+  - title: 'PostgreSQL: Transaction Isolation'
+    url: https://www.postgresql.org/docs/current/transaction-iso.html
+    accessed: '2026-12-05'
+  - title: 'dbt: Add data tests to your DAG'
+    url: https://docs.getdbt.com/docs/build/data-tests
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: PostgreSQL: Transaction Isolation — Transaction Isolation — Read Committed and Repeatable Read snapshots; dbt: Add data tests to your DAG — Data tests — unique/not_null/relationships, error_if/warn_if, store_failures. Подтверждено: Готовят данные, фиксируют снимок, проверяют инварианты и явно задают допуски; иначе запуски дают ложные срабатывания.'
+    note: ''
+  reviewer_evidence: 'Документация PostgreSQL описывает SELECT, агрегаты, NULL, соединения и уровни изоляции, важные для проверки данных. Проверенные разделы: PostgreSQL: Transaction Isolation — Transaction Isolation — Read Committed and Repeatable Read snapshots; dbt: Add data tests to your DAG — Data tests — unique/not_null/relationships, error_if/warn_if, store_failures. Подтверждаемый тезис: Готовят данные, фиксируют снимок, проверяют инварианты и явно задают допуски; иначе запуски дают ложные срабатывания.'

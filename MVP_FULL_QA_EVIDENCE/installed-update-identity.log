@@ -1,8 +1,0 @@
-aae9284531cff6c4da9de59399c472da83e32ba69fbff4e2e59718a7f424ff6a  /data/app/~~WlKTKOlGKriVtlDFA0MxKg==/dev.redcollar.aiinterview-lnb9ZPnRdkh3n3Stx-0Z1w==/base.apk
-package:dev.redcollar.aiinterview_mobile uid:10208
-package:dev.redcollar.aiinterview uid:10207
-Chain MVP_QA (1 references)
- pkts bytes target     prot opt in     out     source               destination         
-    0     0 RETURN     all  --  *      *       0.0.0.0/0            127.0.0.0/8         
-   23  3565 RETURN     6    --  *      *       0.0.0.0/0            10.0.2.2             tcp dpt:30766
-    6   360 REJECT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            reject-with icmp-port-unreachable

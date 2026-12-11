@@ -1,0 +1,698 @@
+specialization_slug: backend
+technology_slug: docker
+topic_slug: images-and-containers
+topic_name: 'Docker: образы и контейнеры'
+questions:
+- question_id: q-backend-docker-images-and-containers-junior-01
+  specialization_slug: backend
+  technology_slug: docker
+  topic_slug: images-and-containers
+  level: junior
+  version: 1
+  statement: Чем Docker-образ отличается от контейнера?
+  reference_answer: Образ — неизменяемый набор слоёв с файловой системой и метаданными, из которого создаются контейнеры. Контейнер — запущенный экземпляр образа с собственным процессом, файловой системой и сетевым окружением. Один образ можно использовать для многих контейнеров, а изменения в контейнере по умолчанию не меняют исходный образ.
+  accepted_alternatives:
+  - Образ — это шаблон, контейнер — его запущенный экземпляр; из одного образа можно поднять несколько контейнеров.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Образ — это шаблон, контейнер — его запущенный экземпляр; из одного образа можно поднять несколько контейнеров.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: различает шаблон и экземпляр, но не говорит о слоях и изменчивости. Не хватает: Образ — это шаблон, контейнер — его запущенный экземпляр; из одного образа можно поднять несколько контейнеров.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Образ — это шаблон, контейнер — его запущенный экземпляр; из одного образа можно поднять несколько контейнеров.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Образ — это шаблон, контейнер — его запущенный экземпляр; из одного образа можно поднять несколько контейнеров.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: различает шаблон и экземпляр, но не говорит о слоях и изменчивости. Отсутствуют: Образ — это шаблон, контейнер — его запущенный экземпляр; из одного образа можно поднять несколько контейнеров.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Образ — это шаблон, контейнер — его запущенный экземпляр; из одного образа можно поднять несколько контейнеров.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: контейнер добавляет слой времени выполнения поверх неизменяемых слоёв образа, поэтому изменения не проникают обратно в образ.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: различает шаблон и экземпляр, но не говорит о слоях и изменчивости. Не показано: контейнер добавляет слой времени выполнения поверх неизменяемых слоёв образа, поэтому изменения не проникают обратно в образ.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: контейнер добавляет слой времени выполнения поверх неизменяемых слоёв образа, поэтому изменения не проникают обратно в образ.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины image и container отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (image и container) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины image и container.
+  sources:
+  - title: 'Docker: Get started'
+    url: https://docs.docker.com/get-started/
+    accessed: '2026-12-05'
+  - title: 'Docker: Building images'
+    url: https://docs.docker.com/get-started/docker-concepts/building-images/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Docker: Get started — Get started — containers and images; Docker: Building images — Building images — layers and build cache. Подтверждено: Образ — это шаблон, контейнер — его запущенный экземпляр; из одного образа можно поднять несколько контейнеров.'
+    note: ''
+  reviewer_evidence: 'Документация Docker описывает образы, контейнеры, слои Dockerfile, multi-stage builds, тома, сеть и изоляцию процессов. Проверенные разделы: Docker: Get started — Get started — containers and images; Docker: Building images — Building images — layers and build cache. Подтверждаемый тезис: Образ — это шаблон, контейнер — его запущенный экземпляр; из одного образа можно поднять несколько контейнеров.'
+- question_id: q-backend-docker-images-and-containers-junior-02
+  specialization_slug: backend
+  technology_slug: docker
+  topic_slug: images-and-containers
+  level: junior
+  version: 1
+  statement: Как слои Dockerfile влияют на кеширование сборки и почему порядок инструкций важен?
+  reference_answer: Каждая инструкция создаёт слой, и Docker переиспользует кеш, пока входные данные инструкции и предыдущие слои не изменились. Если часто меняющийся файл скопировать раньше зависимостей, кеш зависимостей будет сбрасываться на каждом изменении. Поэтому сначала копируют файлы зависимостей и устанавливают их, а исходный код добавляют позже.
+  accepted_alternatives:
+  - Слои кешируются по порядку; раннее копирование изменяемого кода сбрасывает кеш установки зависимостей, поэтому зависимости ставят раньше.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Слои кешируются по порядку; раннее копирование изменяемого кода сбрасывает кеш установки зависимостей, поэтому зависимости ставят раньше.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про кеш, но не объясняет порядок инструкций. Не хватает: Слои кешируются по порядку; раннее копирование изменяемого кода сбрасывает кеш установки зависимостей, поэтому зависимости ставят раньше.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Слои кешируются по порядку; раннее копирование изменяемого кода сбрасывает кеш установки зависимостей, поэтому зависимости ставят раньше.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Слои кешируются по порядку; раннее копирование изменяемого кода сбрасывает кеш установки зависимостей, поэтому зависимости ставят раньше.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про кеш, но не объясняет порядок инструкций. Отсутствуют: Слои кешируются по порядку; раннее копирование изменяемого кода сбрасывает кеш установки зависимостей, поэтому зависимости ставят раньше.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Слои кешируются по порядку; раннее копирование изменяемого кода сбрасывает кеш установки зависимостей, поэтому зависимости ставят раньше.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: кеш инвалидируется от изменённого слоя вниз, поэтому стабильные и дорогие шаги размещают выше изменяемых.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про кеш, но не объясняет порядок инструкций. Не показано: кеш инвалидируется от изменённого слоя вниз, поэтому стабильные и дорогие шаги размещают выше изменяемых.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: кеш инвалидируется от изменённого слоя вниз, поэтому стабильные и дорогие шаги размещают выше изменяемых.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины layer и build cache отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (layer и build cache) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины layer и build cache.
+  sources:
+  - title: 'Docker: Building images'
+    url: https://docs.docker.com/get-started/docker-concepts/building-images/
+    accessed: '2026-12-05'
+  - title: Dockerfile reference
+    url: https://docs.docker.com/reference/dockerfile/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Docker: Building images — Building images — layers and build cache; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждено: Слои кешируются по порядку; раннее копирование изменяемого кода сбрасывает кеш установки зависимостей, поэтому зависимости ставят раньше.'
+    note: ''
+  reviewer_evidence: 'Документация Docker описывает образы, контейнеры, слои Dockerfile, multi-stage builds, тома, сеть и изоляцию процессов. Проверенные разделы: Docker: Building images — Building images — layers and build cache; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждаемый тезис: Слои кешируются по порядку; раннее копирование изменяемого кода сбрасывает кеш установки зависимостей, поэтому зависимости ставят раньше.'
+- question_id: q-backend-docker-images-and-containers-junior-03
+  specialization_slug: backend
+  technology_slug: docker
+  topic_slug: images-and-containers
+  level: junior
+  version: 1
+  statement: Что делает публикация порта `-p 8080:80` при запуске контейнера?
+  reference_answer: Она связывает порт хоста 8080 с портом 80 внутри контейнера. Приложение в контейнере должно слушать порт 80, а снаружи оно доступно на порту 8080. Без публикации порт контейнера может быть доступен другим контейнерам в сети, но не хосту.
+  accepted_alternatives:
+  - Первый порт — хостовый, второй — контейнерный; трафик на 8080 хоста перенаправляется в 80 контейнера.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Первый порт — хостовый, второй — контейнерный; трафик на 8080 хоста перенаправляется в 80 контейнера.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про соответствие портов, но не про доступность без публикации. Не хватает: Первый порт — хостовый, второй — контейнерный; трафик на 8080 хоста перенаправляется в 80 контейнера.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Первый порт — хостовый, второй — контейнерный; трафик на 8080 хоста перенаправляется в 80 контейнера.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Первый порт — хостовый, второй — контейнерный; трафик на 8080 хоста перенаправляется в 80 контейнера.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про соответствие портов, но не про доступность без публикации. Отсутствуют: Первый порт — хостовый, второй — контейнерный; трафик на 8080 хоста перенаправляется в 80 контейнера.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Первый порт — хостовый, второй — контейнерный; трафик на 8080 хоста перенаправляется в 80 контейнера.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: контейнер имеет собственное сетевое пространство, поэтому наружу порт открывается явным пробросом; причина в том, что Приложение в контейнере должно слушать порт 80, а снаружи оно доступно на порту 8080.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про соответствие портов, но не про доступность без публикации. Не показано: контейнер имеет собственное сетевое пространство, поэтому наружу порт открывается явным пробросом; причина в том, что Приложение в контейнере должно слушать порт 80, а снаружи оно доступно на порту 8080.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: контейнер имеет собственное сетевое пространство, поэтому наружу порт открывается явным пробросом; причина в том, что Приложение в контейнере должно слушать порт 80, а снаружи оно доступно на порту 8080.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины port mapping и container port отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (port mapping и container port) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины port mapping и container port.
+  sources:
+  - title: 'Docker: Get started'
+    url: https://docs.docker.com/get-started/
+    accessed: '2026-12-05'
+  - title: 'Docker: Networking'
+    url: https://docs.docker.com/engine/network/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Docker: Get started — Get started — containers and images; Docker: Networking — Networking — bridge, service discovery, published ports. Подтверждено: Первый порт — хостовый, второй — контейнерный; трафик на 8080 хоста перенаправляется в 80 контейнера.'
+    note: ''
+  reviewer_evidence: 'Документация Docker описывает образы, контейнеры, слои Dockerfile, multi-stage builds, тома, сеть и изоляцию процессов. Проверенные разделы: Docker: Get started — Get started — containers and images; Docker: Networking — Networking — bridge, service discovery, published ports. Подтверждаемый тезис: Первый порт — хостовый, второй — контейнерный; трафик на 8080 хоста перенаправляется в 80 контейнера.'
+- question_id: q-backend-docker-images-and-containers-middle-01
+  specialization_slug: backend
+  technology_slug: docker
+  topic_slug: images-and-containers
+  level: middle
+  version: 1
+  statement: Зачем нужен multi-stage build и как он уменьшает итоговый образ?
+  reference_answer: 'Multi-stage build позволяет использовать несколько стадий: в одной собирать зависимости и компилировать, в другой — запускать приложение. В финальную стадию копируют только необходимые артефакты, поэтому компиляторы, кеши и исходники не попадают в runtime-образ. Это уменьшает размер и поверхность атаки, но требует явно переносить нужные файлы.'
+  accepted_alternatives:
+  - Сборка идёт в тяжёлой стадии, а в финальный образ копируются только артефакты; лишние инструменты не остаются.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Сборка идёт в тяжёлой стадии, а в финальный образ копируются только артефакты; лишние инструменты не остаются.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про уменьшение размера, но не про копирование артефактов. Не хватает: Сборка идёт в тяжёлой стадии, а в финальный образ копируются только артефакты; лишние инструменты не остаются.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Сборка идёт в тяжёлой стадии, а в финальный образ копируются только артефакты; лишние инструменты не остаются.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Сборка идёт в тяжёлой стадии, а в финальный образ копируются только артефакты; лишние инструменты не остаются.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про уменьшение размера, но не про копирование артефактов. Отсутствуют: Сборка идёт в тяжёлой стадии, а в финальный образ копируются только артефакты; лишние инструменты не остаются.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Сборка идёт в тяжёлой стадии, а в финальный образ копируются только артефакты; лишние инструменты не остаются.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: образ содержит только то, что скопировано в последнюю стадию, поэтому сборочные зависимости можно оставить позади.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про уменьшение размера, но не про копирование артефактов. Не показано: образ содержит только то, что скопировано в последнюю стадию, поэтому сборочные зависимости можно оставить позади.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: образ содержит только то, что скопировано в последнюю стадию, поэтому сборочные зависимости можно оставить позади.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины multi-stage build и runtime image отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (multi-stage build и runtime image) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины multi-stage build и runtime image.
+  sources:
+  - title: 'Docker: Building images'
+    url: https://docs.docker.com/get-started/docker-concepts/building-images/
+    accessed: '2026-12-05'
+  - title: Dockerfile reference
+    url: https://docs.docker.com/reference/dockerfile/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Docker: Building images — Building images — layers and build cache; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждено: Сборка идёт в тяжёлой стадии, а в финальный образ копируются только артефакты; лишние инструменты не остаются.'
+    note: ''
+  reviewer_evidence: 'Документация Docker описывает образы, контейнеры, слои Dockerfile, multi-stage builds, тома, сеть и изоляцию процессов. Проверенные разделы: Docker: Building images — Building images — layers and build cache; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждаемый тезис: Сборка идёт в тяжёлой стадии, а в финальный образ копируются только артефакты; лишние инструменты не остаются.'
+- question_id: q-backend-docker-images-and-containers-middle-02
+  specialization_slug: backend
+  technology_slug: docker
+  topic_slug: images-and-containers
+  level: middle
+  version: 1
+  statement: Почему контейнеру не стоит работать от root и какие практики уменьшают поверхность атаки образа?
+  reference_answer: Процесс от root внутри контейнера получает широкие права в своём пространстве имён и увеличивает ущерб при компрометации. В Dockerfile создают непривилегированного пользователя и переключаются на него через `USER`. Также помогают минимальный базовый образ, отсутствие лишних пакетов, актуальные обновления и `.dockerignore`, чтобы в контекст не попадали секреты и мусор.
+  accepted_alternatives:
+  - Non-root ограничивает последствия взлома; используют USER, slim-базу, минимум пакетов и dockerignore.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Non-root ограничивает последствия взлома; используют USER, slim-базу, минимум пакетов и dockerignore.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про USER, но не про минимальный образ и контекст. Не хватает: Non-root ограничивает последствия взлома; используют USER, slim-базу, минимум пакетов и dockerignore.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Non-root ограничивает последствия взлома; используют USER, slim-базу, минимум пакетов и dockerignore.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Non-root ограничивает последствия взлома; используют USER, slim-базу, минимум пакетов и dockerignore.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про USER, но не про минимальный образ и контекст. Отсутствуют: Non-root ограничивает последствия взлома; используют USER, slim-базу, минимум пакетов и dockerignore.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Non-root ограничивает последствия взлома; используют USER, slim-базу, минимум пакетов и dockerignore.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: чем меньше привилегий и лишних компонентов внутри контейнера, тем меньше возможностей у атакующего.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про USER, но не про минимальный образ и контекст. Не показано: чем меньше привилегий и лишних компонентов внутри контейнера, тем меньше возможностей у атакующего.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: чем меньше привилегий и лишних компонентов внутри контейнера, тем меньше возможностей у атакующего.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины non-root и attack surface отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (non-root и attack surface) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины non-root и attack surface.
+  sources:
+  - title: Docker Engine security
+    url: https://docs.docker.com/engine/security/
+    accessed: '2026-12-05'
+  - title: Dockerfile reference
+    url: https://docs.docker.com/reference/dockerfile/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Docker Engine security — Kernel namespaces and Control groups; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждено: Non-root ограничивает последствия взлома; используют USER, slim-базу, минимум пакетов и dockerignore.'
+    note: ''
+  reviewer_evidence: 'Документация Docker описывает образы, контейнеры, слои Dockerfile, multi-stage builds, тома, сеть и изоляцию процессов. Проверенные разделы: Docker Engine security — Kernel namespaces and Control groups; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждаемый тезис: Non-root ограничивает последствия взлома; используют USER, slim-базу, минимум пакетов и dockerignore.'
+- question_id: q-backend-docker-images-and-containers-middle-03
+  specialization_slug: backend
+  technology_slug: docker
+  topic_slug: images-and-containers
+  level: middle
+  version: 1
+  statement: Чем volume отличается от bind mount и когда какой вариант уместен?
+  reference_answer: Volume управляется Docker и хранится в его области, поэтому удобен для данных, которые должны переживать контейнер, и для переносимости. Bind mount напрямую подключает путь хоста, что удобно для разработки и конфигурации, но сильнее связывает контейнер с конкретной машиной. Для состояния базы обычно выбирают volume, а для исходников при разработке — bind mount.
+  accepted_alternatives:
+  - Volume — управляемое Docker хранилище для постоянных данных, bind mount — прямой путь хоста для разработки и конфигов.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Volume — управляемое Docker хранилище для постоянных данных, bind mount — прямой путь хоста для разработки и конфигов.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про постоянство, но не про управление и переносимость. Не хватает: Volume — управляемое Docker хранилище для постоянных данных, bind mount — прямой путь хоста для разработки и конфигов.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Volume — управляемое Docker хранилище для постоянных данных, bind mount — прямой путь хоста для разработки и конфигов.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Volume — управляемое Docker хранилище для постоянных данных, bind mount — прямой путь хоста для разработки и конфигов.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про постоянство, но не про управление и переносимость. Отсутствуют: Volume — управляемое Docker хранилище для постоянных данных, bind mount — прямой путь хоста для разработки и конфигов.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Volume — управляемое Docker хранилище для постоянных данных, bind mount — прямой путь хоста для разработки и конфигов.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: жизненный цикл данных отделяется от жизненного цикла контейнера через внешнее хранилище.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про постоянство, но не про управление и переносимость. Не показано: жизненный цикл данных отделяется от жизненного цикла контейнера через внешнее хранилище.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: жизненный цикл данных отделяется от жизненного цикла контейнера через внешнее хранилище.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины volume и bind mount отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (volume и bind mount) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины volume и bind mount.
+  sources:
+  - title: 'Docker: Volumes'
+    url: https://docs.docker.com/engine/storage/volumes/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Docker: Volumes — Volumes — persistence and lifecycle. Подтверждено: Volume — управляемое Docker хранилище для постоянных данных, bind mount — прямой путь хоста для разработки и конфигов.'
+    note: ''
+  reviewer_evidence: 'Документация Docker описывает образы, контейнеры, слои Dockerfile, multi-stage builds, тома, сеть и изоляцию процессов. Проверенные разделы: Docker: Volumes — Volumes — persistence and lifecycle. Подтверждаемый тезис: Volume — управляемое Docker хранилище для постоянных данных, bind mount — прямой путь хоста для разработки и конфигов.'
+- question_id: q-backend-docker-images-and-containers-senior-01
+  specialization_slug: backend
+  technology_slug: docker
+  topic_slug: images-and-containers
+  level: senior
+  version: 1
+  statement: Как namespaces и cgroups обеспечивают изоляцию и ограничение ресурсов контейнера?
+  reference_answer: 'Namespaces изолируют представление системы: процессы, сеть, монтирования, hostname и другие ресурсы. Cgroups ограничивают и учитывают потребление CPU, памяти и ввода-вывода. Вместе они дают процессу иллюзию отдельной системы и не позволяют одному контейнеру бесконтрольно исчерпать ресурсы хоста.'
+  accepted_alternatives:
+  - Namespaces делают ресурсы невидимыми друг для друга, cgroups задают лимиты; контейнер — это изолированный процесс, а не отдельная виртуальная машина.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: приписывает namespaces ограничение CPU/памяти, а cgroups — изоляцию сети и процессов. Полный ответ должен содержать: Namespaces делают ресурсы невидимыми друг для друга, cgroups задают лимиты; контейнер — это изолированный процесс, а не отдельная виртуальная машина.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про изоляцию, но путает namespaces и cgroups. Не хватает: Namespaces делают ресурсы невидимыми друг для друга, cgroups задают лимиты; контейнер — это изолированный процесс, а не отдельная виртуальная машина.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Namespaces делают ресурсы невидимыми друг для друга, cgroups задают лимиты; контейнер — это изолированный процесс, а не отдельная виртуальная машина.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Namespaces делают ресурсы невидимыми друг для друга, cgroups задают лимиты; контейнер — это изолированный процесс, а не отдельная виртуальная машина.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про изоляцию, но путает namespaces и cgroups. Отсутствуют: Namespaces делают ресурсы невидимыми друг для друга, cgroups задают лимиты; контейнер — это изолированный процесс, а не отдельная виртуальная машина.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Namespaces делают ресурсы невидимыми друг для друга, cgroups задают лимиты; контейнер — это изолированный процесс, а не отдельная виртуальная машина.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: namespaces меняют видимость, а cgroups — учёт и лимиты, поэтому для контейнера нужны оба механизма.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про изоляцию, но путает namespaces и cgroups. Не показано: namespaces меняют видимость, а cgroups — учёт и лимиты, поэтому для контейнера нужны оба механизма.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: namespaces меняют видимость, а cgroups — учёт и лимиты, поэтому для контейнера нужны оба механизма.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины namespaces и cgroups отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (namespaces и cgroups) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины namespaces и cgroups.
+  sources:
+  - title: Docker Engine security
+    url: https://docs.docker.com/engine/security/
+    accessed: '2026-12-05'
+  - title: 'Linux man-pages: namespaces(7)'
+    url: https://man7.org/linux/man-pages/man7/namespaces.7.html
+    accessed: '2026-12-05'
+  - title: 'Linux man-pages: cgroups(7)'
+    url: https://man7.org/linux/man-pages/man7/cgroups.7.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Docker Engine security — Kernel namespaces and Control groups; Linux man-pages: namespaces(7) — DESCRIPTION — namespace types and isolation; Linux man-pages: cgroups(7) — DESCRIPTION — resource limiting and accounting. Подтверждено: Namespaces делают ресурсы невидимыми друг для друга, cgroups задают лимиты; контейнер — это изолированный процесс, а не отдельная виртуальная машина.'
+    note: ''
+  reviewer_evidence: 'Документация Docker описывает образы, контейнеры, слои Dockerfile, multi-stage builds, тома, сеть и изоляцию процессов. Проверенные разделы: Docker Engine security — Kernel namespaces and Control groups; Linux man-pages: namespaces(7) — DESCRIPTION — namespace types and isolation; Linux man-pages: cgroups(7) — DESCRIPTION — resource limiting and accounting. Подтверждаемый тезис: Namespaces делают ресурсы невидимыми друг для друга, cgroups задают лимиты; контейнер — это изолированный процесс, а не отдельная виртуальная машина.'
+- question_id: q-backend-docker-images-and-containers-senior-02
+  specialization_slug: backend
+  technology_slug: docker
+  topic_slug: images-and-containers
+  level: senior
+  version: 1
+  statement: Как добиться воспроизводимой сборки образа и почему тег `latest` для этого недостаточен?
+  reference_answer: 'Воспроизводимость требует фиксировать версии базового образа и зависимостей, а также учитывать изменчивость кеша и времени сборки. Тег `latest` подвижен: он может указывать на разный digest в разные дни, поэтому одинаковый Dockerfile даст разный результат. Для критичных сборок закрепляют digest или точную версию и проверяют итоговый образ.'
+  accepted_alternatives:
+  - latest не гарантирует один и тот же образ; для воспроизводимости фиксируют digest базового образа и версии зависимостей.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: latest не гарантирует один и тот же образ; для воспроизводимости фиксируют digest базового образа и версии зависимостей.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про теги, но не про digest и зависимости. Не хватает: latest не гарантирует один и тот же образ; для воспроизводимости фиксируют digest базового образа и версии зависимостей.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: latest не гарантирует один и тот же образ; для воспроизводимости фиксируют digest базового образа и версии зависимостей.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: latest не гарантирует один и тот же образ; для воспроизводимости фиксируют digest базового образа и версии зависимостей.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про теги, но не про digest и зависимости. Отсутствуют: latest не гарантирует один и тот же образ; для воспроизводимости фиксируют digest базового образа и версии зависимостей.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: latest не гарантирует один и тот же образ; для воспроизводимости фиксируют digest базового образа и версии зависимостей.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: воспроизводимость означает одинаковый вход и одинаковый результат, а подвижный тег не является фиксированным входом.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про теги, но не про digest и зависимости. Не показано: воспроизводимость означает одинаковый вход и одинаковый результат, а подвижный тег не является фиксированным входом.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: воспроизводимость означает одинаковый вход и одинаковый результат, а подвижный тег не является фиксированным входом.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины digest и reproducible build отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (digest и reproducible build) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины digest и reproducible build.
+  sources:
+  - title: 'Docker: Building images'
+    url: https://docs.docker.com/get-started/docker-concepts/building-images/
+    accessed: '2026-12-05'
+  - title: Dockerfile reference
+    url: https://docs.docker.com/reference/dockerfile/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Docker: Building images — Building images — layers and build cache; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждено: latest не гарантирует один и тот же образ; для воспроизводимости фиксируют digest базового образа и версии зависимостей.'
+    note: ''
+  reviewer_evidence: 'Документация Docker описывает образы, контейнеры, слои Dockerfile, multi-stage builds, тома, сеть и изоляцию процессов. Проверенные разделы: Docker: Building images — Building images — layers and build cache; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждаемый тезис: latest не гарантирует один и тот же образ; для воспроизводимости фиксируют digest базового образа и версии зависимостей.'
+- question_id: q-backend-docker-images-and-containers-senior-03
+  specialization_slug: backend
+  technology_slug: docker
+  topic_slug: images-and-containers
+  level: senior
+  version: 1
+  statement: Почему секреты нельзя класть в слой Dockerfile и какие механизмы позволяют передать их только на время сборки?
+  reference_answer: Любой слой образа можно извлечь, поэтому `ARG` или `COPY` с секретом оставит его в истории даже после удаления в следующей инструкции. BuildKit поддерживает secret mounts, которые доступны команде сборки, но не попадают в итоговый слой. Секреты также не должны попадать в build context через `.dockerignore`.
+  accepted_alternatives:
+  - Слой образа readable, поэтому секрет останется в истории; используют BuildKit secrets и не копируют .env в контекст.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Слой образа readable, поэтому секрет останется в истории; используют BuildKit secrets и не копируют .env в контекст.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про риск слоя, но не про secret mount. Не хватает: Слой образа readable, поэтому секрет останется в истории; используют BuildKit secrets и не копируют .env в контекст.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Слой образа readable, поэтому секрет останется в истории; используют BuildKit secrets и не копируют .env в контекст.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Слой образа readable, поэтому секрет останется в истории; используют BuildKit secrets и не копируют .env в контекст.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про риск слоя, но не про secret mount. Отсутствуют: Слой образа readable, поэтому секрет останется в истории; используют BuildKit secrets и не копируют .env в контекст.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Слой образа readable, поэтому секрет останется в истории; используют BuildKit secrets и не копируют .env в контекст.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: удаление файла в следующем слое не стирает его из предыдущего, поэтому секрет нужно вообще не записывать в слой.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про риск слоя, но не про secret mount. Не показано: удаление файла в следующем слое не стирает его из предыдущего, поэтому секрет нужно вообще не записывать в слой.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: удаление файла в следующем слое не стирает его из предыдущего, поэтому секрет нужно вообще не записывать в слой.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины BuildKit secret и build context отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (BuildKit secret и build context) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины BuildKit secret и build context.
+  sources:
+  - title: Docker Engine security
+    url: https://docs.docker.com/engine/security/
+    accessed: '2026-12-05'
+  - title: Dockerfile reference
+    url: https://docs.docker.com/reference/dockerfile/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Docker Engine security — Kernel namespaces and Control groups; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждено: Слой образа readable, поэтому секрет останется в истории; используют BuildKit secrets и не копируют .env в контекст.'
+    note: ''
+  reviewer_evidence: 'Документация Docker описывает образы, контейнеры, слои Dockerfile, multi-stage builds, тома, сеть и изоляцию процессов. Проверенные разделы: Docker Engine security — Kernel namespaces and Control groups; Dockerfile reference — Dockerfile reference — FROM, RUN, COPY, CMD, ENTRYPOINT. Подтверждаемый тезис: Слой образа readable, поэтому секрет останется в истории; используют BuildKit secrets и не копируют .env в контекст.'

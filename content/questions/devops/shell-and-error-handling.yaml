@@ -1,0 +1,695 @@
+specialization_slug: devops
+technology_slug: scripting
+topic_slug: shell-and-error-handling
+topic_name: 'Scripting: shell и обработка ошибок'
+questions:
+- question_id: q-devops-scripting-shell-and-error-handling-junior-01
+  specialization_slug: devops
+  technology_slug: scripting
+  topic_slug: shell-and-error-handling
+  level: junior
+  version: 1
+  statement: Что делает shebang в начале скрипта и почему запуск через `sh script` может отличаться?
+  reference_answer: Shebang указывает интерпретатор, которым система запускает файл напрямую. Если запустить `sh script`, shebang игнорируется и используется указанный вручную shell, который может не поддерживать синтаксис скрипта. Поэтому важно запускать файл как исполняемый или явно вызывать нужный интерпретатор.
+  accepted_alternatives:
+  - Shebang выбирает интерпретатор при прямом запуске; `sh script` навязывает sh и может не понять bash-синтаксис.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Shebang выбирает интерпретатор при прямом запуске; `sh script` навязывает sh и может не понять bash-синтаксис.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про интерпретатор, но не про различие запуска. Не хватает: Shebang выбирает интерпретатор при прямом запуске; `sh script` навязывает sh и может не понять bash-синтаксис.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Shebang выбирает интерпретатор при прямом запуске; `sh script` навязывает sh и может не понять bash-синтаксис.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Shebang выбирает интерпретатор при прямом запуске; `sh script` навязывает sh и может не понять bash-синтаксис.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про интерпретатор, но не про различие запуска. Отсутствуют: Shebang выбирает интерпретатор при прямом запуске; `sh script` навязывает sh и может не понять bash-синтаксис.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Shebang выбирает интерпретатор при прямом запуске; `sh script` навязывает sh и может не понять bash-синтаксис.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: поведение скрипта зависит от того, какой интерпретатор фактически его читает.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про интерпретатор, но не про различие запуска. Не показано: поведение скрипта зависит от того, какой интерпретатор фактически его читает.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: поведение скрипта зависит от того, какой интерпретатор фактически его читает.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины shebang и interpreter отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (shebang и interpreter) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины shebang и interpreter.
+  sources:
+  - title: POSIX Shell Command Language
+    url: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
+    accessed: '2026-12-05'
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/bash.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждено: Shebang выбирает интерпретатор при прямом запуске; `sh script` навязывает sh и может не понять bash-синтаксис.'
+    note: ''
+  reviewer_evidence: 'POSIX Shell Command Language и GNU Bash Manual описывают запуск, раскрытия, коды выхода, pipelines и обработку сигналов. Проверенные разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждаемый тезис: Shebang выбирает интерпретатор при прямом запуске; `sh script` навязывает sh и может не понять bash-синтаксис.'
+- question_id: q-devops-scripting-shell-and-error-handling-junior-02
+  specialization_slug: devops
+  technology_slug: scripting
+  topic_slug: shell-and-error-handling
+  level: junior
+  version: 1
+  statement: Что означает код выхода команды и почему `0` считается успехом?
+  reference_answer: Код выхода — число от 0 до 255, которое команда возвращает оболочке. `0` означает успех, ненулевое значение — ошибку или особый статус. Скрипты и CI используют этот код, чтобы решить, продолжать ли выполнение.
+  accepted_alternatives:
+  - 0 — успех, ненулевой код — ошибка; по нему оболочка и CI понимают результат.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: 0 — успех, ненулевой код — ошибка; по нему оболочка и CI понимают результат.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про 0, но не про диапазон/смысл. Не хватает: 0 — успех, ненулевой код — ошибка; по нему оболочка и CI понимают результат.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: 0 — успех, ненулевой код — ошибка; по нему оболочка и CI понимают результат.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: 0 — успех, ненулевой код — ошибка; по нему оболочка и CI понимают результат.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про 0, но не про диапазон/смысл. Отсутствуют: 0 — успех, ненулевой код — ошибка; по нему оболочка и CI понимают результат.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: 0 — успех, ненулевой код — ошибка; по нему оболочка и CI понимают результат.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: код выхода — машинный контракт результата команды.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про 0, но не про диапазон/смысл. Не показано: код выхода — машинный контракт результата команды.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: код выхода — машинный контракт результата команды.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины exit status и $? отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (exit status и $?) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины exit status и $?.
+  sources:
+  - title: POSIX Shell Command Language
+    url: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
+    accessed: '2026-12-05'
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/bash.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждено: 0 — успех, ненулевой код — ошибка; по нему оболочка и CI понимают результат.'
+    note: ''
+  reviewer_evidence: 'POSIX Shell Command Language и GNU Bash Manual описывают запуск, раскрытия, коды выхода, pipelines и обработку сигналов. Проверенные разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждаемый тезис: 0 — успех, ненулевой код — ошибка; по нему оболочка и CI понимают результат.'
+- question_id: q-devops-scripting-shell-and-error-handling-junior-03
+  specialization_slug: devops
+  technology_slug: scripting
+  topic_slug: shell-and-error-handling
+  level: junior
+  version: 1
+  statement: Зачем заключать переменные в кавычки при подстановке в shell-команду?
+  reference_answer: Без кавычек значение разбивается по пробелам и подвергается glob-раскрытию. Это ломает пути с пробелами и может передать лишние аргументы. Двойные кавычки сохраняют значение одной строкой, но всё ещё раскрывают переменную.
+  accepted_alternatives:
+  - Без кавычек пробелы и `*` меняют аргументы; `"$var"` сохраняет значение целиком.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Без кавычек пробелы и `*` меняют аргументы; `"$var"` сохраняет значение целиком.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про пробелы, но не про glob. Не хватает: Без кавычек пробелы и `*` меняют аргументы; `"$var"` сохраняет значение целиком.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Без кавычек пробелы и `*` меняют аргументы; `"$var"` сохраняет значение целиком.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Без кавычек пробелы и `*` меняют аргументы; `"$var"` сохраняет значение целиком.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про пробелы, но не про glob. Отсутствуют: Без кавычек пробелы и `*` меняют аргументы; `"$var"` сохраняет значение целиком.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Без кавычек пробелы и `*` меняют аргументы; `"$var"` сохраняет значение целиком.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: оболочка выполняет раскрытия до запуска команды, поэтому неэкранированное значение меняет её аргументы.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про пробелы, но не про glob. Не показано: оболочка выполняет раскрытия до запуска команды, поэтому неэкранированное значение меняет её аргументы.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: оболочка выполняет раскрытия до запуска команды, поэтому неэкранированное значение меняет её аргументы.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины quoting и word splitting отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (quoting и word splitting) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины quoting и word splitting.
+  sources:
+  - title: POSIX Shell Command Language
+    url: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
+    accessed: '2026-12-05'
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/bash.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждено: Без кавычек пробелы и `*` меняют аргументы; `"$var"` сохраняет значение целиком.'
+    note: ''
+  reviewer_evidence: 'POSIX Shell Command Language и GNU Bash Manual описывают запуск, раскрытия, коды выхода, pipelines и обработку сигналов. Проверенные разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждаемый тезис: Без кавычек пробелы и `*` меняют аргументы; `"$var"` сохраняет значение целиком.'
+- question_id: q-devops-scripting-shell-and-error-handling-middle-01
+  specialization_slug: devops
+  technology_slug: scripting
+  topic_slug: shell-and-error-handling
+  level: middle
+  version: 1
+  statement: Что делают `set -e`, `set -u` и `set -o pipefail` и почему их часто включают вместе?
+  reference_answer: '`-e` завершает скрипт при ошибке простой команды, `-u` запрещает использование неинициализированных переменных, `pipefail` возвращает ошибку pipeline, если упала любая команда, а не только последняя. Вместе они превращают скрытые сбои в явные. Но `-e` имеет исключения, поэтому критичные проверки всё равно делают явно.'
+  accepted_alternatives:
+  - e останавливает при ошибке, u ловит пустые переменные, pipefail — сбой в середине pipe; вместе безопаснее, но e не универсален.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: e останавливает при ошибке, u ловит пустые переменные, pipefail — сбой в середине pipe; вместе безопаснее, но e не универсален.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про -e, но не про pipefail. Не хватает: e останавливает при ошибке, u ловит пустые переменные, pipefail — сбой в середине pipe; вместе безопаснее, но e не универсален.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: e останавливает при ошибке, u ловит пустые переменные, pipefail — сбой в середине pipe; вместе безопаснее, но e не универсален.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: e останавливает при ошибке, u ловит пустые переменные, pipefail — сбой в середине pipe; вместе безопаснее, но e не универсален.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про -e, но не про pipefail. Отсутствуют: e останавливает при ошибке, u ловит пустые переменные, pipefail — сбой в середине pipe; вместе безопаснее, но e не универсален.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: e останавливает при ошибке, u ловит пустые переменные, pipefail — сбой в середине pipe; вместе безопаснее, но e не универсален.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: надёжный скрипт должен явно определять, какие сбои считаются фатальными.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про -e, но не про pipefail. Не показано: надёжный скрипт должен явно определять, какие сбои считаются фатальными.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: надёжный скрипт должен явно определять, какие сбои считаются фатальными.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины set -e и pipefail отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (set -e и pipefail) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины set -e и pipefail.
+  sources:
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/bash.html
+    accessed: '2026-12-05'
+  - title: POSIX Shell Command Language
+    url: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps; POSIX Shell Command Language — Shell grammar, quoting, exit status. Подтверждено: e останавливает при ошибке, u ловит пустые переменные, pipefail — сбой в середине pipe; вместе безопаснее, но e не универсален.'
+    note: ''
+  reviewer_evidence: 'POSIX Shell Command Language и GNU Bash Manual описывают запуск, раскрытия, коды выхода, pipelines и обработку сигналов. Проверенные разделы: GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps; POSIX Shell Command Language — Shell grammar, quoting, exit status. Подтверждаемый тезис: e останавливает при ошибке, u ловит пустые переменные, pipefail — сбой в середине pipe; вместе безопаснее, но e не универсален.'
+- question_id: q-devops-scripting-shell-and-error-handling-middle-02
+  specialization_slug: devops
+  technology_slug: scripting
+  topic_slug: shell-and-error-handling
+  level: middle
+  version: 1
+  statement: Зачем нужен `trap` и как с его помощью очистить временные файлы при выходе?
+  reference_answer: '`trap` регистрирует обработчик на сигнал или событие, например EXIT. В обработчике удаляют временный каталог или снимают блокировку. Это гарантирует очистку при нормальном завершении и многих ошибках, но не при SIGKILL.'
+  accepted_alternatives:
+  - trap на EXIT выполняет cleanup при выходе; так удаляют temp-файлы, хотя SIGKILL обойти нельзя.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: trap на EXIT выполняет cleanup при выходе; так удаляют temp-файлы, хотя SIGKILL обойти нельзя.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про очистку, но не про SIGKILL. Не хватает: trap на EXIT выполняет cleanup при выходе; так удаляют temp-файлы, хотя SIGKILL обойти нельзя.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: trap на EXIT выполняет cleanup при выходе; так удаляют temp-файлы, хотя SIGKILL обойти нельзя.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: trap на EXIT выполняет cleanup при выходе; так удаляют temp-файлы, хотя SIGKILL обойти нельзя.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про очистку, но не про SIGKILL. Отсутствуют: trap на EXIT выполняет cleanup при выходе; так удаляют temp-файлы, хотя SIGKILL обойти нельзя.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: trap на EXIT выполняет cleanup при выходе; так удаляют temp-файлы, хотя SIGKILL обойти нельзя.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: обработчик выхода привязывает очистку к завершению процесса, а не к удачному пути.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про очистку, но не про SIGKILL. Не показано: обработчик выхода привязывает очистку к завершению процесса, а не к удачному пути.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: обработчик выхода привязывает очистку к завершению процесса, а не к удачному пути.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины trap и EXIT отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (trap и EXIT) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины trap и EXIT.
+  sources:
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/bash.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждено: trap на EXIT выполняет cleanup при выходе; так удаляют temp-файлы, хотя SIGKILL обойти нельзя.'
+    note: ''
+  reviewer_evidence: 'POSIX Shell Command Language и GNU Bash Manual описывают запуск, раскрытия, коды выхода, pipelines и обработку сигналов. Проверенные разделы: GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждаемый тезис: trap на EXIT выполняет cleanup при выходе; так удаляют temp-файлы, хотя SIGKILL обойти нельзя.'
+- question_id: q-devops-scripting-shell-and-error-handling-middle-03
+  specialization_slug: devops
+  technology_slug: scripting
+  topic_slug: shell-and-error-handling
+  level: middle
+  version: 1
+  statement: Почему pipeline может скрыть ошибку без `pipefail` и как это влияет на CI?
+  reference_answer: По умолчанию статус pipeline равен статусу последней команды. Если ранняя команда упала, но последняя завершилась успешно, pipeline выглядит успешным. В CI это пропускает сбой, поэтому включают `pipefail` и проверяют промежуточные результаты.
+  accepted_alternatives:
+  - Без pipefail важен только последний код; упавшая середина маскируется, и CI green ложно.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Без pipefail важен только последний код; упавшая середина маскируется, и CI green ложно.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про последний код, но не про CI. Не хватает: Без pipefail важен только последний код; упавшая середина маскируется, и CI green ложно.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Без pipefail важен только последний код; упавшая середина маскируется, и CI green ложно.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Без pipefail важен только последний код; упавшая середина маскируется, и CI green ложно.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про последний код, но не про CI. Отсутствуют: Без pipefail важен только последний код; упавшая середина маскируется, и CI green ложно.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Без pipefail важен только последний код; упавшая середина маскируется, и CI green ложно.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: итоговый статус цепочки должен учитывать существенные сбои всех её участников; причина в том, что Если ранняя команда упала, но последняя завершилась успешно, pipeline выглядит успешным.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про последний код, но не про CI. Не показано: итоговый статус цепочки должен учитывать существенные сбои всех её участников; причина в том, что Если ранняя команда упала, но последняя завершилась успешно, pipeline выглядит успешным.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: итоговый статус цепочки должен учитывать существенные сбои всех её участников; причина в том, что Если ранняя команда упала, но последняя завершилась успешно, pipeline выглядит успешным.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины pipeline и pipefail отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (pipeline и pipefail) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины pipeline и pipefail.
+  sources:
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/bash.html
+    accessed: '2026-12-05'
+  - title: POSIX Shell Command Language
+    url: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps; POSIX Shell Command Language — Shell grammar, quoting, exit status. Подтверждено: Без pipefail важен только последний код; упавшая середина маскируется, и CI green ложно.'
+    note: ''
+  reviewer_evidence: 'POSIX Shell Command Language и GNU Bash Manual описывают запуск, раскрытия, коды выхода, pipelines и обработку сигналов. Проверенные разделы: GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps; POSIX Shell Command Language — Shell grammar, quoting, exit status. Подтверждаемый тезис: Без pipefail важен только последний код; упавшая середина маскируется, и CI green ложно.'
+- question_id: q-devops-scripting-shell-and-error-handling-senior-01
+  specialization_slug: devops
+  technology_slug: scripting
+  topic_slug: shell-and-error-handling
+  level: senior
+  version: 1
+  statement: Когда скрипт стоит писать на POSIX sh, а когда допустим Bash, и какие конструкции теряются при переносимости?
+  reference_answer: POSIX sh выбирают для минимальных окружений и переносимости между системами. Bash даёт массивы, `[[ ]]`, процессы подстановки и другие удобства, но привязывает скрипт к Bash. При переносимости избегают массивов, `local`, `[[ ]]` и bash-специфичных параметров.
+  accepted_alternatives:
+  - POSIX sh — максимальная переносимость, bash — массивы и удобный синтаксис; при переносе эти расширения недоступны.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: POSIX sh — максимальная переносимость, bash — массивы и удобный синтаксис; при переносе эти расширения недоступны.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает о различии, но не о конкретных конструкциях. Не хватает: POSIX sh — максимальная переносимость, bash — массивы и удобный синтаксис; при переносе эти расширения недоступны.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: POSIX sh — максимальная переносимость, bash — массивы и удобный синтаксис; при переносе эти расширения недоступны.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: POSIX sh — максимальная переносимость, bash — массивы и удобный синтаксис; при переносе эти расширения недоступны.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает о различии, но не о конкретных конструкциях. Отсутствуют: POSIX sh — максимальная переносимость, bash — массивы и удобный синтаксис; при переносе эти расширения недоступны.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: POSIX sh — максимальная переносимость, bash — массивы и удобный синтаксис; при переносе эти расширения недоступны.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: переносимость ограничивает набор доступных языковых средств стандартом; причина в том, что Bash даёт массивы, `[[ ]]`, процессы подстановки и другие удобства, но привязывает скрипт к Bash.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает о различии, но не о конкретных конструкциях. Не показано: переносимость ограничивает набор доступных языковых средств стандартом; причина в том, что Bash даёт массивы, `[[ ]]`, процессы подстановки и другие удобства, но привязывает скрипт к Bash.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: переносимость ограничивает набор доступных языковых средств стандартом; причина в том, что Bash даёт массивы, `[[ ]]`, процессы подстановки и другие удобства, но привязывает скрипт к Bash.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины POSIX sh и Bash отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (POSIX sh и Bash) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины POSIX sh и Bash.
+  sources:
+  - title: POSIX Shell Command Language
+    url: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
+    accessed: '2026-12-05'
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/bash.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждено: POSIX sh — максимальная переносимость, bash — массивы и удобный синтаксис; при переносе эти расширения недоступны.'
+    note: ''
+  reviewer_evidence: 'POSIX Shell Command Language и GNU Bash Manual описывают запуск, раскрытия, коды выхода, pipelines и обработку сигналов. Проверенные разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждаемый тезис: POSIX sh — максимальная переносимость, bash — массивы и удобный синтаксис; при переносе эти расширения недоступны.'
+- question_id: q-devops-scripting-shell-and-error-handling-senior-02
+  specialization_slug: devops
+  technology_slug: scripting
+  topic_slug: shell-and-error-handling
+  level: senior
+  version: 1
+  statement: Как word splitting и globbing превращают безопасную на вид строку в опасный набор аргументов?
+  reference_answer: После подстановки переменной оболочка разбивает результат по IFS и раскрывает шаблоны, если значение не в кавычках. Путь с пробелом станет двумя аргументами, а `*` — списком файлов. Для массивов и списков аргументов используют кавычки и `"$@"`, а не склейку строк.
+  accepted_alternatives:
+  - Без кавычек значение режется по IFS и раскрывает glob; `"$@"` сохраняет аргументы по отдельности.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Без кавычек значение режется по IFS и раскрывает glob; `"$@"` сохраняет аргументы по отдельности.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про пробелы, но не про IFS/glob. Не хватает: Без кавычек значение режется по IFS и раскрывает glob; `"$@"` сохраняет аргументы по отдельности.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Без кавычек значение режется по IFS и раскрывает glob; `"$@"` сохраняет аргументы по отдельности.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Без кавычек значение режется по IFS и раскрывает glob; `"$@"` сохраняет аргументы по отдельности.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про пробелы, но не про IFS/glob. Отсутствуют: Без кавычек значение режется по IFS и раскрывает glob; `"$@"` сохраняет аргументы по отдельности.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Без кавычек значение режется по IFS и раскрывает glob; `"$@"` сохраняет аргументы по отдельности.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: оболочка интерпретирует результат подстановки как текст команды, поэтому границы аргументов нужно сохранять явно.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про пробелы, но не про IFS/glob. Не показано: оболочка интерпретирует результат подстановки как текст команды, поэтому границы аргументов нужно сохранять явно.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: оболочка интерпретирует результат подстановки как текст команды, поэтому границы аргументов нужно сохранять явно.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины IFS и globbing отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (IFS и globbing) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины IFS и globbing.
+  sources:
+  - title: POSIX Shell Command Language
+    url: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
+    accessed: '2026-12-05'
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/bash.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждено: Без кавычек значение режется по IFS и раскрывает glob; `"$@"` сохраняет аргументы по отдельности.'
+    note: ''
+  reviewer_evidence: 'POSIX Shell Command Language и GNU Bash Manual описывают запуск, раскрытия, коды выхода, pipelines и обработку сигналов. Проверенные разделы: POSIX Shell Command Language — Shell grammar, quoting, exit status; GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps. Подтверждаемый тезис: Без кавычек значение режется по IFS и раскрывает glob; `"$@"` сохраняет аргументы по отдельности.'
+- question_id: q-devops-scripting-shell-and-error-handling-senior-03
+  specialization_slug: devops
+  technology_slug: scripting
+  topic_slug: shell-and-error-handling
+  level: senior
+  version: 1
+  statement: Как безопасно создавать временные файлы и обрабатывать сигналы завершения в shell-скрипте?
+  reference_answer: Временный файл создают через `mktemp`, а не по предсказуемому имени, чтобы избежать гонки и подмены. `trap` на EXIT и сигналы удаляет его и освобождает ресурсы. Секреты не пишут в общедоступные временные файлы, а права выставляют минимальными.
+  accepted_alternatives:
+  - mktemp даёт уникальное имя, trap очищает при выходе; предсказуемые имена и широкие права опасны.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: mktemp даёт уникальное имя, trap очищает при выходе; предсказуемые имена и широкие права опасны.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про mktemp, но не про trap. Не хватает: mktemp даёт уникальное имя, trap очищает при выходе; предсказуемые имена и широкие права опасны.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: mktemp даёт уникальное имя, trap очищает при выходе; предсказуемые имена и широкие права опасны.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: mktemp даёт уникальное имя, trap очищает при выходе; предсказуемые имена и широкие права опасны.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про mktemp, но не про trap. Отсутствуют: mktemp даёт уникальное имя, trap очищает при выходе; предсказуемые имена и широкие права опасны.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: mktemp даёт уникальное имя, trap очищает при выходе; предсказуемые имена и широкие права опасны.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: временный ресурс должен быть уникальным и очищаться по событию завершения.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про mktemp, но не про trap. Не показано: временный ресурс должен быть уникальным и очищаться по событию завершения.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: временный ресурс должен быть уникальным и очищаться по событию завершения.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины mktemp и trap отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (mktemp и trap) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины mktemp и trap.
+  sources:
+  - title: GNU Bash Reference Manual
+    url: https://www.gnu.org/software/bash/manual/bash.html
+    accessed: '2026-12-05'
+  - title: POSIX Shell Command Language
+    url: https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps; POSIX Shell Command Language — Shell grammar, quoting, exit status. Подтверждено: mktemp даёт уникальное имя, trap очищает при выходе; предсказуемые имена и широкие права опасны.'
+    note: ''
+  reviewer_evidence: 'POSIX Shell Command Language и GNU Bash Manual описывают запуск, раскрытия, коды выхода, pipelines и обработку сигналов. Проверенные разделы: GNU Bash Reference Manual — Shell commands, set -e/-u/-o pipefail, traps; POSIX Shell Command Language — Shell grammar, quoting, exit status. Подтверждаемый тезис: mktemp даёт уникальное имя, trap очищает при выходе; предсказуемые имена и широкие права опасны.'

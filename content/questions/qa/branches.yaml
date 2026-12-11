@@ -1,0 +1,683 @@
+specialization_slug: qa
+technology_slug: git
+topic_slug: branches
+topic_name: 'Git: ветки'
+questions:
+- question_id: q-qa-git-branches-junior-01
+  specialization_slug: qa
+  technology_slug: git
+  topic_slug: branches
+  level: junior
+  version: 1
+  statement: Что такое ветка в Git и почему переключение между ветками не создаёт копию проекта?
+  reference_answer: Ветка — именованная ссылка на коммит. Переключение меняет указатель и обновляет рабочее дерево до состояния выбранного коммита, но объекты истории общие. Поэтому ветки легковесны и не дублируют весь репозиторий.
+  accepted_alternatives:
+  - Ветка указывает на коммит; при переключении Git меняет файлы на диске, но не копирует историю.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Ветка указывает на коммит; при переключении Git меняет файлы на диске, но не копирует историю.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про указатель, но не про общее хранилище объектов. Не хватает: Ветка указывает на коммит; при переключении Git меняет файлы на диске, но не копирует историю.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Ветка указывает на коммит; при переключении Git меняет файлы на диске, но не копирует историю.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Ветка указывает на коммит; при переключении Git меняет файлы на диске, но не копирует историю.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про указатель, но не про общее хранилище объектов. Отсутствуют: Ветка указывает на коммит; при переключении Git меняет файлы на диске, но не копирует историю.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Ветка указывает на коммит; при переключении Git меняет файлы на диске, но не копирует историю.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: Git хранит граф объектов один раз, а ветки лишь выбирают текущую вершину.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про указатель, но не про общее хранилище объектов. Не показано: Git хранит граф объектов один раз, а ветки лишь выбирают текущую вершину.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: Git хранит граф объектов один раз, а ветки лишь выбирают текущую вершину.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины branch и working tree отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (branch и working tree) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины branch и working tree.
+  sources:
+  - title: 'Pro Git: Branches in a Nutshell'
+    url: https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждено: Ветка указывает на коммит; при переключении Git меняет файлы на диске, но не копирует историю.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog/git-bisect описывают ветки, слияние, перебазирование и восстановление. Проверенные разделы: Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждаемый тезис: Ветка указывает на коммит; при переключении Git меняет файлы на диске, но не копирует историю.'
+- question_id: q-qa-git-branches-junior-02
+  specialization_slug: qa
+  technology_slug: git
+  topic_slug: branches
+  level: junior
+  version: 1
+  statement: Чем `git switch` отличается от `git checkout` при работе с ветками?
+  reference_answer: '`git switch` предназначен специально для переключения веток и создания новых, поэтому его синтаксис однозначнее. `git checkout` исторически совмещает переключение веток, восстановление файлов и другие операции. Для повседневной работы с ветками switch читается понятнее и снижает риск случайного изменения файлов.'
+  accepted_alternatives:
+  - switch создан только для веток, checkout умеет ещё восстанавливать файлы; поэтому switch безопаснее и понятнее.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: switch создан только для веток, checkout умеет ещё восстанавливать файлы; поэтому switch безопаснее и понятнее.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про переключение, но не про совмещение функций checkout. Не хватает: switch создан только для веток, checkout умеет ещё восстанавливать файлы; поэтому switch безопаснее и понятнее.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: switch создан только для веток, checkout умеет ещё восстанавливать файлы; поэтому switch безопаснее и понятнее.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: switch создан только для веток, checkout умеет ещё восстанавливать файлы; поэтому switch безопаснее и понятнее.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про переключение, но не про совмещение функций checkout. Отсутствуют: switch создан только для веток, checkout умеет ещё восстанавливать файлы; поэтому switch безопаснее и понятнее.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: switch создан только для веток, checkout умеет ещё восстанавливать файлы; поэтому switch безопаснее и понятнее.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: узкая команда снижает неоднозначность намерения и вероятность побочного эффекта; причина в том, что `git switch` предназначен специально для переключения веток и создания новых, поэтому его синтаксис однозначнее.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про переключение, но не про совмещение функций checkout. Не показано: узкая команда снижает неоднозначность намерения и вероятность побочного эффекта; причина в том, что `git switch` предназначен специально для переключения веток и создания новых, поэтому его синтаксис однозначнее.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: узкая команда снижает неоднозначность намерения и вероятность побочного эффекта; причина в том, что `git switch` предназначен специально для переключения веток и создания новых, поэтому его синтаксис однозначнее.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины git switch и git checkout отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (git switch и git checkout) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины git switch и git checkout.
+  sources:
+  - title: git-switch documentation
+    url: https://git-scm.com/docs/git-switch
+    accessed: '2026-12-05'
+  - title: 'Pro Git: Branches in a Nutshell'
+    url: https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-switch documentation — DESCRIPTION — switch branches; Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждено: switch создан только для веток, checkout умеет ещё восстанавливать файлы; поэтому switch безопаснее и понятнее.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog/git-bisect описывают ветки, слияние, перебазирование и восстановление. Проверенные разделы: git-switch documentation — DESCRIPTION — switch branches; Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждаемый тезис: switch создан только для веток, checkout умеет ещё восстанавливать файлы; поэтому switch безопаснее и понятнее.'
+- question_id: q-qa-git-branches-junior-03
+  specialization_slug: qa
+  technology_slug: git
+  topic_slug: branches
+  level: junior
+  version: 1
+  statement: Как объединить изменения из ветки с исправлением в основную ветку и что проверить после merge?
+  reference_answer: Переключаются на основную ветку, обновляют её и выполняют `git merge fix-branch`. После слияния проверяют, что нужные коммиты вошли, конфликтов не осталось и тесты проходят. Если слияние создало merge-коммит, его сообщение должно отражать содержание.
+  accepted_alternatives:
+  - На основной ветке делают merge fix-branch, затем проверяют историю, отсутствие конфликтов и прохождение тестов.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: На основной ветке делают merge fix-branch, затем проверяют историю, отсутствие конфликтов и прохождение тестов.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает команду, но не проверки после. Не хватает: На основной ветке делают merge fix-branch, затем проверяют историю, отсутствие конфликтов и прохождение тестов.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: На основной ветке делают merge fix-branch, затем проверяют историю, отсутствие конфликтов и прохождение тестов.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: На основной ветке делают merge fix-branch, затем проверяют историю, отсутствие конфликтов и прохождение тестов.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает команду, но не проверки после. Отсутствуют: На основной ветке делают merge fix-branch, затем проверяют историю, отсутствие конфликтов и прохождение тестов.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: На основной ветке делают merge fix-branch, затем проверяют историю, отсутствие конфликтов и прохождение тестов.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: слияние меняет основную линию, поэтому результат нужно подтвердить тестами и историей.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает команду, но не проверки после. Не показано: слияние меняет основную линию, поэтому результат нужно подтвердить тестами и историей.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: слияние меняет основную линию, поэтому результат нужно подтвердить тестами и историей.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины merge и verification отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (merge и verification) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины merge и verification.
+  sources:
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts. Подтверждено: На основной ветке делают merge fix-branch, затем проверяют историю, отсутствие конфликтов и прохождение тестов.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog/git-bisect описывают ветки, слияние, перебазирование и восстановление. Проверенные разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts. Подтверждаемый тезис: На основной ветке делают merge fix-branch, затем проверяют историю, отсутствие конфликтов и прохождение тестов.'
+- question_id: q-qa-git-branches-middle-01
+  specialization_slug: qa
+  technology_slug: git
+  topic_slug: branches
+  level: middle
+  version: 1
+  statement: Как разрешить конфликт слияния и как убедиться, что разрешение не потеряло изменения одной из сторон?
+  reference_answer: После конфликта открывают файлы с маркерами, выбирают итоговое содержимое и добавляют файлы через `git add`. Затем сравнивают результат с обеими ветками и запускают тесты. Полезно просмотреть diff относительно каждого родителя, чтобы не потерять чужие изменения.
+  accepted_alternatives:
+  - Выбирают содержимое, делают add и завершают merge; проверяют diff к обеим сторонам и тесты, чтобы не потерять правки.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Выбирают содержимое, делают add и завершают merge; проверяют diff к обеим сторонам и тесты, чтобы не потерять правки.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про маркеры и add, но не про проверку обеих сторон. Не хватает: Выбирают содержимое, делают add и завершают merge; проверяют diff к обеим сторонам и тесты, чтобы не потерять правки.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Выбирают содержимое, делают add и завершают merge; проверяют diff к обеим сторонам и тесты, чтобы не потерять правки.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Выбирают содержимое, делают add и завершают merge; проверяют diff к обеим сторонам и тесты, чтобы не потерять правки.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про маркеры и add, но не про проверку обеих сторон. Отсутствуют: Выбирают содержимое, делают add и завершают merge; проверяют diff к обеим сторонам и тесты, чтобы не потерять правки.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Выбирают содержимое, делают add и завершают merge; проверяют diff к обеим сторонам и тесты, чтобы не потерять правки.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: конфликт — это развилка смыслов, поэтому итог нужно сверить с обоими наборами изменений; причина в том, что После конфликта открывают файлы с маркерами, выбирают итоговое содержимое и добавляют файлы через `git add`.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про маркеры и add, но не про проверку обеих сторон. Не показано: конфликт — это развилка смыслов, поэтому итог нужно сверить с обоими наборами изменений; причина в том, что После конфликта открывают файлы с маркерами, выбирают итоговое содержимое и добавляют файлы через `git add`.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: конфликт — это развилка смыслов, поэтому итог нужно сверить с обоими наборами изменений; причина в том, что После конфликта открывают файлы с маркерами, выбирают итоговое содержимое и добавляют файлы через `git add`.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины merge conflict и diff отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (merge conflict и diff) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины merge conflict и diff.
+  sources:
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts. Подтверждено: Выбирают содержимое, делают add и завершают merge; проверяют diff к обеим сторонам и тесты, чтобы не потерять правки.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog/git-bisect описывают ветки, слияние, перебазирование и восстановление. Проверенные разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts. Подтверждаемый тезис: Выбирают содержимое, делают add и завершают merge; проверяют diff к обеим сторонам и тесты, чтобы не потерять правки.'
+- question_id: q-qa-git-branches-middle-02
+  specialization_slug: qa
+  technology_slug: git
+  topic_slug: branches
+  level: middle
+  version: 1
+  statement: Когда QA-ветку с тестами лучше перебазировать, а когда слить, и как не сломать чужую работу?
+  reference_answer: Перебазирование удобно для собственной локальной ветки, чтобы убрать расхождение с основной и получить линейную историю. Если ветку уже используют или на неё ссылаются в pull request, безопаснее merge. Force-push после rebase может перезаписать чужие коммиты, поэтому его согласуют.
+  accepted_alternatives:
+  - Свою неопубликованную ветку можно rebase, общую — merge; force-push без согласования опасен.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Свою неопубликованную ветку можно rebase, общую — merge; force-push без согласования опасен.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про линейность, но не про общую ветку. Не хватает: Свою неопубликованную ветку можно rebase, общую — merge; force-push без согласования опасен.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Свою неопубликованную ветку можно rebase, общую — merge; force-push без согласования опасен.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Свою неопубликованную ветку можно rebase, общую — merge; force-push без согласования опасен.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про линейность, но не про общую ветку. Отсутствуют: Свою неопубликованную ветку можно rebase, общую — merge; force-push без согласования опасен.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Свою неопубликованную ветку можно rebase, общую — merge; force-push без согласования опасен.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: перебазирование меняет идентичность коммитов, поэтому затрагивает всех, кто уже опирается на ветку.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про линейность, но не про общую ветку. Не показано: перебазирование меняет идентичность коммитов, поэтому затрагивает всех, кто уже опирается на ветку.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: перебазирование меняет идентичность коммитов, поэтому затрагивает всех, кто уже опирается на ветку.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины rebase и force push отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (rebase и force push) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины rebase и force push.
+  sources:
+  - title: git-rebase documentation
+    url: https://git-scm.com/docs/git-rebase
+    accessed: '2026-12-05'
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-rebase documentation — DESCRIPTION — replay commits; git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts. Подтверждено: Свою неопубликованную ветку можно rebase, общую — merge; force-push без согласования опасен.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog/git-bisect описывают ветки, слияние, перебазирование и восстановление. Проверенные разделы: git-rebase documentation — DESCRIPTION — replay commits; git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts. Подтверждаемый тезис: Свою неопубликованную ветку можно rebase, общую — merge; force-push без согласования опасен.'
+- question_id: q-qa-git-branches-middle-03
+  specialization_slug: qa
+  technology_slug: git
+  topic_slug: branches
+  level: middle
+  version: 1
+  statement: Зачем тестовые изменения проводить через pull request и что важно проверить ревьюеру?
+  reference_answer: Pull request делает изменения видимыми, запускает CI и позволяет обсудить риск до слияния. Ревьюер проверяет не только синтаксис тестов, но и соответствие требованиям, стабильность, изоляцию данных и осмысленность проверок. Маленький PR проще проверить и быстрее откатить.
+  accepted_alternatives:
+  - PR показывает diff и запускает проверки; ревьюер смотрит смысл тестов, стабильность и отсутствие дублей, а не только стиль.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: PR показывает diff и запускает проверки; ревьюер смотрит смысл тестов, стабильность и отсутствие дублей, а не только стиль.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про проверку, но не про содержание ревью. Не хватает: PR показывает diff и запускает проверки; ревьюер смотрит смысл тестов, стабильность и отсутствие дублей, а не только стиль.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: PR показывает diff и запускает проверки; ревьюер смотрит смысл тестов, стабильность и отсутствие дублей, а не только стиль.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: PR показывает diff и запускает проверки; ревьюер смотрит смысл тестов, стабильность и отсутствие дублей, а не только стиль.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про проверку, но не про содержание ревью. Отсутствуют: PR показывает diff и запускает проверки; ревьюер смотрит смысл тестов, стабильность и отсутствие дублей, а не только стиль.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: PR показывает diff и запускает проверки; ревьюер смотрит смысл тестов, стабильность и отсутствие дублей, а не только стиль.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: ревью — это контроль качества изменения до того, как его стоимость исправления вырастет; причина в том, что Ревьюер проверяет не только синтаксис тестов, но и соответствие требованиям, стабильность, изоляцию данных и осмысленность проверок.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про проверку, но не про содержание ревью. Не показано: ревью — это контроль качества изменения до того, как его стоимость исправления вырастет; причина в том, что Ревьюер проверяет не только синтаксис тестов, но и соответствие требованиям, стабильность, изоляцию данных и осмысленность проверок.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: ревью — это контроль качества изменения до того, как его стоимость исправления вырастет; причина в том, что Ревьюер проверяет не только синтаксис тестов, но и соответствие требованиям, стабильность, изоляцию данных и осмысленность проверок.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины pull request и code review отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (pull request и code review) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины pull request и code review.
+  sources:
+  - title: git-merge documentation
+    url: https://git-scm.com/docs/git-merge
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts. Подтверждено: PR показывает diff и запускает проверки; ревьюер смотрит смысл тестов, стабильность и отсутствие дублей, а не только стиль.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog/git-bisect описывают ветки, слияние, перебазирование и восстановление. Проверенные разделы: git-merge documentation — DESCRIPTION — merge, fast-forward, conflicts. Подтверждаемый тезис: PR показывает diff и запускает проверки; ревьюер смотрит смысл тестов, стабильность и отсутствие дублей, а не только стиль.'
+- question_id: q-qa-git-branches-senior-01
+  specialization_slug: qa
+  technology_slug: git
+  topic_slug: branches
+  level: senior
+  version: 1
+  statement: Как использовать `git bisect` для поиска коммита, после которого тест начал падать?
+  reference_answer: Задают хороший коммит, где тест проходил, и плохой, где он падает, затем выполняют бинарный поиск. На каждом шаге запускают воспроизводимый тест и отмечают good или bad. В конце Git указывает первый плохой коммит, но причину всё равно анализируют отдельно.
+  accepted_alternatives:
+  - Bisect делит историю и по результатам теста находит границу; нужен стабильный быстрый тест.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Bisect делит историю и по результатам теста находит границу; нужен стабильный быстрый тест.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про поиск, но не про воспроизводимый тест. Не хватает: Bisect делит историю и по результатам теста находит границу; нужен стабильный быстрый тест.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Bisect делит историю и по результатам теста находит границу; нужен стабильный быстрый тест.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Bisect делит историю и по результатам теста находит границу; нужен стабильный быстрый тест.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про поиск, но не про воспроизводимый тест. Отсутствуют: Bisect делит историю и по результатам теста находит границу; нужен стабильный быстрый тест.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Bisect делит историю и по результатам теста находит границу; нужен стабильный быстрый тест.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: bisect эффективен, когда regression монотонна вдоль истории: бинарный поиск делит диапазон good/bad и находит первый плохой коммит.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про поиск, но не про воспроизводимый тест. Не показано: bisect эффективен, когда regression монотонна вдоль истории: бинарный поиск делит диапазон good/bad и находит первый плохой коммит.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: bisect эффективен, когда regression монотонна вдоль истории: бинарный поиск делит диапазон good/bad и находит первый плохой коммит.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины bisect и regression отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (bisect и regression) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины bisect и regression.
+  sources:
+  - title: git-bisect documentation
+    url: https://git-scm.com/docs/git-bisect
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-bisect documentation — DESCRIPTION — binary search for a regression. Подтверждено: Bisect делит историю и по результатам теста находит границу; нужен стабильный быстрый тест.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog/git-bisect описывают ветки, слияние, перебазирование и восстановление. Проверенные разделы: git-bisect documentation — DESCRIPTION — binary search for a regression. Подтверждаемый тезис: Bisect делит историю и по результатам теста находит границу; нужен стабильный быстрый тест.'
+- question_id: q-qa-git-branches-senior-02
+  specialization_slug: qa
+  technology_slug: git
+  topic_slug: branches
+  level: senior
+  version: 1
+  statement: Как восстановить удалённую ветку или потерянный коммит через reflog и какие ограничения у этого способа?
+  reference_answer: '`git reflog` показывает недавние перемещения HEAD и ссылок, включая коммиты, на которые больше не указывает ветка. По записи можно создать новую ветку на нужном коммите. Восстановление возможно, пока запись не истекла и объект не удалён сборщиком мусора, поэтому действовать нужно быстро.'
+  accepted_alternatives:
+  - Reflog хранит прошлые положения HEAD; по нему создают ветку, но старые записи и объекты могут исчезнуть.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Reflog хранит прошлые положения HEAD; по нему создают ветку, но старые записи и объекты могут исчезнуть.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про reflog, но не про сроки и сборку мусора. Не хватает: Reflog хранит прошлые положения HEAD; по нему создают ветку, но старые записи и объекты могут исчезнуть.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Reflog хранит прошлые положения HEAD; по нему создают ветку, но старые записи и объекты могут исчезнуть.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Reflog хранит прошлые положения HEAD; по нему создают ветку, но старые записи и объекты могут исчезнуть.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про reflog, но не про сроки и сборку мусора. Отсутствуют: Reflog хранит прошлые положения HEAD; по нему создают ветку, но старые записи и объекты могут исчезнуть.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Reflog хранит прошлые положения HEAD; по нему создают ветку, но старые записи и объекты могут исчезнуть.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: коммит доступен, пока на него ссылается reflog или другая ссылка.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про reflog, но не про сроки и сборку мусора. Не показано: коммит доступен, пока на него ссылается reflog или другая ссылка.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: коммит доступен, пока на него ссылается reflog или другая ссылка.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины reflog и dangling commit отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (reflog и dangling commit) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины reflog и dangling commit.
+  sources:
+  - title: git-reflog documentation
+    url: https://git-scm.com/docs/git-reflog
+    accessed: '2026-12-05'
+  - title: 'Pro Git: Branches in a Nutshell'
+    url: https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: git-reflog documentation — DESCRIPTION — recovery; Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждено: Reflog хранит прошлые положения HEAD; по нему создают ветку, но старые записи и объекты могут исчезнуть.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog/git-bisect описывают ветки, слияние, перебазирование и восстановление. Проверенные разделы: git-reflog documentation — DESCRIPTION — recovery; Pro Git: Branches in a Nutshell — Branches in a Nutshell — branch as a movable pointer. Подтверждаемый тезис: Reflog хранит прошлые положения HEAD; по нему создают ветку, но старые записи и объекты могут исчезнуть.'
+- question_id: q-qa-git-branches-senior-03
+  specialization_slug: qa
+  technology_slug: git
+  topic_slug: branches
+  level: senior
+  version: 1
+  statement: Как выбрать между долгоживущей release-веткой и частыми слияниями в main для команды с ручным регрессионным тестированием?
+  reference_answer: Release-ветка позволяет стабилизировать версию и проводить длинный regression-цикл без блокировки новых изменений. Но она накапливает расхождения, и исправления приходится переносить в обе стороны. Частые слияния уменьшают конфликты и ускоряют обратную связь, но требуют автоматизации и готовности тестировать небольшими порциями.
+  accepted_alternatives:
+  - Release-ветка удобна для длинного ручного цикла, но дороже в синхронизации; частые слияния быстрее, но требуют зрелого CI.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Ошибка: считает release-ветку единственным способом провести длинный ручной регресс, игнорируя стоимость синхронизации. Полный ответ должен содержать: Release-ветка удобна для длинного ручного цикла, но дороже в синхронизации; частые слияния быстрее, но требуют зрелого CI.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает оба варианта, но не связывает с ручным тестированием. Не хватает: Release-ветка удобна для длинного ручного цикла, но дороже в синхронизации; частые слияния быстрее, но требуют зрелого CI.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Release-ветка удобна для длинного ручного цикла, но дороже в синхронизации; частые слияния быстрее, но требуют зрелого CI.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Release-ветка удобна для длинного ручного цикла, но дороже в синхронизации; частые слияния быстрее, но требуют зрелого CI.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает оба варианта, но не связывает с ручным тестированием. Отсутствуют: Release-ветка удобна для длинного ручного цикла, но дороже в синхронизации; частые слияния быстрее, но требуют зрелого CI.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Release-ветка удобна для длинного ручного цикла, но дороже в синхронизации; частые слияния быстрее, но требуют зрелого CI.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: схема ветвления должна соответствовать длине цикла проверки и стоимости синхронизации.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает оба варианта, но не связывает с ручным тестированием. Не показано: схема ветвления должна соответствовать длине цикла проверки и стоимости синхронизации.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: схема ветвления должна соответствовать длине цикла проверки и стоимости синхронизации.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины release branch и regression cycle отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (release branch и regression cycle) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины release branch и regression cycle.
+  sources:
+  - title: Trunk Based Development
+    url: https://trunkbaseddevelopment.com/
+    accessed: '2026-12-05'
+  - title: 'Martin Fowler: Patterns for Managing Source Code Branches'
+    url: https://martinfowler.com/articles/branching-patterns.html
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: Trunk Based Development — Introduction, Short-Lived Feature Branches, Branch for release; Martin Fowler: Patterns for Managing Source Code Branches — Integration Frequency, Release Branch, Trunk-Based Development. Подтверждено: Release-ветка удобна для длинного ручного цикла, но дороже в синхронизации; частые слияния быстрее, но требуют зрелого CI.'
+    note: ''
+  reviewer_evidence: 'Pro Git и документация git-merge/git-rebase/git-reflog/git-bisect описывают ветки, слияние, перебазирование и восстановление. Проверенные разделы: Trunk Based Development — Introduction, Short-Lived Feature Branches, Branch for release; Martin Fowler: Patterns for Managing Source Code Branches — Integration Frequency, Release Branch, Trunk-Based Development. Подтверждаемый тезис: Release-ветка удобна для длинного ручного цикла, но дороже в синхронизации; частые слияния быстрее, но требуют зрелого CI.'

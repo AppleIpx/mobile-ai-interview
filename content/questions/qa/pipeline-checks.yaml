@@ -1,0 +1,698 @@
+specialization_slug: qa
+technology_slug: ci
+topic_slug: pipeline-checks
+topic_name: 'CI: проверки пайплайна'
+questions:
+- question_id: q-qa-ci-pipeline-checks-junior-01
+  specialization_slug: qa
+  technology_slug: ci
+  topic_slug: pipeline-checks
+  level: junior
+  version: 1
+  statement: Что такое CI и какие проверки обычно запускаются при каждом изменении кода?
+  reference_answer: 'CI автоматически собирает и проверяет изменения при push или pull request. Типовой набор: сборка, линтеры, статические проверки, unit- и integration-тесты. Цель — обнаружить проблему до слияния и сделать результат воспроизводимым.'
+  accepted_alternatives:
+  - CI запускает сборку и тесты на каждое изменение, чтобы ошибка не попала в основную ветку.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: CI запускает сборку и тесты на каждое изменение, чтобы ошибка не попала в основную ветку.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про тесты, но не про сборку и воспроизводимость. Не хватает: CI запускает сборку и тесты на каждое изменение, чтобы ошибка не попала в основную ветку.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: CI запускает сборку и тесты на каждое изменение, чтобы ошибка не попала в основную ветку.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: CI запускает сборку и тесты на каждое изменение, чтобы ошибка не попала в основную ветку.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про тесты, но не про сборку и воспроизводимость. Отсутствуют: CI запускает сборку и тесты на каждое изменение, чтобы ошибка не попала в основную ветку.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: CI запускает сборку и тесты на каждое изменение, чтобы ошибка не попала в основную ветку.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: автоматическая проверка на общем окружении заменяет доверие к локальной машине разработчика; причина в том, что Типовой набор: сборка, линтеры, статические проверки, unit- и integration-тесты.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про тесты, но не про сборку и воспроизводимость. Не показано: автоматическая проверка на общем окружении заменяет доверие к локальной машине разработчика; причина в том, что Типовой набор: сборка, линтеры, статические проверки, unit- и integration-тесты.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: автоматическая проверка на общем окружении заменяет доверие к локальной машине разработчика; причина в том, что Типовой набор: сборка, линтеры, статические проверки, unit- и integration-тесты.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины continuous integration и pull request отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (continuous integration и pull request) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины continuous integration и pull request.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: 'GitHub Actions: Events that trigger workflows'
+    url: https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitHub Actions: Events that trigger workflows — Events — push, pull_request, workflow_dispatch. Подтверждено: CI запускает сборку и тесты на каждое изменение, чтобы ошибка не попала в основную ветку.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают триггеры, стадии, матрицы, кеш, артефакты, секреты и обязательные проверки. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitHub Actions: Events that trigger workflows — Events — push, pull_request, workflow_dispatch. Подтверждаемый тезис: CI запускает сборку и тесты на каждое изменение, чтобы ошибка не попала в основную ветку.'
+- question_id: q-qa-ci-pipeline-checks-junior-02
+  specialization_slug: qa
+  technology_slug: ci
+  topic_slug: pipeline-checks
+  level: junior
+  version: 1
+  statement: Почему в CI разделяют установку зависимостей, проверку кода, тесты и сборку на отдельные шаги?
+  reference_answer: Pipeline делят на этапы, например установку зависимостей, линт, тесты, сборку и публикацию. Разделение позволяет запускать независимые проверки параллельно и видеть, где именно произошёл сбой. Следующий этап обычно зависит от успеха предыдущего.
+  accepted_alternatives:
+  - Этапы идут от подготовки к тестам и сборке; разделение ускоряет диагностику и позволяет параллелить независимые шаги.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Этапы идут от подготовки к тестам и сборке; разделение ускоряет диагностику и позволяет параллелить независимые шаги.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про последовательность, но не про параллелизм. Не хватает: Этапы идут от подготовки к тестам и сборке; разделение ускоряет диагностику и позволяет параллелить независимые шаги.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Этапы идут от подготовки к тестам и сборке; разделение ускоряет диагностику и позволяет параллелить независимые шаги.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Этапы идут от подготовки к тестам и сборке; разделение ускоряет диагностику и позволяет параллелить независимые шаги.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про последовательность, но не про параллелизм. Отсутствуют: Этапы идут от подготовки к тестам и сборке; разделение ускоряет диагностику и позволяет параллелить независимые шаги.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Этапы идут от подготовки к тестам и сборке; разделение ускоряет диагностику и позволяет параллелить независимые шаги.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: pipeline моделирует порядок проверок как граф зависимостей, а не как один монолитный скрипт.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про последовательность, но не про параллелизм. Не показано: pipeline моделирует порядок проверок как граф зависимостей, а не как один монолитный скрипт.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: pipeline моделирует порядок проверок как граф зависимостей, а не как один монолитный скрипт.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины stage и job отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (stage и job) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины stage и job.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждено: Этапы идут от подготовки к тестам и сборке; разделение ускоряет диагностику и позволяет параллелить независимые шаги.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают триггеры, стадии, матрицы, кеш, артефакты, секреты и обязательные проверки. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждаемый тезис: Этапы идут от подготовки к тестам и сборке; разделение ускоряет диагностику и позволяет параллелить независимые шаги.'
+- question_id: q-qa-ci-pipeline-checks-junior-03
+  specialization_slug: qa
+  technology_slug: ci
+  topic_slug: pipeline-checks
+  level: junior
+  version: 1
+  statement: Что значит fail fast в CI и почему быстрая остановка экономит ресурсы?
+  reference_answer: Fail fast означает, что при критической ошибке pipeline прекращает дальнейшие шаги, которые уже не имеют смысла. Например, при провале установки зависимостей нет смысла запускать тесты. Это экономит время и ускоряет обратную связь, но не должно скрывать независимые проверки, которые полезны даже при частичном успехе.
+  accepted_alternatives:
+  - Pipeline останавливается на первой критичной ошибке, чтобы не тратить время на заведомо бесполезные шаги.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Pipeline останавливается на первой критичной ошибке, чтобы не тратить время на заведомо бесполезные шаги.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про остановку, но не про независимые проверки. Не хватает: Pipeline останавливается на первой критичной ошибке, чтобы не тратить время на заведомо бесполезные шаги.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Pipeline останавливается на первой критичной ошибке, чтобы не тратить время на заведомо бесполезные шаги.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Pipeline останавливается на первой критичной ошибке, чтобы не тратить время на заведомо бесполезные шаги.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про остановку, но не про независимые проверки. Отсутствуют: Pipeline останавливается на первой критичной ошибке, чтобы не тратить время на заведомо бесполезные шаги.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Pipeline останавливается на первой критичной ошибке, чтобы не тратить время на заведомо бесполезные шаги.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: шаг, зависящий от уже сломанного предусловия, не даёт полезной информации; причина в том, что Это экономит время и ускоряет обратную связь, но не должно скрывать независимые проверки, которые полезны даже при частичном успехе.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про остановку, но не про независимые проверки. Не показано: шаг, зависящий от уже сломанного предусловия, не даёт полезной информации; причина в том, что Это экономит время и ускоряет обратную связь, но не должно скрывать независимые проверки, которые полезны даже при частичном успехе.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: шаг, зависящий от уже сломанного предусловия, не даёт полезной информации; причина в том, что Это экономит время и ускоряет обратную связь, но не должно скрывать независимые проверки, которые полезны даже при частичном успехе.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины fail fast и feedback отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (fail fast и feedback) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины fail fast и feedback.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждено: Pipeline останавливается на первой критичной ошибке, чтобы не тратить время на заведомо бесполезные шаги.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают триггеры, стадии, матрицы, кеш, артефакты, секреты и обязательные проверки. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждаемый тезис: Pipeline останавливается на первой критичной ошибке, чтобы не тратить время на заведомо бесполезные шаги.'
+- question_id: q-qa-ci-pipeline-checks-middle-01
+  specialization_slug: qa
+  technology_slug: ci
+  topic_slug: pipeline-checks
+  level: middle
+  version: 1
+  statement: Как кеширование зависимостей ускоряет CI и какие риски появляются при неверном ключе кеша?
+  reference_answer: Кеш сохраняет скачанные пакеты или собранные артефакты между запусками, сокращая время установки. Ключ должен учитывать lock-файл и версию окружения, иначе можно использовать устаревшие зависимости. Испорченный или слишком широкий кеш приводит к невоспроизводимым ошибкам, поэтому его нужно уметь сбрасывать.
+  accepted_alternatives:
+  - Кеш по lock-файлу ускоряет установку; неверный ключ даёт старые пакеты и непонятные падения.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Кеш по lock-файлу ускоряет установку; неверный ключ даёт старые пакеты и непонятные падения.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про ускорение, но не про ключ и риск. Не хватает: Кеш по lock-файлу ускоряет установку; неверный ключ даёт старые пакеты и непонятные падения.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Кеш по lock-файлу ускоряет установку; неверный ключ даёт старые пакеты и непонятные падения.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Кеш по lock-файлу ускоряет установку; неверный ключ даёт старые пакеты и непонятные падения.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про ускорение, но не про ключ и риск. Отсутствуют: Кеш по lock-файлу ускоряет установку; неверный ключ даёт старые пакеты и непонятные падения.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Кеш по lock-файлу ускоряет установку; неверный ключ даёт старые пакеты и непонятные падения.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: кеш корректен только тогда, когда его ключ отражает все входы, влияющие на результат.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про ускорение, но не про ключ и риск. Не показано: кеш корректен только тогда, когда его ключ отражает все входы, влияющие на результат.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: кеш корректен только тогда, когда его ключ отражает все входы, влияющие на результат.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины cache key и lockfile отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (cache key и lockfile) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины cache key и lockfile.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждено: Кеш по lock-файлу ускоряет установку; неверный ключ даёт старые пакеты и непонятные падения.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают триггеры, стадии, матрицы, кеш, артефакты, секреты и обязательные проверки. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждаемый тезис: Кеш по lock-файлу ускоряет установку; неверный ключ даёт старые пакеты и непонятные падения.'
+- question_id: q-qa-ci-pipeline-checks-middle-02
+  specialization_slug: qa
+  technology_slug: ci
+  topic_slug: pipeline-checks
+  level: middle
+  version: 1
+  statement: Зачем нужна матрица сборок и как она влияет на время и стоимость pipeline?
+  reference_answer: Матрица запускает один и тот же job для нескольких версий языка, ОС или зависимостей. Это расширяет покрытие совместимости, но увеличивает число параллельных задач и стоимость. Лишние комбинации раздувают pipeline, поэтому матрицу ограничивают поддерживаемыми вариантами.
+  accepted_alternatives:
+  - Матрица проверяет несколько версий/окружений; покрытие растёт, но время и стоимость тоже, поэтому набор комбинаций осмысленно ограничивают.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Матрица проверяет несколько версий/окружений; покрытие растёт, но время и стоимость тоже, поэтому набор комбинаций осмысленно ограничивают.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про версии, но не про стоимость. Не хватает: Матрица проверяет несколько версий/окружений; покрытие растёт, но время и стоимость тоже, поэтому набор комбинаций осмысленно ограничивают.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Матрица проверяет несколько версий/окружений; покрытие растёт, но время и стоимость тоже, поэтому набор комбинаций осмысленно ограничивают.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Матрица проверяет несколько версий/окружений; покрытие растёт, но время и стоимость тоже, поэтому набор комбинаций осмысленно ограничивают.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про версии, но не про стоимость. Отсутствуют: Матрица проверяет несколько версий/окружений; покрытие растёт, но время и стоимость тоже, поэтому набор комбинаций осмысленно ограничивают.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Матрица проверяет несколько версий/окружений; покрытие растёт, но время и стоимость тоже, поэтому набор комбинаций осмысленно ограничивают.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: каждая комбинация — отдельный запуск, поэтому матрица умножает затраты на количество вариантов.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про версии, но не про стоимость. Не показано: каждая комбинация — отдельный запуск, поэтому матрица умножает затраты на количество вариантов.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: каждая комбинация — отдельный запуск, поэтому матрица умножает затраты на количество вариантов.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины matrix build и compatibility отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (matrix build и compatibility) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины matrix build и compatibility.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждено: Матрица проверяет несколько версий/окружений; покрытие растёт, но время и стоимость тоже, поэтому набор комбинаций осмысленно ограничивают.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают триггеры, стадии, матрицы, кеш, артефакты, секреты и обязательные проверки. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждаемый тезис: Матрица проверяет несколько версий/окружений; покрытие растёт, но время и стоимость тоже, поэтому набор комбинаций осмысленно ограничивают.'
+- question_id: q-qa-ci-pipeline-checks-middle-03
+  specialization_slug: qa
+  technology_slug: ci
+  topic_slug: pipeline-checks
+  level: middle
+  version: 1
+  statement: Зачем сохранять артефакты и логи pipeline и что из этого помогает разбирать падения?
+  reference_answer: 'Артефакты — отчёты тестов, скриншоты, coverage и собранные пакеты; логи показывают ход выполнения. При падении важно иметь контекст: какой тест упал, на каком шаге и с какими входными данными. Артефакты должны иметь срок хранения и не содержать секретов.'
+  accepted_alternatives:
+  - Логи и отчёты/скриншоты помогают понять причину падения; хранят их ограниченное время и без секретов.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Логи и отчёты/скриншоты помогают понять причину падения; хранят их ограниченное время и без секретов.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про логи, но не про отчёты и секреты. Не хватает: Логи и отчёты/скриншоты помогают понять причину падения; хранят их ограниченное время и без секретов.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Логи и отчёты/скриншоты помогают понять причину падения; хранят их ограниченное время и без секретов.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Логи и отчёты/скриншоты помогают понять причину падения; хранят их ограниченное время и без секретов.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про логи, но не про отчёты и секреты. Отсутствуют: Логи и отчёты/скриншоты помогают понять причину падения; хранят их ограниченное время и без секретов.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Логи и отчёты/скриншоты помогают понять причину падения; хранят их ограниченное время и без секретов.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: после запуска остаются только сохранённые свидетельства, поэтому диагностика ограничена тем, что собрали; причина в том, что При падении важно иметь контекст: какой тест упал, на каком шаге и с какими входными данными.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про логи, но не про отчёты и секреты. Не показано: после запуска остаются только сохранённые свидетельства, поэтому диагностика ограничена тем, что собрали; причина в том, что При падении важно иметь контекст: какой тест упал, на каком шаге и с какими входными данными.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: после запуска остаются только сохранённые свидетельства, поэтому диагностика ограничена тем, что собрали; причина в том, что При падении важно иметь контекст: какой тест упал, на каком шаге и с какими входными данными.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины artifact и test report отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (artifact и test report) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины artifact и test report.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждено: Логи и отчёты/скриншоты помогают понять причину падения; хранят их ограниченное время и без секретов.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают триггеры, стадии, матрицы, кеш, артефакты, секреты и обязательные проверки. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждаемый тезис: Логи и отчёты/скриншоты помогают понять причину падения; хранят их ограниченное время и без секретов.'
+- question_id: q-qa-ci-pipeline-checks-senior-01
+  specialization_slug: qa
+  technology_slug: ci
+  topic_slug: pipeline-checks
+  level: senior
+  version: 1
+  statement: Как обязательные проверки и защита ветки предотвращают слияние непроверенного кода?
+  reference_answer: Branch protection требует успешного прохождения заданных checks и ревью перед merge. Обязательные checks должны быть стабильными и соответствовать реальным рискам, иначе команда начнёт их обходить. Нужно учитывать, какие job действительно блокируют merge, а какие только информируют.
+  accepted_alternatives:
+  - Защита ветки блокирует merge без зелёных обязательных checks и ревью; слишком шумные проверки провоцируют обход.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Защита ветки блокирует merge без зелёных обязательных checks и ревью; слишком шумные проверки провоцируют обход.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про блокировку, но не про состав checks. Не хватает: Защита ветки блокирует merge без зелёных обязательных checks и ревью; слишком шумные проверки провоцируют обход.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Защита ветки блокирует merge без зелёных обязательных checks и ревью; слишком шумные проверки провоцируют обход.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Защита ветки блокирует merge без зелёных обязательных checks и ревью; слишком шумные проверки провоцируют обход.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про блокировку, но не про состав checks. Отсутствуют: Защита ветки блокирует merge без зелёных обязательных checks и ревью; слишком шумные проверки провоцируют обход.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Защита ветки блокирует merge без зелёных обязательных checks и ревью; слишком шумные проверки провоцируют обход.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: правило merge превращает результат CI в enforceable-контракт, а не в рекомендацию; причина в том, что Обязательные checks должны быть стабильными и соответствовать реальным рискам, иначе команда начнёт их обходить.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про блокировку, но не про состав checks. Не показано: правило merge превращает результат CI в enforceable-контракт, а не в рекомендацию; причина в том, что Обязательные checks должны быть стабильными и соответствовать реальным рискам, иначе команда начнёт их обходить.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: правило merge превращает результат CI в enforceable-контракт, а не в рекомендацию; причина в том, что Обязательные checks должны быть стабильными и соответствовать реальным рискам, иначе команда начнёт их обходить.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины branch protection и required check отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (branch protection и required check) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины branch protection и required check.
+  sources:
+  - title: 'GitHub Docs: About protected branches'
+    url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+    accessed: '2026-12-05'
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Docs: About protected branches — About protected branches — required checks and reviews; GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions. Подтверждено: Защита ветки блокирует merge без зелёных обязательных checks и ревью; слишком шумные проверки провоцируют обход.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают триггеры, стадии, матрицы, кеш, артефакты, секреты и обязательные проверки. Проверенные разделы: GitHub Docs: About protected branches — About protected branches — required checks and reviews; GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions. Подтверждаемый тезис: Защита ветки блокирует merge без зелёных обязательных checks и ревью; слишком шумные проверки провоцируют обход.'
+- question_id: q-qa-ci-pipeline-checks-senior-02
+  specialization_slug: qa
+  technology_slug: ci
+  topic_slug: pipeline-checks
+  level: senior
+  version: 1
+  statement: Как безопасно передавать секреты в CI и почему переменные окружения не всегда достаточны?
+  reference_answer: Секреты хранят в защищённом хранилище CI и передают только тем job, которым они нужны. Переменные окружения могут попасть в логи, дочерние процессы и артефакты, поэтому их маскируют и ограничивают. Для облачных провайдеров предпочтительны короткоживущие токены через OIDC, а не долгоживущие ключи.
+  accepted_alternatives:
+  - Секреты держат в хранилище и выдают минимально нужным job; env маскируют, а лучше использовать OIDC и короткие токены.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Секреты держат в хранилище и выдают минимально нужным job; env маскируют, а лучше использовать OIDC и короткие токены.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про маскирование, но не про область доступа и OIDC. Не хватает: Секреты держат в хранилище и выдают минимально нужным job; env маскируют, а лучше использовать OIDC и короткие токены.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Секреты держат в хранилище и выдают минимально нужным job; env маскируют, а лучше использовать OIDC и короткие токены.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Секреты держат в хранилище и выдают минимально нужным job; env маскируют, а лучше использовать OIDC и короткие токены.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про маскирование, но не про область доступа и OIDC. Отсутствуют: Секреты держат в хранилище и выдают минимально нужным job; env маскируют, а лучше использовать OIDC и короткие токены.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Секреты держат в хранилище и выдают минимально нужным job; env маскируют, а лучше использовать OIDC и короткие токены.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: секрет остаётся секретом только пока ограничены его читатели, срок жизни и каналы утечки; причина в том, что Переменные окружения могут попасть в логи, дочерние процессы и артефакты, поэтому их маскируют и ограничивают.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про маскирование, но не про область доступа и OIDC. Не показано: секрет остаётся секретом только пока ограничены его читатели, срок жизни и каналы утечки; причина в том, что Переменные окружения могут попасть в логи, дочерние процессы и артефакты, поэтому их маскируют и ограничивают.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: секрет остаётся секретом только пока ограничены его читатели, срок жизни и каналы утечки; причина в том, что Переменные окружения могут попасть в логи, дочерние процессы и артефакты, поэтому их маскируют и ограничивают.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины secret и OIDC отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (secret и OIDC) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины secret и OIDC.
+  sources:
+  - title: 'GitHub Docs: Security hardening for GitHub Actions'
+    url: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+    accessed: '2026-12-05'
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Docs: Security hardening for GitHub Actions — Security hardening — permissions, secrets, third-party actions; GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions. Подтверждено: Секреты держат в хранилище и выдают минимально нужным job; env маскируют, а лучше использовать OIDC и короткие токены.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают триггеры, стадии, матрицы, кеш, артефакты, секреты и обязательные проверки. Проверенные разделы: GitHub Docs: Security hardening for GitHub Actions — Security hardening — permissions, secrets, third-party actions; GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions. Подтверждаемый тезис: Секреты держат в хранилище и выдают минимально нужным job; env маскируют, а лучше использовать OIDC и короткие токены.'
+- question_id: q-qa-ci-pipeline-checks-senior-03
+  specialization_slug: qa
+  technology_slug: ci
+  topic_slug: pipeline-checks
+  level: senior
+  version: 1
+  statement: Как нестабильные тесты влияют на доверие к CI и какие меры помогают, не отключая проверки навсегда?
+  reference_answer: Flaky-тесты дают ложные падения, и команда начинает игнорировать красный pipeline или перезапускать его без разбора. Нужно изолировать нестабильный тест, собрать статистику, исправить причину и временно исключить с явным сроком и задачей. Полное отключение без плана возврата скрывает реальные дефекты.
+  accepted_alternatives:
+  - Flaky-тест подрывает доверие; его изолируют, чинят и возвращают, а не отключают навсегда.
+  rubric:
+    max_score: 100
+    criteria:
+    - id: correctness
+      title: Техническая правильность
+      weight: 40
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не названы обязательные признаки: Flaky-тест подрывает доверие; его изолируют, чинят и возвращают, а не отключают навсегда.'
+        '1':
+          score: 20
+          descriptor: 'Частично верно: знает про перезапуск, но не про изоляцию и возврат. Не хватает: Flaky-тест подрывает доверие; его изолируют, чинят и возвращают, а не отключают навсегда.'
+        '2':
+          score: 40
+          descriptor: 'Полно и верно: Flaky-тест подрывает доверие; его изолируют, чинят и возвращают, а не отключают навсегда.'
+    - id: completeness
+      title: Полнота
+      weight: 30
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не раскрыты обязательные элементы: Flaky-тест подрывает доверие; его изолируют, чинят и возвращают, а не отключают навсегда.'
+        '1':
+          score: 15
+          descriptor: 'Раскрыта часть элементов: знает про перезапуск, но не про изоляцию и возврат. Отсутствуют: Flaky-тест подрывает доверие; его изолируют, чинят и возвращают, а не отключают навсегда.'
+        '2':
+          score: 30
+          descriptor: 'Раскрыты все ключевые элементы: Flaky-тест подрывает доверие; его изолируют, чинят и возвращают, а не отключают навсегда.'
+    - id: principles
+      title: Понимание принципов
+      weight: 20
+      levels:
+        '0':
+          score: 0
+          descriptor: 'Не объяснена причинно-следственная связь: проверка сохраняет ценность, только если её результат считается достоверным; причина в том, что Flaky-тесты дают ложные падения, и команда начинает игнорировать красный pipeline или перезапускать его без разбора.'
+        '1':
+          score: 10
+          descriptor: 'Механизм раскрыт частично: знает про перезапуск, но не про изоляцию и возврат. Не показано: проверка сохраняет ценность, только если её результат считается достоверным; причина в том, что Flaky-тесты дают ложные падения, и команда начинает игнорировать красный pipeline или перезапускать его без разбора.'
+        '2':
+          score: 20
+          descriptor: 'Объяснён механизм: проверка сохраняет ценность, только если её результат считается достоверным; причина в том, что Flaky-тесты дают ложные падения, и команда начинает игнорировать красный pipeline или перезапускать его без разбора.'
+    - id: terminology
+      title: Терминология
+      weight: 10
+      levels:
+        '0':
+          score: 0
+          descriptor: Термины flaky test и quarantine отсутствуют или употреблены неверно.
+        '1':
+          score: 5
+          descriptor: Не все термины (flaky test и quarantine) названы или использованы точно.
+        '2':
+          score: 10
+          descriptor: Корректно и уместно использованы термины flaky test и quarantine.
+  sources:
+  - title: 'GitHub Actions: Workflow syntax'
+    url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+    accessed: '2026-12-05'
+  - title: GitLab CI/CD documentation
+    url: https://docs.gitlab.com/ee/ci/
+    accessed: '2026-12-05'
+  verification:
+    status: verified
+    method: 'Первоисточники и разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждено: Flaky-тест подрывает доверие; его изолируют, чинят и возвращают, а не отключают навсегда.'
+    note: ''
+  reviewer_evidence: 'GitHub Actions и GitLab CI описывают триггеры, стадии, матрицы, кеш, артефакты, секреты и обязательные проверки. Проверенные разделы: GitHub Actions: Workflow syntax — on, jobs, steps, needs, permissions; GitLab CI/CD documentation — Stages, rules, artifacts. Подтверждаемый тезис: Flaky-тест подрывает доверие; его изолируют, чинят и возвращают, а не отключают навсегда.'
