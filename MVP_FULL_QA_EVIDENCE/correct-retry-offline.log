@@ -1,0 +1,122 @@
+--------- beginning of main
+12-08 18:14:00.094   955  1127 D EGL_emulation: app_time_stats: avg=17780.04ms min=17780.04ms max=17780.04ms count=1
+12-08 18:14:00.285   426   505 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-08 18:14:00.289   567  1613 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-08 18:14:00.298   426   526 D AudioFlinger: mixer(0xb40000778fa1b8e0) throttle end: throttle time(7)
+12-08 18:14:00.312  8364  8402 D EGL_emulation: app_time_stats: avg=6543.39ms min=6543.39ms max=6543.39ms count=1
+12-08 18:14:00.496   426   526 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-08 18:14:00.584  8796  8796 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 18:14:00.611  8796  8796 I AndroidRuntime: Using default boot image
+12-08 18:14:00.611  8796  8796 I AndroidRuntime: Leaving lock profiling enabled
+12-08 18:14:00.614  8796  8796 I app_process: Core platform API reporting enabled, enforcing=false
+12-08 18:14:00.616  8796  8796 I app_process: Using CollectorTypeCMC GC.
+12-08 18:14:00.803  8796  8796 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-08 18:14:00.812  8796  8796 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-08 18:14:00.813  8796  8796 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-08 18:14:00.813  8796  8796 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-08 18:14:00.814  8796  8796 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-08 18:14:00.820  8796  8796 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-08 18:14:00.830  8796  8796 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-08 18:14:00.830  8796  8796 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-08 18:14:00.846  8796  8796 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-08 18:14:00.847  8796  8796 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 18:14:00.851  8796  8796 D UiAutomationConnection: Created on user UserHandle{0}
+12-08 18:14:00.851  8796  8796 I UiAutomation: Initialized for user 0 on display 0
+12-08 18:14:00.851  8796  8796 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+--------- beginning of system
+12-08 18:14:00.853   567  1613 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-08 18:14:00.853   567  1613 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-08 18:14:00.859   567  1613 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 18:14:00.865  1486  6732 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 18:14:00.867   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:14:00.868  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:14:00.868  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:14:00.868  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:14:00.868  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:00.868  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:00.868  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:14:00.868  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:14:00.868  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:14:00.868  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:14:00.868  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:00.868  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:00.868  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:14:00.868  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:14:00.869  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:14:00.869   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:14:00.904  8796  8808 V UiAutomation: Init UiAutomation@be3ca67[id=35, displayId=0, flags=0]
+12-08 18:14:00.905  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:14:00.905  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:14:00.905  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:14:00.905  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:14:00.905  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:14:00.907   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:14:00.908   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:14:00.924   567  1670 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 18:14:00.938   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:14:00.938   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:14:00.945   567   567 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-08 18:14:00.946   955  1021 W Looper  : Slow dispatch took 36ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda0@c394cc m=0
+12-08 18:14:00.946  1486  6732 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 18:14:00.948  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:14:00.948  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:14:00.948  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:14:00.948  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:00.948  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:00.948  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:14:00.948  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:14:00.948  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:14:00.948  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:14:00.948  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:00.948  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:00.948  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:14:00.949  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:14:00.952  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:14:00.954  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:14:00.954  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:14:00.954  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:14:00.954  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:14:00.954  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:14:00.959   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:14:00.963   956  1283 D AccessibilitySourceService: enabled a11y services count 0
+12-08 18:14:00.964   956  1283 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-08 18:14:00.964  8364  8387 D EGL_emulation: app_time_stats: avg=7290.22ms min=7290.22ms max=7290.22ms count=1
+12-08 18:14:00.969   567  2333 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-08 18:14:00.969  8644  8672 I A       : NGA enabled in interactor.
+12-08 18:14:01.021  8644  8672 I A       : NGA enabled in interactor.
+12-08 18:14:01.883  1680  1680 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.mobstore.service.START pkg=com.google.android.gms }
+12-08 18:14:02.020  8796  8796 W AccessibilityNodeInfoDumper: Fetch time: 16ms
+12-08 18:14:02.020  8364  8402 D EGL_emulation: app_time_stats: avg=284.51ms min=46.65ms max=1008.11ms count=6
+12-08 18:14:02.025   567  1670 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 18:14:02.025   567  1670 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-08 18:14:02.026   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:14:02.026  8796  8796 D AndroidRuntime: Shutting down VM
+12-08 18:14:02.026  1486  6732 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 18:14:02.027   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:14:02.027   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:14:02.027   567   567 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-08 18:14:02.031  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:14:02.031  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:14:02.031  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:14:02.031  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:02.031  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:02.031  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:14:02.031  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:14:02.031  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:14:02.031  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:14:02.031  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:02.032  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:14:02.032  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:14:02.041  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:14:02.042  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:14:02.044  8644  8680 I A       : NGA enabled in interactor.
+12-08 18:14:02.044   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:14:02.049  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:14:02.050  8364  8387 D EGL_emulation: app_time_stats: avg=1085.72ms min=1085.72ms max=1085.72ms count=1
+12-08 18:14:02.061  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:14:02.061  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:14:02.061  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:14:02.061  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:14:02.078  8644  8680 I A       : NGA enabled in interactor.
+12-08 18:14:02.164  1680  1680 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-08 18:14:02.904  1680  1680 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsBoundBrokerService }

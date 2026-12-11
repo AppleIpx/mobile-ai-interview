@@ -1,0 +1,15 @@
+--------- beginning of main
+12-08 17:58:43.661   426   426 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-08 17:58:43.670   567  1661 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+--------- beginning of system
+12-08 17:58:43.677   567   590 W Looper  : Slow delivery took 203ms android.ui h=android.view.GestureDetector$GestureHandler c=null m=3
+12-08 17:58:43.573   955  1021 W Looper  : Slow delivery took 146ms wmshell.main h=android.os.Handler c=com.android.wm.shell.onehanded.OneHandedTimeoutHandler$$ExternalSyntheticLambda0@2d48615 m=0
+12-08 17:58:43.729   426   526 D AudioFlinger: mixer(0xb40000778fa1b8e0) throttle end: throttle time(32)
+12-08 17:58:43.730  3156  3385 E flet.python: Unhandled error in 'on_click' handler
+12-08 17:58:43.732  3156  3385 E flet.python: Traceback (most recent call last):
+12-08 17:58:43.732  3156  3385 E flet.python:   File "/Users/redcollar/PycharmProjects/mobile-ai-interview/experiments/mvp-demo-final-20261208T115827Z/app/build/site-packages/arm64-v8a/flet/messaging/session.py", line 488, in dispatch_event
+12-08 17:58:43.732  3156  3385 E flet.python:   File "/Users/redcollar/PycharmProjects/mobile-ai-interview/experiments/mvp-demo-final-20261208T115827Z/app/build/site-packages/arm64-v8a/flet/controls/base_control.py", line 524, in _trigger_event
+12-08 17:58:43.732  3156  3385 E flet.python:   File "/var/folders/gh/xv5ylrjx38n6ql87fmy3kgcw0000gn/T/serious_python_templPnWhF/aiinterview/app.py", line 391, in <lambda>
+12-08 17:58:43.732  3156  3385 E flet.python:   File "/Users/redcollar/PycharmProjects/mobile-ai-interview/experiments/mvp-demo-final-20261208T115827Z/app/build/site-packages/arm64-v8a/flet/controls/page.py", line 1046, in run_task
+12-08 17:58:43.732  3156  3385 E flet.python: TypeError: handler must be a coroutine function
+12-08 17:58:43.754  3156  3221 D EGL_emulation: app_time_stats: avg=503.67ms min=466.62ms max=541.39ms count=3

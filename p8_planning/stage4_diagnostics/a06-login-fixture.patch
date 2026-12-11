@@ -1,0 +1,10 @@
+--- a/mobile/tests/test_ui.py
++++ b/mobile/tests/test_ui.py
+@@ -70,6 +70,7 @@
+ async def login_main(page: ft.Page) -> None:
+     api = FakeApi()
+     api.tokens = None
++    api.me = Me(user=user(), consent_version=api.consent_receipt.version)
+     await _start(page, api)
+ 
+ 

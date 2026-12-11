@@ -1,0 +1,149 @@
+--------- beginning of main
+12-08 18:18:58.880   426   648 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-08 18:18:58.887   567  1113 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-08 18:18:58.921  9492  9517 D EGL_emulation: app_time_stats: avg=3095.37ms min=174.69ms max=6016.05ms count=2
+12-08 18:18:58.993   426   526 D AudioFlinger: mixer(0xb40000778fa1b8e0) throttle end: throttle time(10)
+--------- beginning of system
+12-08 18:18:59.113   567   670 D ActivityManager: freezing 4729 com.android.carrierdefaultapp
+12-08 18:18:59.136   567   875 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-08 18:18:59.138   567   875 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-08 18:18:59.138   567   875 D InetDiagMessage: Destroyed live tcp sockets for uids={10114} in 3ms
+12-08 18:18:59.195   426   526 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-08 18:18:59.296  9865  9865 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 18:18:59.302  9865  9865 I AndroidRuntime: Using default boot image
+12-08 18:18:59.302  9865  9865 I AndroidRuntime: Leaving lock profiling enabled
+12-08 18:18:59.321  9865  9865 I app_process: Core platform API reporting enabled, enforcing=false
+12-08 18:18:59.322  9865  9865 I app_process: Using CollectorTypeCMC GC.
+12-08 18:18:59.391  9865  9865 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-08 18:18:59.401  9865  9865 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-08 18:18:59.401  9865  9865 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-08 18:18:59.401  9865  9865 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-08 18:18:59.403  9865  9865 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-08 18:18:59.408  9865  9865 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-08 18:18:59.413  9865  9865 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-08 18:18:59.414  9865  9865 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-08 18:18:59.437  9865  9865 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-08 18:18:59.437  9865  9865 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 18:18:59.441  9865  9865 D UiAutomationConnection: Created on user UserHandle{0}
+12-08 18:18:59.441  9865  9865 I UiAutomation: Initialized for user 0 on display 0
+12-08 18:18:59.441  9865  9865 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-08 18:18:59.443   567  1027 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-08 18:18:59.443   567  1027 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-08 18:18:59.445   567  1027 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 18:18:59.448  1486  2165 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 18:18:59.449  9865  9879 V UiAutomation: Init UiAutomation@10d71ea[id=56, displayId=0, flags=0]
+12-08 18:18:59.450  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:18:59.450  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:18:59.450  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:18:59.450  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:18:59.450  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:18:59.451  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:18:59.451  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:18:59.451  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:18:59.451  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:18:59.451  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:18:59.451  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:18:59.451  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:18:59.453  1486  2165 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 18:18:59.453   567  1027 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 18:18:59.454  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:18:59.456   567   567 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-08 18:18:59.494  8644  8680 I A       : NGA enabled in interactor.
+12-08 18:18:59.498  8644  8680 I A       : NGA enabled in interactor.
+12-08 18:18:59.500  9492  9508 D EGL_emulation: app_time_stats: avg=6644.95ms min=6644.95ms max=6644.95ms count=1
+12-08 18:18:59.502  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:18:59.502  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:18:59.507  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:18:59.507  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:18:59.507  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:18:59.507  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:18:59.507  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:18:59.507  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:18:59.507  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:18:59.507  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:18:59.507  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:18:59.507  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:18:59.507  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:18:59.507  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:18:59.507  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:18:59.533   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:18:59.534   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:18:59.539  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:18:59.541  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:18:59.541  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:18:59.541  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:18:59.541  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:18:59.541  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:18:59.541  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:18:59.541  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:18:59.541  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:18:59.541  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:18:59.557   955  1021 W Looper  : Slow dispatch took 103ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda0@a74a511 m=0
+12-08 18:18:59.561   956  1281 D AccessibilitySourceService: enabled a11y services count 0
+12-08 18:18:59.562   956  1281 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-08 18:18:59.564   567  1027 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-08 18:19:00.016  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:19:00.016  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:19:00.016  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:19:00.016  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:19:00.017  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:19:00.017  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:19:00.017  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:19:00.017  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:19:00.017  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:19:00.017  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:19:00.017  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:19:00.017  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:19:00.018  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:19:00.018  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:19:00.019  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:19:00.019  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:19:00.019  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:19:00.019  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:19:00.019  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:19:00.022   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:19:00.057   955  1127 D EGL_emulation: app_time_stats: avg=10059.53ms min=661.61ms max=19457.45ms count=2
+12-08 18:19:00.271   567   670 D ActivityManager: freezing 4649 com.google.android.cellbroadcastreceiver
+12-08 18:19:00.272   567   875 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+12-08 18:19:00.272   567   875 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+12-08 18:19:00.273   567   875 D InetDiagMessage: Destroyed live tcp sockets for uids={10206} in 1ms
+12-08 18:19:00.532  9492  9517 D EGL_emulation: app_time_stats: avg=266.29ms min=21.67ms max=972.87ms count=6
+12-08 18:19:00.533  9865  9865 W AccessibilityNodeInfoDumper: Fetch time: 7ms
+12-08 18:19:00.539  1486  2165 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 18:19:00.539   567  1027 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 18:19:00.539   567  1027 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-08 18:19:00.539  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:19:00.541   567   567 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-08 18:19:00.544  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:19:00.544  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:19:00.544  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:19:00.545  9865  9865 D AndroidRuntime: Shutting down VM
+12-08 18:19:00.549  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:19:00.549  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:19:00.549  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:19:00.549  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:19:00.549  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:19:00.549  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:19:00.549  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:19:00.550  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:19:00.550  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:19:00.550  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:19:00.555  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:19:00.555  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:19:00.555  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:19:00.555  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:19:00.555  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:19:00.557  8644  8680 I A       : NGA enabled in interactor.
+12-08 18:19:00.561   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:19:00.561  9492  9508 D EGL_emulation: app_time_stats: avg=1061.21ms min=1061.21ms max=1061.21ms count=1
+12-08 18:19:00.568  8644  8680 I A       : NGA enabled in interactor.
+12-08 18:19:00.594  1486  1489 W ogle.android.as: Missing inline cache for void lea.a(java.lang.String, java.util.List)
+12-08 18:19:00.595  1486  1489 W ogle.android.as: Missing inline cache for void lea.a(java.lang.String, java.util.List)
+12-08 18:19:00.595  1486  1489 W ogle.android.as: Missing inline cache for void lea.a(java.lang.String, java.util.List)
+12-08 18:19:00.595  1486  1489 W ogle.android.as: Missing inline cache for void lea.a(java.lang.String, java.util.List)
+12-08 18:19:00.595  1486  1489 W ogle.android.as: Missing inline cache for void lea.a(java.lang.String, java.util.List)
+12-08 18:19:00.595  1486  1489 W ogle.android.as: Missing inline cache for void lea.a(java.lang.String, java.util.List)
+12-08 18:19:00.595  1486  1489 W ogle.android.as: Missing inline cache for void lea.a(java.lang.String, java.util.List)
+12-08 18:19:01.271   369   369 I netd    : tetherGetStats() -> {[]} <2.10ms>
+--------- beginning of kernel
+12-08 18:19:01.548   169   169 I logd    : logdr: UID=0 GID=0 PID=9881 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

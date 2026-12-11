@@ -1,0 +1,11 @@
+--- a/mobile/aiinterview/app.py
++++ b/mobile/aiinterview/app.py
+@@ -388,7 +388,7 @@
+             content = self._build_screen()
+             children: list[ft.Control] = []
+             if self.offline:
+-                children.append(ui.offline_banner(lambda _e: self.page.run_task(self.retry_connection)))
++                children.append(ui.offline_banner(lambda _e: self.retry_connection()))
+             if self.last_error is not None and self.current_route.name != "startup_error":
+                 children.append(
+                     ft.Container(

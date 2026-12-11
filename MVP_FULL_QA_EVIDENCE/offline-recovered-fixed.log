@@ -1,0 +1,432 @@
+--------- beginning of main
+12-08 18:08:01.809  6377  6737 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f193/lottie.json
+12-08 18:08:01.809  6377  6737 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f193/lottie.json)
+12-08 18:08:01.823  3792  3905 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=64 ]
+12-08 18:08:01.853  3108  3116 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-08 18:08:01.854  3108  3116 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-08 18:08:01.927  6377  6558 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338671
+12-08 18:08:01.938  6377  6737 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338670
+12-08 18:08:01.941  6377  6558 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6ae/lottie.json
+12-08 18:08:01.941  6377  6558 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6ae/lottie.json)
+12-08 18:08:02.080  6377  6734 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f192/lottie.json
+12-08 18:08:02.081  6377  6734 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f192/lottie.json)
+12-08 18:08:02.200  6377  6558 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338673
+12-08 18:08:02.295  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338672
+12-08 18:08:02.302  6377  6737 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3b6/lottie.json
+12-08 18:08:02.303  6377  6737 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3b6/lottie.json)
+12-08 18:08:02.317  6008  7164 D EGL_emulation: app_time_stats: avg=418.82ms min=348.68ms max=456.89ms count=3
+12-08 18:08:02.324  6377  6558 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/2795/lottie.json
+12-08 18:08:02.324  6377  6558 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/2795/lottie.json)
+12-08 18:08:02.332  6377  6386 I .apps.messaging: Background concurrent mark compact GC freed 7646KB AllocSpace bytes, 158(8216KB) LOS objects, 49% free, 15MB/31MB, paused 6.108ms,3.783ms total 2.059s
+12-08 18:08:02.584  6377  6558 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338675
+12-08 18:08:02.669  6377  6734 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3c1/lottie.json
+12-08 18:08:02.669  6377  6734 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3c1/lottie.json)
+12-08 18:08:02.670  6377  6737 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338674
+12-08 18:08:02.674  6377  6558 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6a9/lottie.json
+12-08 18:08:02.677  6377  6558 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f6a9/lottie.json)
+12-08 18:08:02.878  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338676
+12-08 18:08:02.895  6377  6558 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338677
+12-08 18:08:03.006  6377  6737 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3f4/lottie.json
+12-08 18:08:03.006  6377  6737 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3f4/lottie.json)
+12-08 18:08:03.016  6377  6558 D dasx    : Starting download: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3f3_fe0f/lottie.json
+12-08 18:08:03.016  6377  6558 V dasx    : Is http uri, downloading (uri: https://fonts.gstatic.com/s/e/notoemoji/16.0/1f3f3_fe0f/lottie.json)
+12-08 18:08:03.080  6377  6737 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338678
+12-08 18:08:03.227   426  2301 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-08 18:08:03.230   567  1669 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-08 18:08:03.256   426   526 D AudioFlinger: mixer(0xb40000778fa1b8e0) throttle end: throttle time(3)
+12-08 18:08:03.289  6377  6558 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338679
+12-08 18:08:03.324  6008  6247 E flet.python: Unhandled error in 'on_click' handler
+12-08 18:08:03.330  6008  6247 E flet.python: Traceback (most recent call last):
+12-08 18:08:03.330  6008  6247 E flet.python:   File "/Users/redcollar/PycharmProjects/mobile-ai-interview/experiments/mvp-demo-final-20261208T115827Z/app/build/site-packages/arm64-v8a/flet/messaging/session.py", line 488, in dispatch_event
+12-08 18:08:03.330  6008  6247 E flet.python:   File "/Users/redcollar/PycharmProjects/mobile-ai-interview/experiments/mvp-demo-final-20261208T115827Z/app/build/site-packages/arm64-v8a/flet/controls/base_control.py", line 524, in _trigger_event
+12-08 18:08:03.330  6008  6247 E flet.python:   File "/var/folders/gh/xv5ylrjx38n6ql87fmy3kgcw0000gn/T/serious_python_templPnWhF/aiinterview/app.py", line 391, in <lambda>
+12-08 18:08:03.330  6008  6247 E flet.python:   File "/Users/redcollar/PycharmProjects/mobile-ai-interview/experiments/mvp-demo-final-20261208T115827Z/app/build/site-packages/arm64-v8a/flet/controls/page.py", line 1046, in run_task
+12-08 18:08:03.330  6008  6247 E flet.python: TypeError: handler must be a coroutine function
+12-08 18:08:03.340   426   526 D AudioFlinger: mixer(0xb40000778fa1b8e0) throttle end: throttle time(22)
+12-08 18:08:03.417  6377  6734 D dasx    : Starting download: https://www.gstatic.com/messages/emoji/animated_emoji/animated_emojis_mapping.json_1742470951863
+12-08 18:08:03.417  6377  6734 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/emoji/animated_emoji/animated_emojis_mapping.json_1742470951863)
+12-08 18:08:03.442  6008  7164 D EGL_emulation: app_time_stats: avg=223.66ms min=81.78ms max=559.66ms count=5
+12-08 18:08:03.774   426   526 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-08 18:08:03.874  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338680
+12-08 18:08:04.034  6377  6558 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/laugh_reaction_effect.binarypb_1698178504983
+12-08 18:08:04.034  6377  6558 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/laugh_reaction_effect.binarypb_1698178504983)
+12-08 18:08:04.111  6377  6558 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338687
+12-08 18:08:04.402   567   875 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:04.408   567   875 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:04.408   567   875 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:04.454   567  1262 W system_server: Long monitor contention with owner ConnectivityServiceThread (875) at android.net.NetworkCapabilities android.net.connectivity.com.android.server.connectivity.NetworkAgentInfo.getAndSetNetworkCapabilities(android.net.NetworkCapabilities)(NetworkAgentInfo.java:1046) waiters=0 in android.net.NetworkCapabilities android.net.connectivity.com.android.server.ConnectivityService.getNetworkCapabilitiesInternal(android.net.connectivity.com.android.server.connectivity.NetworkAgentInfo) for 117ms
+12-08 18:08:04.563  6377  6734 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/thumbs_down_reaction_effect.binarypb_1698178504983
+12-08 18:08:04.563  6377  6734 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/thumbs_down_reaction_effect.binarypb_1698178504983)
+12-08 18:08:04.575  6377  6560 W .apps.messaging: Long monitor contention with owner Blocking Thread #12 (6734) at boolean dasx.k(dasl)(PG:167) waiters=0 in boolean dasx.k(dasl) for 367ms
+12-08 18:08:04.656  6377  6377 W JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override in a subclass.
+12-08 18:08:04.699  3792  3858 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=59 ]
+12-08 18:08:04.700  3792  3905 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ef591b9c-0477]>Handler" thread_id=64 ]
+12-08 18:08:04.711  6377  6560 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/poop_reaction_effect.binarypb_1698178504983
+12-08 18:08:04.711  6377  6560 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/poop_reaction_effect.binarypb_1698178504983)
+12-08 18:08:04.753  3108  3470 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-08 18:08:04.753  3108  3470 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-08 18:08:04.772  3792  3905 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=64 ]
+12-08 18:08:04.775  7516  7516 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-08 18:08:04.785  6008  7164 D EGL_emulation: app_time_stats: avg=266.28ms min=108.79ms max=396.59ms count=5
+12-08 18:08:04.795  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338689
+12-08 18:08:04.799  6377  6449 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/thumbs_up_reaction_effect.binarypb_1698178504983
+12-08 18:08:04.799  6377  6449 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/thumbs_up_reaction_effect.binarypb_1698178504983)
+12-08 18:08:04.800  7516  7516 I AndroidRuntime: Using default boot image
+12-08 18:08:04.800  7516  7516 I AndroidRuntime: Leaving lock profiling enabled
+12-08 18:08:04.826  7516  7516 I app_process: Core platform API reporting enabled, enforcing=false
+12-08 18:08:04.827  7516  7516 I app_process: Using CollectorTypeCMC GC.
+12-08 18:08:04.838  6377  6560 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338688
+12-08 18:08:04.876  6377  6734 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/anger_reaction_effect.binarypb_1698178504983
+12-08 18:08:04.876  6377  6734 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/anger_reaction_effect.binarypb_1698178504983)
+12-08 18:08:04.946  6377  6449 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338693
+12-08 18:08:04.952  6377  6560 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/surprise_reaction_effect.binarypb_1698178504983
+12-08 18:08:04.952  6377  6560 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/surprise_reaction_effect.binarypb_1698178504983)
+12-08 18:08:04.958  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338698
+12-08 18:08:04.964  6377  6449 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/celebrate_reaction_effect.binarypb_1698178504983
+12-08 18:08:04.964  6377  6449 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/celebrate_reaction_effect.binarypb_1698178504983)
+12-08 18:08:05.018  6377  6560 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338700
+12-08 18:08:05.026  6377  6734 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/love_reaction_effect.binarypb_1698178504983
+12-08 18:08:05.026  6377  6734 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/love_reaction_effect.binarypb_1698178504983)
+12-08 18:08:05.082  6377  6449 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338706
+12-08 18:08:05.097  6377  6560 D dasx    : Starting download: https://www.gstatic.com/messages/effects/screen_effects/sad_reaction_effect.binarypb_1698178504983
+12-08 18:08:05.097  6377  6560 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/effects/screen_effects/sad_reaction_effect.binarypb_1698178504983)
+12-08 18:08:05.150  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338708
+12-08 18:08:05.158  6377  6449 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/smart_suggestion_reranker_models/smart_suggestion_reranker_models/tff_suggestion_triggering_2022_03_30d_train_s1.0c1.0.10_examples_optimized_checkpoint_03570.tflite_1651164981810
+12-08 18:08:05.158  6377  6449 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/smart_suggestion_reranker_models/smart_suggestion_reranker_models/tff_suggestion_triggering_2022_03_30d_train_s1.0c1.0.10_examples_optimized_checkpoint_03570.tflite_1651164981810)
+12-08 18:08:05.174  6377  6560 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338710
+12-08 18:08:05.190  6377  6734 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/birthday_suggestion/CuratedBirthdaySuggestionList.pb_1644248717638
+12-08 18:08:05.191  6377  6734 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/birthday_suggestion/CuratedBirthdaySuggestionList.pb_1644248717638)
+12-08 18:08:05.232  6377  6449 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338246_db989a6348a79f88359bcaf1740203754be6f8d3
+12-08 18:08:05.302  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338264_8c4f9a5469b22fd2c9db484174d189afb553cac4
+12-08 18:08:05.305  6377  6560 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/birthday_suggestion/BirthdaySuggestionsConfig.pb_1644437564314
+12-08 18:08:05.305  6377  6560 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/birthday_suggestion/BirthdaySuggestionsConfig.pb_1644437564314)
+12-08 18:08:05.312  6377  6734 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/model_based_provider_configs_pumpkin_model_config_scripted_reply_2020021300.pb_1581713444820
+12-08 18:08:05.313  6377  6734 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/model_based_provider_configs_pumpkin_model_config_scripted_reply_2020021300.pb_1581713444820)
+12-08 18:08:05.370  7516  7516 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-08 18:08:05.404  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338233
+12-08 18:08:05.438  6377  6449 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/regex_patterns.pb_1623954250394
+12-08 18:08:05.438  6377  6449 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/regex_patterns.pb_1623954250394)
+12-08 18:08:05.441  6377  6560 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338265
+12-08 18:08:05.444  6377  6734 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/ScriptedReply_android.far_1674236595521
+12-08 18:08:05.444  6377  6734 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/ScriptedReply_android.far_1674236595521)
+12-08 18:08:05.462  7516  7516 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-08 18:08:05.462  7516  7516 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-08 18:08:05.462  7516  7516 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-08 18:08:05.470  7516  7516 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-08 18:08:05.476  7516  7516 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-08 18:08:05.489  7516  7516 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-08 18:08:05.495  7516  7516 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-08 18:08:05.510  6377  6449 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338234
+12-08 18:08:05.521  6377  6560 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/pumpkin_model_config_scripted_reply_2020021300.pb_1581713444820
+12-08 18:08:05.521  6377  6560 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/pumpkin_model_config_scripted_reply_2020021300.pb_1581713444820)
+12-08 18:08:05.526  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338235
+12-08 18:08:05.537  6377  6449 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/scripted_reply/scripted_reply_templates.pb_1594412191210
+12-08 18:08:05.538  6377  6449 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/scripted_reply/scripted_reply_templates.pb_1594412191210)
+12-08 18:08:05.584  7516  7516 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-08 18:08:05.585  7516  7516 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-08 18:08:05.591  7516  7516 D UiAutomationConnection: Created on user UserHandle{0}
+12-08 18:08:05.592  7516  7516 I UiAutomation: Initialized for user 0 on display 0
+12-08 18:08:05.592  7516  7516 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-08 18:08:05.594  6377  6560 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338236
+--------- beginning of system
+12-08 18:08:05.595   567  2337 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-08 18:08:05.596   567  2337 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-08 18:08:05.597  6377  6734 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/Selfie_Gif_android.far_1721865243584
+12-08 18:08:05.597  6377  6734 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/Selfie_Gif_android.far_1721865243584)
+12-08 18:08:05.605   567  2337 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 18:08:05.606  1486  5721 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 18:08:05.615  6377  6449 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338237
+12-08 18:08:05.619  6377  6560 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/selfie_gif_templates.pb_1721865243584
+12-08 18:08:05.619  6377  6560 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/selfie_gif_templates.pb_1721865243584)
+12-08 18:08:05.622  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:08:05.622   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.622   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.623   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.623   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.623   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.624   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.625   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.625  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:08:05.625  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:08:05.625  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:05.626  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:05.629  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:08:05.629  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:08:05.629  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:08:05.629  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:08:05.629  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:05.629  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:05.630  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:08:05.631  7516  7530 V UiAutomation: Init UiAutomation@1bac1e3[id=24, displayId=0, flags=0]
+12-08 18:08:05.645   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.645   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.645   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.649  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:08:05.649   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.649   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.649   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.649   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.649   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.650   567   567 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-08 18:08:05.700   567  1262 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 18:08:05.701  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338752
+12-08 18:08:05.702  1486  2034 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 18:08:05.702   955  1021 W Looper  : Drained
+12-08 18:08:05.702   955  1021 W Looper  : Slow dispatch took 75ms wmshell.main h=android.view.ViewRootImpl$ViewRootHandler c=android.view.accessibility.AccessibilityManager$$ExternalSyntheticLambda0@c2bd5c2 m=0
+12-08 18:08:05.703  6377  6449 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/pumpkin_model_config_selfie_gif.pb_1721865243584
+12-08 18:08:05.703  6377  6449 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/pumpkin_model_config_selfie_gif.pb_1721865243584)
+12-08 18:08:05.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.705   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.706   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.707   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.707   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:05.715  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:08:05.715  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:08:05.715  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:08:05.715  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:08:05.715  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:05.715  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:05.715  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:08:05.715  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:08:05.715  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:08:05.715  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:08:05.715  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:05.715  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:05.715  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:08:05.716  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:08:05.716  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:08:05.782  6377  6449 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338754
+12-08 18:08:05.785  6377  6734 D dasx    : Starting download: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/model_based_provider_configs_pumpkin_selfie_gif.pb_1721865243584
+12-08 18:08:05.785  6377  6734 V dasx    : Is http uri, downloading (uri: https://www.gstatic.com/messages/smarts/selfie_gif_grammars/model_based_provider_configs_pumpkin_selfie_gif.pb_1721865243584)
+12-08 18:08:05.786   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:08:05.786   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:08:05.787  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:08:05.787  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:08:05.787  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:08:05.787  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:08:05.787  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:08:05.788  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:08:05.788  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:08:05.788  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:08:05.789  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:08:05.789  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:08:05.798  6008  6048 D EGL_emulation: app_time_stats: avg=12642.05ms min=12642.05ms max=12642.05ms count=1
+12-08 18:08:05.835  6008  7164 D EGL_emulation: app_time_stats: avg=524.74ms min=493.27ms max=556.21ms count=2
+12-08 18:08:05.839  6377  6560 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338753
+12-08 18:08:05.887   376  7517 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-08 18:08:05.888   376  7517 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-08 18:08:05.924  6377  6734 E MDD     : DownloadProgressMonitor: Can't find file group for uri: android://com.google.android.apps.messaging/files/datadownload/shared/public/datadownloadfile_1796742338755
+12-08 18:08:05.951   567   670 D ActivityManager: freezing 2519 com.google.android.gms.unstable
+12-08 18:08:05.953  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.954  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.954  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.954  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.955  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.956  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.956  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.957  6377  6737 E dqod    : RuntimeException while executing runnable dqra{dkqj@5779af9} with executor MoreExecutors.directExecutor()
+12-08 18:08:05.957  6377  6737 E dqod    : java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cyar.b(PG:11)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dkqj.b(PG:13)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqra.run(PG:30)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqqd.execute(PG:1)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqod.o(PG:1)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqod.b(PG:41)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqrh.s(PG:9)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dksz.l(PG:5)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cyat.a(PG:138)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at bilp.a(PG:29)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cwzc.r(PG:24)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cwws.a(PG:5)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dkqe.a(PG:13)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqoh.d(PG:3)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqoj.run(PG:42)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqso.run(PG:76)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at crzm.run(PG:3)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cryq.run(PG:6)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at java.lang.Thread.run(Thread.java:1012)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at csaw.run(PG:64)
+12-08 18:08:05.957  6377  6737 E dqod    : RuntimeException while executing runnable dqra{dkqj@8b6709f} with executor MoreExecutors.directExecutor()
+12-08 18:08:05.957  6377  6737 E dqod    : java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cyar.b(PG:11)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dkqj.b(PG:13)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqra.run(PG:30)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqqd.execute(PG:1)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqod.o(PG:1)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqod.b(PG:41)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqrh.s(PG:9)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dksz.l(PG:5)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cyat.a(PG:138)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at bilp.a(PG:29)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cwzc.r(PG:24)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cwws.a(PG:5)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dkqe.a(PG:13)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqoh.d(PG:3)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqoj.run(PG:42)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqso.run(PG:76)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at crzm.run(PG:3)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cryq.run(PG:6)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at java.lang.Thread.run(Thread.java:1012)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at csaw.run(PG:64)
+12-08 18:08:05.957  6377  6737 E dqod    : RuntimeException while executing runnable dqra{dkqj@90dedb5} with executor MoreExecutors.directExecutor()
+12-08 18:08:05.957  6377  6737 E dqod    : java.lang.NullPointerException: Attempt to read from field 'java.lang.String cwru.b' on a null object reference in method 'void cyar.b(java.lang.Object)'
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cyar.b(PG:11)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dkqj.b(PG:13)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqra.run(PG:30)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqqd.execute(PG:1)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqod.o(PG:1)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqod.b(PG:41)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqrh.s(PG:9)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dksz.l(PG:5)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cyat.a(PG:138)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at bilp.a(PG:29)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cwzc.r(PG:24)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cwws.a(PG:5)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dkqe.a(PG:13)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqoh.d(PG:3)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqoj.run(PG:42)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at dqso.run(PG:76)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at crzm.run(PG:3)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at cryq.run(PG:6)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at java.lang.Thread.run(Thread.java:1012)
+12-08 18:08:05.957  6377  6737 E dqod    : 	at csaw.run(PG:64)
+12-08 18:08:05.957  6377  6737 E PhFileGroupPop: Failed to add file group 
+12-08 18:08:05.958  6377  6737 E MDD     : FileGroupManager: Trying to add expired group webref-model-local-index.
+12-08 18:08:05.960  6377  6737 W MDD     : MDDManager class cxev
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: Failed to add file group
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: cxev
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at cxns.a(PG:941)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at dkqe.a(PG:13)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at dqoh.d(PG:3)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at dqoj.run(PG:42)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at dqso.run(PG:76)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at crzm.run(PG:3)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at cryq.run(PG:6)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at java.lang.Thread.run(Thread.java:1012)
+12-08 18:08:05.960  6377  6737 E PhFileGroupPop: 	at csaw.run(PG:64)
+12-08 18:08:05.961  6377  6737 D PhFileGroupPop: Added file groups smart_actions_grammars
+12-08 18:08:05.962  6377  6737 D PhFileGroupPop: Added file groups smart_actions_ml_models
+12-08 18:08:05.962  6377  6426 W MDD     : GddFileGroupPopulator: Account was not provided, skipping private sync for corpus: GDD_BUGLE_EMOJIFY, configuration: GddBugleEmojify
+12-08 18:08:05.962  6377  6737 D PhFileGroupPop: Added file groups text_classifier
+12-08 18:08:05.962  6377  6737 D PhFileGroupPop: Added file groups smart_actions_emotive_models
+12-08 18:08:05.968  6377  6426 W GellerSyncSchedulerImpl: Corpus: GDD_BUGLE_EMOJIFY is disabled
+12-08 18:08:05.969  6377  6737 D PhFileGroupPop: Added file groups smarts_expressive_content_scoped_v1
+12-08 18:08:05.969  6377  6737 D PhFileGroupPop: Added file groups smart_actions_sensitive_classifier_models
+12-08 18:08:05.969  6377  6737 D PhFileGroupPop: Added file groups scripted_reply
+12-08 18:08:05.969  6377  6737 D PhFileGroupPop: Added file groups multitask_experiment
+12-08 18:08:05.969  6377  6737 D PhFileGroupPop: Added file groups spam_verdict_enforcement_policy_config
+12-08 18:08:05.970  6377  6737 D PhFileGroupPop: Added file groups smart_suggestion_reranker_models
+12-08 18:08:05.970  6377  6737 D PhFileGroupPop: Added file groups supersort_us_grammars
+12-08 18:08:05.970  6377  6737 D PhFileGroupPop: Added file groups nudge
+12-08 18:08:05.970  6377  6737 D PhFileGroupPop: Added file groups calendar_appointment_grammar
+12-08 18:08:05.970  6377  6737 D PhFileGroupPop: Added file groups birthday_suggestion
+12-08 18:08:05.971  6377  6737 D PhFileGroupPop: Added file groups birthday_grammars
+12-08 18:08:05.975  6377  6737 D PhFileGroupPop: Added file groups animated_emoji
+12-08 18:08:05.977  6377  6737 D PhFileGroupPop: Added file groups voice_moods
+12-08 18:08:05.978  6377  6737 D PhFileGroupPop: Added file groups screen_effects
+12-08 18:08:05.978  6377  6737 D PhFileGroupPop: Added file groups screen_effect_suggestions
+12-08 18:08:05.978  6377  6737 D PhFileGroupPop: Added file groups selfie_gif_grammars
+12-08 18:08:05.978  6377  6737 D PhFileGroupPop: Added file groups spam_fm_templates
+12-08 18:08:05.991  6377  6449 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=40353276-8e2b-4614-af3e-bbfedcd953fa, tags={ com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker,MDD.CELLULAR.CHARGING.PERIODIC.TASK } ]
+12-08 18:08:05.995   376  7517 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-08 18:08:05.995   376  7517 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-08 18:08:06.099   376  7517 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-08 18:08:06.099   376  7517 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-08 18:08:06.203   376  7517 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-08 18:08:06.203   376  7517 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-08 18:08:06.263  6377  6449 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=74f8344e-fd8b-4009-b59a-aa60e0de6946, tags={ com.google.android.libraries.mdi.download.workmanager.workers.PeriodicWorker,MDD.WIFI.CHARGING.PERIODIC.TASK } ]
+12-08 18:08:06.316   376  7517 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-08 18:08:06.316   376  7517 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-08 18:08:06.344   376  3415 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 1083648
+12-08 18:08:06.419   376  7517 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-08 18:08:06.419   376  7517 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-08 18:08:06.423   369  7533 I resolv  : GetAddrInfoHandler::run: {103 786535 103 983143 10144 0}
+12-08 18:08:06.429   369  7534 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-08 18:08:06.430   369  7535 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-08 18:08:06.437   369  7534 I resolv  : res_nsend: used send_dg 49 terrno: 0
+12-08 18:08:06.438   369  7534 I resolv  : doQuery: rcode=0, ancount=0, return value=49
+12-08 18:08:06.494   369  7535 I resolv  : res_nsend: used send_dg 425 terrno: 0
+12-08 18:08:06.494   369  7535 I resolv  : doQuery: rcode=0, ancount=8, return value=425
+12-08 18:08:06.886  7516  7516 W AccessibilityNodeInfoDumper: Fetch time: 54ms
+12-08 18:08:06.893  6008  7164 D EGL_emulation: app_time_stats: avg=352.68ms min=111.31ms max=499.59ms count=3
+12-08 18:08:06.904   567  1262 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-08 18:08:06.905   567  1262 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-08 18:08:06.911   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.911   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.911   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.911   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.912   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.913   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.914   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.914   567   567 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:06.914   567   567 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-08 18:08:06.919  7516  7516 D AndroidRuntime: Shutting down VM
+12-08 18:08:06.935  6008  6048 D EGL_emulation: app_time_stats: avg=1136.87ms min=1136.87ms max=1136.87ms count=1
+12-08 18:08:06.942  1486  2504 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-08 18:08:06.943  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:08:06.944  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:08:06.944  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:08:06.944  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:06.944  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:06.945  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:08:06.946  1486  1666 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-08 18:08:06.946  1486  1666 I AiAiEcho: EchoTargets: 
+12-08 18:08:06.946  1486  1666 I AiAiEcho: Filtered by AiAi flag check: 
+12-08 18:08:06.946  1486  1666 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:06.946  1486  1666 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-08 18:08:06.946  1486  1666 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-08 18:08:06.950  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-08 18:08:06.951  1486  1666 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-08 18:08:06.964  1219  1219 D SsBaseTemplateCard: No text view can be set up
+12-08 18:08:06.964  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:08:06.964  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:08:06.964  1219  1219 D SsBaseTemplateCard: Passed-in item info is null
+12-08 18:08:06.964  1219  1219 I SsBaseTemplateCard: Secondary card pane is null
+12-08 18:08:06.966   955   955 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-08 18:08:07.172   567   875 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:07.172   567   875 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:07.172   567   875 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:07.176   567   875 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:07.176   567   875 W IPCThreadState: Sending oneway calls to frozen process.
+12-08 18:08:07.180  3108  3661 I ChimeraSrvcProxy: NullBinder for android.net.action.RECOMMEND_NETWORKS triggering remote TransactionTooLargeException due to Service without Chimera impl
+12-08 18:08:07.180  3108  3661 W .gms.persistent: Large reply transaction of 1056768 bytes, interface descriptor , code 1
+12-08 18:08:07.181  3792  3858 I BugleRcsEngine: Connected state: [1], networkType: [WIFI] [CONTEXT thread_id=59 ]
+12-08 18:08:07.181  3792  3905 I BugleRcsEngine: handleMessage processing message:[NOTIFY_UPTIME_IGNORE_STATE_CHANGED] with [non-null]:RcsEngineImpl reference [CONTEXT log_prefix="RcsEngineImpl[DUAL_REG]:[ef591b9c-0477]>Handler" thread_id=64 ]
+12-08 18:08:07.189  3792  3905 I BugleRcsEngine: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897] [CONTEXT log_prefix="ProvisioningEngineDataRetriever" thread_id=64 ]
+12-08 18:08:08.096  1512  2146 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+12-08 18:08:08.386  6008  7164 D EGL_emulation: app_time_stats: avg=373.22ms min=129.14ms max=580.84ms count=4
+--------- beginning of kernel
+12-08 18:08:08.503   169   169 I logd    : logdr: UID=0 GID=0 PID=7539 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

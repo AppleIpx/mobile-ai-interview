@@ -1,0 +1,6 @@
+4c2415315187bfcf2734da40603fe74f763453d05ac728024f60278ba46d75cf  /data/app/~~fluFksVDK6EMEKAVvGx8DQ==/dev.redcollar.aiinterview-5XPPnrD84GVNNZfFITmrQA==/base.apk
+Chain MVP_QA (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 RETURN     all  --  *      *       0.0.0.0/0            127.0.0.0/8         
+   78 14176 RETURN     6    --  *      *       0.0.0.0/0            10.0.2.2             tcp dpt:30766
+    6   360 REJECT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            reject-with icmp-port-unreachable

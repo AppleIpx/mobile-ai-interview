@@ -1,0 +1,10 @@
+--- a/mobile/aiinterview/ui/screens/summary.py
++++ b/mobile/aiinterview/ui/screens/summary.py
+@@ -23,6 +23,7 @@
+                     ui.state_chip(interview.state),
+                 ],
+                 spacing=6,
++                wrap=True,
+             ),
+             ft.Text(
+                 " · ".join(
